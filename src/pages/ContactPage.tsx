@@ -1,420 +1,303 @@
-import React, { useState, useEffect } from 'react';
-import { PageBanner } from '../components/StockPhoto';
-import { useSearchParams, Link } from 'react-router-dom';
-import {
-  Mail,
-  Send,
-  ShieldCheck,
-  CheckCircle2,
-  Lock,
-  ArrowRight,
-  Bot,
-  Layout,
-  Zap,
-  Globe,
-  MessageSquare,
-  Clock,
-  Sparkles,
-  AlertCircle
-} from 'lucide-react';
-import { Breadcrumbs } from '../components/Breadcrumbs';
+import React, { useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { AlertCircle, ArrowRight, Check, CheckCircle2, Clock3, Globe2, Loader2, Lock, Mail } from 'lucide-react';
 import { usePageMetadata } from '../hooks/usePageMetadata';
-import { submitProjectLead } from '../lib/api';
-import { ServiceInterest } from '../types';
+import { PageHero } from '../components/ui/PageHero';
+import { Reveal } from '../components/ui/Reveal';
+import { submitProjectLead, isValidEmail } from '../lib/api';
+import { SERVICES } from '../data/services';
+import { BUDGET_RANGES, COUNTRIES, REFERRAL_SOURCES, SITE, TIMELINES } from '../data/site';
+import type { ServiceInterest } from '../types';
+
+// Older links use ?service=<backend value>; map them to the new service slugs.
+const LEGACY_SERVICE_MAP: Record<string, string> = {
+  custom_ai_agent: 'ai-agents',
+  web_development: 'web-3d-development',
+  ecommerce_solution: 'ecommerce-ai',
+  ai_automation: 'business-automation',
+  custom_digital_solution: 'custom-engineering',
+};
+
+type Errors = Partial<Record<'name' | 'email' | 'country' | 'services' | 'budget' | 'timeline' | 'description' | 'website', string>>;
 
 export const ContactPage: React.FC = () => {
   usePageMetadata({
-    title: 'Contact & Start Your Project | AIAUTOMY',
-    description: 'Tell us about your business, website vision, or AI agent requirements. We build custom digital solutions designed around your needs.',
+    title: 'Start a Project — Contact AIAUTOMY',
+    description:
+      'Tell us about your website, AI agent, automation, marketing or ecommerce project. We work with businesses worldwide and reply with clear next steps.',
   });
 
-  const [searchParams] = useSearchParams();
-  const preselectedService = searchParams.get('service') as ServiceInterest | null;
+  const [params] = useSearchParams();
+  const initialServices = useMemo(() => {
+    const fromList = (params.get('services') || '').split(',').filter((s) => SERVICES.some((x) => x.slug === s));
+    const legacy = LEGACY_SERVICE_MAP[params.get('service') || ''];
+    return Array.from(new Set([...fromList, ...(legacy ? [legacy] : [])]));
+  }, [params]);
+  const project = params.get('project');
+  const industry = params.get('industry');
 
-  const [fullName, setFullName] = useState('');
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [companyName, setCompanyName] = useState('');
-  const [websiteUrl, setWebsiteUrl] = useState('');
-  const [phone, setPhone] = useState('');
-  const [serviceInterest, setServiceInterest] = useState<ServiceInterest>(
-    preselectedService || 'custom_ai_agent'
-  );
-  const [industry, setIndustry] = useState('Ecommerce');
-  const [budget, setBudget] = useState('$2,500 - $5,000');
-  const [timeline, setTimeline] = useState('Within 1 Month');
-  const [message, setMessage] = useState('');
+  const [company, setCompany] = useState('');
+  const [website, setWebsite] = useState('');
+  const [country, setCountry] = useState('');
+  const [services, setServices] = useState<string[]>(initialServices);
+  const [budget, setBudget] = useState('');
+  const [timeline, setTimeline] = useState('');
+  const [description, setDescription] = useState(project ? `I’m interested in a project similar to ${project}. ` : '');
+  const [referral, setReferral] = useState('');
+  const [honeypot, setHoneypot] = useState('');
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedSuccess, setSubmittedSuccess] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [serverError, setServerError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
 
-  useEffect(() => {
-    if (preselectedService) {
-      setServiceInterest(preselectedService);
-    }
-  }, [preselectedService]);
+  const toggleService = (slug: string) => {
+    setServices((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
+    setErrors((e) => ({ ...e, services: undefined }));
+  };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!fullName.trim() || !email.trim() || !message.trim()) {
-      setErrorMessage('Please complete all required fields.');
+  const validate = (): Errors => {
+    const e: Errors = {};
+    if (name.trim().length < 2) e.name = 'Please enter your name.';
+    if (!isValidEmail(email)) e.email = 'Please enter a valid business email address.';
+    if (!country) e.country = 'Please select your country.';
+    if (services.length === 0) e.services = 'Select at least one service.';
+    if (!budget) e.budget = 'Please choose a budget range.';
+    if (!timeline) e.timeline = 'Please choose a timeline.';
+    if (description.trim().length < 20) e.description = 'Please describe your project in at least 20 characters.';
+    if (description.length > 4000) e.description = 'Please keep the description under 4,000 characters.';
+    if (website.trim() && !/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(website.trim())) e.website = 'Please enter a valid website address.';
+    return e;
+  };
+
+  const handleSubmit = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    const e = validate();
+    setErrors(e);
+    if (Object.keys(e).length > 0) {
+      const first = Object.keys(e)[0];
+      formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
       return;
     }
 
-    setIsSubmitting(true);
-    setErrorMessage(null);
+    setStatus('submitting');
+    setServerError(null);
+
+    const selected = SERVICES.filter((s) => services.includes(s.slug));
+    const primary: ServiceInterest = selected[0]?.leadInterest ?? 'other';
+    // The backend stores one primary service plus a free-text message. The
+    // full structured inquiry is written into the message so nothing is lost
+    // and the admin CRM shows every detail.
+    const structured = [
+      `Services: ${selected.map((s) => s.title).join(', ')}`,
+      `Country: ${country}`,
+      referral ? `Found us via: ${referral}` : null,
+      project ? `Referenced project: ${project}` : null,
+      '',
+      description.trim(),
+    ]
+      .filter((l) => l !== null)
+      .join('\n');
 
     try {
       const res = await submitProjectLead({
-        full_name: fullName.trim(),
+        full_name: name.trim(),
         email: email.trim(),
-        company_name: companyName.trim() || undefined,
-        website_url: websiteUrl.trim() ? `https://${websiteUrl.trim().replace(/^https?:\/\//, '')}` : undefined,
-        phone: phone.trim() || undefined,
-        service_interest: serviceInterest,
-        business_industry: industry,
+        company_name: company.trim() || undefined,
+        website_url: website.trim() ? `https://${website.trim().replace(/^https?:\/\//, '')}` : undefined,
+        service_interest: primary,
+        business_industry: industry || undefined,
         project_budget: budget,
         project_timeline: timeline,
-        message: message.trim(),
+        message: structured,
         source_page: 'contact_page',
+        company_fax: honeypot,
       });
-
       if (res.success) {
-        setSubmittedSuccess(true);
+        setStatus('success');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        setErrorMessage(res.error || 'Failed to send inquiry. Please try again or email us directly.');
+        setStatus('error');
+        setServerError(res.error || 'We could not send your inquiry. Please try again.');
       }
-    } catch (err) {
-      setErrorMessage('An unexpected error occurred. Please email us at aiautomys@gmail.com.');
-    } finally {
-      setIsSubmitting(false);
+    } catch {
+      setStatus('error');
+      setServerError('We could not reach the server. Please check your connection and try again.');
     }
   };
 
+  const fieldError = (key: keyof Errors) =>
+    errors[key] ? (
+      <p id={`err-${key}`} className="mt-1.5 text-xs text-rose-300 flex items-center gap-1.5"><AlertCircle className="w-3.5 h-3.5" />{errors[key]}</p>
+    ) : null;
+
+  const label = (htmlFor: string, text: string, optional = false) => (
+    <label htmlFor={htmlFor} className="block text-sm font-medium text-[var(--color-ivory)] mb-2">
+      {text} {optional ? <span className="text-[var(--color-ivory-dim)] font-normal">(optional)</span> : <span className="text-orange-400" aria-hidden>*</span>}
+    </label>
+  );
+
+  if (status === 'success') {
+    return (
+      <PageHero eyebrow="Inquiry received" title={<>Thank you, <span className="serif-accent text-orange-400">{name.split(' ')[0] || 'there'}.</span></>} intro="Your project details have been received. We will review them and reply to your email with clear next steps — usually within one business day.">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Link to="/projects" className="btn-ghost">Explore our work</Link>
+          <Link to="/" className="btn-primary">Back to home <ArrowRight className="w-4 h-4" /></Link>
+        </div>
+        <p className="mt-8 text-sm text-[var(--color-ivory-dim)]">Need to add something? Email <a href={`mailto:${SITE.email}`} className="text-orange-300 underline underline-offset-4">{SITE.email}</a>.</p>
+      </PageHero>
+    );
+  }
+
   return (
-    <div className="pt-24 pb-20 bg-slate-950 text-white min-h-[90vh]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: 'Contact & Start Your Project' }]} />
+    <>
+      <PageHero
+        eyebrow="Start a project"
+        crumbs={[{ label: 'Contact' }]}
+        title={<>Tell us what you’re <span className="serif-accent text-orange-400">building.</span></>}
+        intro="Share a few details and we will reply with practical next steps. It takes about two minutes."
+      />
 
-        {/* Header */}
-        <div className="pt-4 pb-10 text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-mono font-semibold uppercase">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Project Intake & Scoping</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Let’s Build Something <span className="text-orange-500">Exceptional.</span>
-          </h1>
-          <p className="text-sm sm:text-base text-slate-300">
-            Tell us what your business needs. We will analyze your requirements and prepare a clear, practical solution architecture.
-          </p>
-        </div>
-
-        <PageBanner photo="contact" caption="Real people, quick replies — we are here to help with your project." />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Direct Info & Guarantees */}
-          <div className="lg:col-span-5 space-y-6 text-left">
-            <div className="p-6 sm:p-7 rounded-2xl bg-slate-900 border border-slate-800 space-y-5">
-              <h3 className="text-lg font-bold text-white">Direct Communication</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Have a quick question or prefer to send a project brief directly? We respond to all inquiries within 24 business hours.
-              </p>
-
-              <div className="space-y-3 pt-1 text-xs">
-                <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-orange-500/20 text-orange-400">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-slate-400 text-[10px] uppercase font-mono block">Direct Studio Email</span>
-                    <a href="mailto:aiautomys@gmail.com" className="font-semibold text-white hover:text-orange-400 font-mono text-xs">
-                      aiautomys@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-slate-400 text-[10px] uppercase font-mono block">Response Time</span>
-                    <span className="font-semibold text-slate-200">Within 24 Business Hours</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-slate-800 space-y-2.5">
-                <div className="text-xs font-bold text-slate-200">What Happens Next:</div>
-                <ul className="space-y-2 text-xs text-slate-400">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
-                    <span>We review your business goals, target audience, and workflow requirements.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
-                    <span>We prepare a proposed technical architecture, timeline, and itemized scope.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
-                    <span>No obligation or sales pressure. Clear communication from start to finish.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-400 flex items-center gap-2">
-                <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>Your information is held strictly confidential and never shared.</span>
-              </div>
+      <section className="pb-28">
+        <div className="container-x grid lg:grid-cols-12 gap-8 items-start">
+          {/* Side info */}
+          <Reveal className="lg:col-span-4 space-y-4 lg:sticky lg:top-28 order-2 lg:order-1">
+            <div className="rounded-[24px] surface p-6">
+              <Mail className="w-5 h-5 text-orange-400" />
+              <p className="mt-4 text-sm text-[var(--color-ivory-dim)]">Prefer email?</p>
+              <a href={`mailto:${SITE.email}`} className="font-mono text-[var(--color-ivory)] hover:text-orange-300 break-all">{SITE.email}</a>
             </div>
-          </div>
+            <div className="rounded-[24px] surface p-6">
+              <Globe2 className="w-5 h-5 text-orange-400" />
+              <p className="mt-4 font-semibold text-[var(--color-ivory)]">International by default</p>
+              <p className="mt-1.5 text-sm text-[var(--color-ivory-dim)] leading-relaxed">We work remotely with businesses worldwide and schedule calls at times that suit your time zone. Most communication happens in writing, so nothing gets lost.</p>
+            </div>
+            <div className="rounded-[24px] surface p-6">
+              <Clock3 className="w-5 h-5 text-orange-400" />
+              <p className="mt-4 font-semibold text-[var(--color-ivory)]">What happens next</p>
+              <ol className="mt-3 space-y-2 text-sm text-[var(--color-ivory-dim)]">
+                <li className="flex gap-2"><span className="font-mono text-orange-300">01</span>We review your request</li>
+                <li className="flex gap-2"><span className="font-mono text-orange-300">02</span>We reply with questions or a call invite</li>
+                <li className="flex gap-2"><span className="font-mono text-orange-300">03</span>You receive a written proposal</li>
+              </ol>
+            </div>
+            <p className="flex items-start gap-2 text-xs text-[var(--color-ivory-dim)] px-2"><Lock className="w-3.5 h-3.5 mt-0.5 shrink-0" />Your details are sent securely and used only to respond to your inquiry. See our <Link to="/privacy" className="underline underline-offset-2 hover:text-white">Privacy Policy</Link>.</p>
+          </Reveal>
 
-          {/* Right Column: Interactive Form or Success State */}
-          <div className="lg:col-span-7">
-            {submittedSuccess ? (
-              <div className="p-8 sm:p-10 rounded-2xl bg-slate-900 border border-emerald-500/40 text-center space-y-5 shadow-2xl animate-in zoom-in-95 duration-200">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">
-                  <CheckCircle2 className="w-8 h-8" />
-                </div>
-                <div className="space-y-1.5">
-                  <h2 className="text-2xl font-bold text-white">Inquiry Received Successfully!</h2>
-                  <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-                    Thank you, <span className="text-orange-400 font-bold">{fullName}</span>. We have saved your project details to our secure database and will reach out to <span className="text-white font-mono">{email}</span> within 24 hours.
-                  </p>
-                </div>
+          {/* Form */}
+          <Reveal className="lg:col-span-8 order-1 lg:order-2">
+            <form ref={formRef} onSubmit={handleSubmit} noValidate className="rounded-[28px] surface p-6 md:p-10 space-y-8" aria-describedby="form-required-note">
+              <p id="form-required-note" className="text-xs text-[var(--color-ivory-dim)]">Fields marked <span className="text-orange-400">*</span> are required.</p>
 
-                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-left max-w-md mx-auto space-y-1.5">
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Service:</span>
-                    <span className="text-orange-400 font-semibold">{serviceInterest.replace(/_/g, ' ').toUpperCase()}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Industry:</span>
-                    <span className="text-slate-200">{industry}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500">Timeline:</span>
-                    <span className="text-slate-200">{timeline}</span>
-                  </div>
-                </div>
-
-                <div className="pt-3 flex justify-center gap-4">
-                  <button
-                    onClick={() => {
-                      setSubmittedSuccess(false);
-                      setMessage('');
-                    }}
-                    className="px-5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 hover:text-white"
-                  >
-                    Submit Another Inquiry
-                  </button>
-                  <Link
-                    to="/projects"
-                    className="px-5 py-2.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-xs font-bold text-white"
-                  >
-                    Explore Projects
-                  </Link>
-                </div>
+              {/* Honeypot — hidden from people and assistive tech */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label htmlFor="company_fax">Company fax</label>
+                <input id="company_fax" name="company_fax" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
               </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-5 text-left"
-              >
-                <div className="border-b border-slate-800 pb-3 flex items-center justify-between">
-                  <h3 className="text-lg font-bold text-white">Project Inquiry Form</h3>
-                  <span className="text-[10px] font-mono text-orange-400 uppercase">Step 1 of 1</span>
+
+              <fieldset className="grid sm:grid-cols-2 gap-5">
+                <legend className="eyebrow mb-5 col-span-full">About you</legend>
+                <div>
+                  {label('name', 'Name')}
+                  <input id="name" data-field="name" className="field" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'err-name' : undefined} />
+                  {fieldError('name')}
                 </div>
-
-                {/* Primary Service Selection */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300 block">
-                    What service are you most interested in? <span className="text-orange-500">*</span>
-                  </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {[
-                      { id: 'custom_ai_agent' as const, label: 'Custom AI Agent', icon: Bot },
-                      { id: 'web_development' as const, label: 'Web Development', icon: Layout },
-                      { id: 'ecommerce_solution' as const, label: 'Ecommerce Solution', icon: Globe },
-                      { id: 'ai_automation' as const, label: 'AI Automation', icon: Zap },
-                      { id: 'custom_digital_solution' as const, label: 'Custom Solution', icon: Sparkles },
-                    ].map((item) => {
-                      const IconComp = item.icon;
-                      const isSelected = serviceInterest === item.id;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => setServiceInterest(item.id)}
-                          className={`p-2.5 rounded-xl border text-xs font-medium transition-all text-left flex items-center gap-2 cursor-pointer ${
-                            isSelected
-                              ? 'bg-orange-500/15 border-orange-500 text-orange-400 shadow-sm'
-                              : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:bg-slate-850'
-                          }`}
-                        >
-                          <IconComp className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate">{item.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div>
+                  {label('email', 'Business email')}
+                  <input id="email" data-field="email" type="email" className="field" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'err-email' : undefined} />
+                  {fieldError('email')}
                 </div>
-
-                {/* Name and Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-300 block">
-                      Your Name <span className="text-orange-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Alex Morgan"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-orange-500"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-300 block">
-                      Work Email <span className="text-orange-500">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="alex@yourcompany.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-orange-500"
-                    />
-                  </div>
+                <div>
+                  {label('company', 'Company name', true)}
+                  <input id="company" className="field" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} />
                 </div>
-
-                {/* Company & Website */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-300 block">Company / Brand Name</label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Acme Corp"
-                      value={companyName}
-                      onChange={(e) => setCompanyName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-orange-500"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-300 block">Website URL (if existing)</label>
-                    <input
-                      type="text"
-                      placeholder="www.yourcompany.com"
-                      value={websiteUrl}
-                      onChange={(e) => setWebsiteUrl(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-orange-500"
-                    />
-                  </div>
+                <div>
+                  {label('website', 'Website', true)}
+                  <input id="website" data-field="website" className="field" inputMode="url" placeholder="yourcompany.com" value={website} onChange={(e) => setWebsite(e.target.value)} aria-invalid={!!errors.website} aria-describedby={errors.website ? 'err-website' : undefined} />
+                  {fieldError('website')}
                 </div>
-
-                {/* Industry, Budget & Timeline */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-300 block">Industry</label>
-                    <select
-                      value={industry}
-                      onChange={(e) => setIndustry(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500"
-                    >
-                      <option value="Restaurants & Cafes">Restaurants & Cafes</option>
-                      <option value="Ecommerce">Ecommerce & Retail</option>
-                      <option value="Real Estate">Real Estate</option>
-                      <option value="Professional Services">Professional Services</option>
-                      <option value="Healthcare & Wellness">Healthcare & Wellness</option>
-                      <option value="Technology & SaaS">Technology & SaaS</option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-300 block">Estimated Budget</label>
-                    <select
-                      value={budget}
-                      onChange={(e) => setBudget(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500"
-                    >
-                      <option value="Under $2,500">Under $2,500</option>
-                      <option value="$2,500 - $5,000">$2,500 - $5,000</option>
-                      <option value="$5,000 - $10,000">$5,000 - $10,000</option>
-                      <option value="$10,000+">$10,000+</option>
-                      <option value="Exploring / Scoping">Exploring / Scoping</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-300 block">Target Timeline</label>
-                    <select
-                      value={timeline}
-                      onChange={(e) => setTimeline(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500"
-                    >
-                      <option value="Immediate (< 2 weeks)">Immediate (&lt; 2 weeks)</option>
-                      <option value="Within 1 Month">Within 1 Month</option>
-                      <option value="2 - 3 Months">2 - 3 Months</option>
-                      <option value="Flexible / Planning">Flexible / Planning</option>
-                    </select>
-                  </div>
+                <div className="sm:col-span-2">
+                  {label('country', 'Country')}
+                  <select id="country" data-field="country" className="field" autoComplete="country-name" value={country} onChange={(e) => setCountry(e.target.value)} aria-invalid={!!errors.country} aria-describedby={errors.country ? 'err-country' : undefined}>
+                    <option value="">Select your country</option>
+                    {COUNTRIES.map((c) => <option key={c}>{c}</option>)}
+                  </select>
+                  {fieldError('country')}
                 </div>
+              </fieldset>
 
-                {/* Project Details */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-300 block">
-                    Tell us about your project or what problem you want to solve <span className="text-orange-500">*</span>
-                  </label>
-                  <textarea
-                    required
-                    rows={4}
-                    placeholder="Describe your website goals, AI agent tasks, current operational bottlenecks, or specific features you need..."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    className="w-full p-3.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-orange-500 resize-none"
-                  />
+              <fieldset aria-describedby={errors.services ? 'err-services' : undefined}>
+                <legend className="eyebrow mb-2">Services you’re interested in <span className="text-orange-400" aria-hidden>*</span></legend>
+                <p className="text-xs text-[var(--color-ivory-dim)] mb-4">Choose all that apply.</p>
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {SERVICES.map((s, i) => {
+                    const on = services.includes(s.slug);
+                    return (
+                      <label key={s.slug} className={`flex items-center gap-3 rounded-2xl border px-4 py-3 cursor-pointer transition-colors ${on ? 'border-orange-400/50 bg-orange-500/10' : 'border-white/10 hover:border-white/25'}`}>
+                        <input type="checkbox" className="sr-only peer" checked={on} onChange={() => toggleService(s.slug)} data-field={i === 0 ? 'services' : undefined} />
+                        <span className={`grid place-items-center h-5 w-5 rounded-md border shrink-0 peer-focus-visible:ring-2 peer-focus-visible:ring-orange-400 ${on ? 'bg-orange-500 border-orange-500 text-[#0b0d12]' : 'border-white/25'}`}>{on && <Check className="w-3.5 h-3.5" />}</span>
+                        <span className="text-sm text-[var(--color-ivory)]">{s.title}</span>
+                      </label>
+                    );
+                  })}
                 </div>
+                {fieldError('services')}
+              </fieldset>
 
-                {errorMessage && (
-                  <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
-                    <span>{errorMessage}</span>
-                  </div>
-                )}
-
-                {/* Submit Action */}
-                <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="text-[11px] text-slate-500 flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Direct submission to Studio CRM</span>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full sm:w-auto px-8 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 active:bg-orange-700 font-bold text-xs text-white flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 transition-all cursor-pointer disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <span>Saving your inquiry...</span>
-                    ) : (
-                      <>
-                        <span>Send Project Inquiry</span>
-                        <Send className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
+              <fieldset className="grid sm:grid-cols-2 gap-5">
+                <legend className="eyebrow mb-5 col-span-full">Scope</legend>
+                <div>
+                  {label('budget', 'Project budget range')}
+                  <select id="budget" data-field="budget" className="field" value={budget} onChange={(e) => setBudget(e.target.value)} aria-invalid={!!errors.budget} aria-describedby={errors.budget ? 'err-budget' : 'budget-hint'}>
+                    <option value="">Select a range</option>
+                    {BUDGET_RANGES.map((b) => <option key={b}>{b}</option>)}
+                  </select>
+                  {errors.budget ? fieldError('budget') : <p id="budget-hint" className="mt-1.5 text-xs text-[var(--color-ivory-dim)]">USD planning range — not a quote.</p>}
                 </div>
-              </form>
-            )}
-          </div>
+                <div>
+                  {label('timeline', 'Desired timeline')}
+                  <select id="timeline" data-field="timeline" className="field" value={timeline} onChange={(e) => setTimeline(e.target.value)} aria-invalid={!!errors.timeline} aria-describedby={errors.timeline ? 'err-timeline' : undefined}>
+                    <option value="">Select a timeline</option>
+                    {TIMELINES.map((t) => <option key={t}>{t}</option>)}
+                  </select>
+                  {fieldError('timeline')}
+                </div>
+                <div className="sm:col-span-2">
+                  {label('description', 'Project description')}
+                  <textarea id="description" data-field="description" rows={6} className="field resize-y" placeholder="What are you looking to build or improve? Any goals, links or deadlines are helpful." value={description} onChange={(e) => setDescription(e.target.value)} aria-invalid={!!errors.description} aria-describedby={errors.description ? 'err-description' : 'desc-count'} />
+                  {errors.description ? fieldError('description') : <p id="desc-count" className="mt-1.5 text-xs text-[var(--color-ivory-dim)] text-right">{description.length} / 4000</p>}
+                </div>
+                <div className="sm:col-span-2">
+                  {label('referral', 'How did you find us?', true)}
+                  <select id="referral" className="field" value={referral} onChange={(e) => setReferral(e.target.value)}>
+                    <option value="">Select an option</option>
+                    {REFERRAL_SOURCES.map((r) => <option key={r}>{r}</option>)}
+                  </select>
+                </div>
+              </fieldset>
+
+              {status === 'error' && serverError && (
+                <div role="alert" className="rounded-2xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm text-rose-100 flex gap-3">
+                  <AlertCircle className="w-5 h-5 shrink-0 text-rose-300" />
+                  <span>{serverError} If the problem continues, email <a href={`mailto:${SITE.email}`} className="underline">{SITE.email}</a> — your details are still in the form.</span>
+                </div>
+              )}
+              {Object.keys(errors).length > 0 && (
+                <p role="alert" className="text-sm text-rose-300">Please fix the highlighted fields above.</p>
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+                <button type="submit" disabled={status === 'submitting'} className="btn-primary !px-8 disabled:opacity-70 disabled:cursor-wait" id="contact-submit">
+                  {status === 'submitting' ? (<><Loader2 className="w-4 h-4 animate-spin" /> Sending…</>) : (<>Send inquiry <ArrowRight className="w-4 h-4" /></>)}
+                </button>
+                <p className="text-xs text-[var(--color-ivory-dim)] flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-orange-400" />No obligation. We never share your details.</p>
+              </div>
+            </form>
+          </Reveal>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 };

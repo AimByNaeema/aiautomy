@@ -1,203 +1,217 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, Bot, Layout, Zap, Layers, FolderKanban, HelpCircle, Tag, Mail } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { SERVICES, serviceHref } from '../data/services';
+import { SITE } from '../data/site';
+
+export const Logo: React.FC<{ compact?: boolean }> = ({ compact }) => (
+  <span className="flex items-center gap-2.5">
+    <span className="relative grid place-items-center h-9 w-9 rounded-xl bg-gradient-to-br from-[#2a3246] to-[#0b0f18] border border-white/10 overflow-hidden">
+      <span className="absolute h-3.5 w-3.5 rounded-full bg-orange-500 shadow-[0_0_18px_rgba(255,107,31,0.9)]" />
+      <span className="absolute inset-[5px] rounded-full border border-orange-400/40" />
+    </span>
+    <span className="leading-none">
+      <span className="font-display text-[1.15rem] font-semibold tracking-tight text-[var(--color-ivory)]">
+        AI<span className="text-orange-400">AUTOMY</span>
+      </span>
+      {!compact && (
+        <span className="hidden sm:block text-[9.5px] font-mono uppercase tracking-[0.22em] text-[var(--color-ivory-dim)] mt-1">
+          AI · Web &amp; 3D Studio
+        </span>
+      )}
+    </span>
+  </span>
+);
+
+const NAV = [
+  { name: 'Services', href: '/services', mega: true },
+  { name: 'AI Agents', href: '/ai-agents' },
+  { name: 'Web & 3D', href: '/web-development' },
+  { name: 'Industries', href: '/industries' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'Process', href: '/how-it-works' },
+  { name: 'Pricing', href: '/pricing' },
+  { name: 'Contact', href: '/contact' },
+];
 
 interface NavbarProps {
   onOpenGetStarted?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile drawer on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname]);
+    setOpen(false);
+    setMegaOpen(false);
+  }, [location.pathname, location.search]);
 
-  const navLinks = [
-    { name: 'Home', href: '/', icon: null },
-    { name: 'AI Agents', href: '/ai-agents', icon: Bot },
-    { name: 'Web Development', href: '/web-development', icon: Layout },
-    { name: 'Solutions', href: '/solutions', icon: Zap },
-    { name: 'Projects', href: '/projects', icon: FolderKanban },
-    { name: 'How It Works', href: '/how-it-works', icon: HelpCircle },
-    { name: 'Pricing', href: '/pricing', icon: Tag },
-    { name: 'Contact', href: '/contact', icon: Mail },
-  ];
+  // Lock scroll and support Escape while the mobile menu is open
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
 
-  const isActive = (path: string) => {
-    if (path === '/' && location.pathname === '/') return true;
-    if (path !== '/' && location.pathname.startsWith(path)) return true;
-    return false;
-  };
+  const isActive = (href: string) => location.pathname === href || location.pathname.startsWith(`${href}/`);
 
   return (
     <header
       id="main-navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        isScrolled
-          ? 'bg-slate-950/95 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-slate-950/20 py-3'
-          : 'bg-slate-950/90 md:bg-slate-950/80 backdrop-blur-sm border-b border-slate-800/40 py-3.5'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open ? 'bg-[rgba(5,7,12,0.82)] backdrop-blur-xl border-b border-white/[0.06]' : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
-          {/* Logo & Wordmark */}
-          <Link
-            id="brand-logo-link"
-            to="/"
-            className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-orange-500 rounded-lg p-1 shrink-0"
-          >
-            <div className="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center shadow-md shadow-orange-500/20 text-white font-bold text-base group-hover:bg-orange-600 transition-colors">
-              <span className="font-mono text-sm tracking-tighter">AI</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-base font-bold text-white tracking-tight flex items-center gap-1 font-sans">
-                AI<span className="text-orange-500 text-xs font-extrabold uppercase px-1.5 py-0.5 rounded bg-orange-500/10 border border-orange-500/30">AUTOMY</span>
-              </span>
-              <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase hidden sm:block">
-                Digital Employees & Websites
-              </span>
-            </div>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] btn-primary">
+        Skip to content
+      </a>
+      <div className="container-x flex items-center justify-between h-[72px] gap-6">
+        <Link to="/" id="brand-logo-link" aria-label="AIAUTOMY home" className="shrink-0">
+          <Logo />
+        </Link>
+
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1">
+          {NAV.map((item) =>
+            item.mega ? (
+              <div
+                key={item.name}
+                className="relative"
+                onMouseEnter={() => setMegaOpen(true)}
+                onMouseLeave={() => setMegaOpen(false)}
+              >
+                <div className="flex items-center">
+                  <NavLink
+                    to={item.href}
+                    className={`px-3 py-2 text-[13.5px] font-medium rounded-full transition-colors ${
+                      isActive(item.href) ? 'text-white' : 'text-[var(--color-ivory-dim)] hover:text-white'
+                    }`}
+                  >
+                    {item.name}
+                  </NavLink>
+                  <button
+                    type="button"
+                    aria-label="Show all services"
+                    aria-expanded={megaOpen}
+                    aria-controls="services-mega"
+                    onClick={() => setMegaOpen((v) => !v)}
+                    className="-ml-2 p-1 text-[var(--color-ivory-dim)] hover:text-white rounded-full"
+                  >
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${megaOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                </div>
+                <div
+                  id="services-mega"
+                  className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 transition-all duration-200 ${
+                    megaOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-1'
+                  }`}
+                >
+                  <div className="w-[720px] rounded-3xl surface backdrop-blur-xl p-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] grid grid-cols-2 gap-1">
+                    {SERVICES.map((s) => (
+                      <Link
+                        key={s.slug}
+                        to={serviceHref(s)}
+                        className="group flex items-start gap-3 rounded-2xl p-3 hover:bg-white/[0.04] focus:bg-white/[0.05]"
+                        onFocus={() => setMegaOpen(true)}
+                      >
+                        <span className="font-mono text-[11px] text-orange-400 pt-0.5">{s.number}</span>
+                        <span>
+                          <span className="block text-sm font-semibold text-[var(--color-ivory)] group-hover:text-white">{s.title}</span>
+                          <span className="block text-xs text-[var(--color-ivory-dim)] mt-0.5 line-clamp-1">{s.tagline}</span>
+                        </span>
+                      </Link>
+                    ))}
+                    <Link to="/services" className="col-span-2 mt-1 flex items-center justify-between rounded-2xl px-4 py-3 bg-orange-500/10 border border-orange-400/20 text-sm text-orange-200 hover:bg-orange-500/15">
+                      Explore the full services ecosystem <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <NavLink
+                key={item.name}
+                to={item.href}
+                className={`px-3 py-2 text-[13.5px] font-medium rounded-full transition-colors ${
+                  isActive(item.href) ? 'text-white' : 'text-[var(--color-ivory-dim)] hover:text-white'
+                }`}
+              >
+                {item.name}
+              </NavLink>
+            )
+          )}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link to="/contact" id="btn-nav-start-project" className="hidden sm:inline-flex btn-primary !py-2.5 !px-5 !text-sm">
+            Start a Project <ArrowRight className="w-4 h-4" />
           </Link>
-
-          {/* Desktop Navigation */}
-          <nav id="desktop-nav" className="hidden xl:flex items-center gap-1" aria-label="Main Navigation">
-            {navLinks.map((link) => {
-              const active = isActive(link.href);
-              return (
-                <Link
-                  key={link.name}
-                  id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  to={link.href}
-                  className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                    active
-                      ? 'text-orange-400 bg-slate-900 border border-slate-800 font-semibold'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-850'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop Nav for Medium-Large Screens */}
-          <nav id="desktop-nav-compact" className="hidden lg:flex xl:hidden items-center gap-1" aria-label="Compact Navigation">
-            {navLinks.slice(0, 6).map((link) => {
-              const active = isActive(link.href);
-              return (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                    active
-                      ? 'text-orange-400 bg-slate-900 border border-slate-800 font-semibold'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-850'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-            <Link
-              to="/pricing"
-              className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                isActive('/pricing') ? 'text-orange-400 bg-slate-900' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              Pricing
-            </Link>
-          </nav>
-
-          {/* Right Action Button: Primary CTA */}
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
-            <Link
-              id="btn-nav-start-project"
-              to="/contact"
-              className="px-5 py-2.5 text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 active:bg-orange-700 rounded-lg shadow-md shadow-orange-500/25 transition-all duration-150 flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-slate-950 cursor-pointer"
-            >
-              <span>Start Your Project</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/* Mobile Hamburger Toggle */}
-          <div className="flex lg:hidden items-center gap-2">
-            <Link
-              id="btn-mobile-start-project"
-              to="/contact"
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-orange-500 hover:bg-orange-600 rounded-md shadow-sm"
-            >
-              Start Project
-            </Link>
-            <button
-              id="btn-mobile-menu-toggle"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          <button
+            id="btn-mobile-menu-toggle"
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="xl:hidden grid place-items-center h-11 w-11 rounded-full border border-white/10 text-[var(--color-ivory)] hover:bg-white/5"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-drawer"
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-drawer"
-          className="lg:hidden bg-slate-950 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3 shadow-2xl animate-in fade-in slide-in-from-top-3 duration-150"
-        >
-          <div className="flex flex-col space-y-1">
-            {navLinks.map((link) => {
-              const IconComp = link.icon;
-              return (
+      {/* Mobile / tablet menu */}
+      <div
+        id="mobile-drawer"
+        className={`xl:hidden fixed inset-x-0 top-[72px] h-[calc(100dvh-72px)] bg-[var(--color-ink)] overflow-y-auto transition-[opacity,visibility] duration-200 ${
+          open ? 'opacity-100 visible' : 'opacity-0 invisible'
+        }`}
+        aria-hidden={!open}
+      >
+        <nav aria-label="Mobile navigation" className="container-x py-8 flex flex-col min-h-full">
+          <ul className="space-y-1">
+            {[{ name: 'Home', href: '/' }, ...NAV].map((item, i) => (
+              <li key={item.name}>
                 <Link
-                  key={link.name}
-                  to={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2.5 text-sm font-medium rounded-lg flex items-center gap-2.5 ${
-                    isActive(link.href)
-                      ? 'text-orange-400 bg-slate-900 border border-slate-800 font-semibold'
-                      : 'text-slate-200 hover:text-white hover:bg-slate-900'
+                  to={item.href}
+                  tabIndex={open ? 0 : -1}
+                  className={`flex items-center justify-between py-3.5 border-b border-white/[0.06] font-display text-[1.9rem] leading-none ${
+                    (item.href === '/' ? location.pathname === '/' : isActive(item.href)) ? 'text-orange-400' : 'text-[var(--color-ivory)]'
                   }`}
                 >
-                  {IconComp && <IconComp className="w-4 h-4 text-orange-400 shrink-0" />}
-                  <span>{link.name}</span>
+                  <span>
+                    <span className="font-mono text-[11px] text-[var(--color-ivory-dim)] mr-3 align-middle">{String(i + 1).padStart(2, '0')}</span>
+                    {item.name}
+                  </span>
+                  <ArrowUpRight className="w-5 h-5 text-[var(--color-ivory-dim)]" />
                 </Link>
-              );
-            })}
-          </div>
-
-          <div className="pt-3 border-t border-slate-800 flex flex-col gap-2">
-            <Link
-              to="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-3 text-sm font-semibold text-white bg-orange-500 hover:bg-orange-600 rounded-lg text-center flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20"
-            >
-              <span>Start Your Project</span>
-              <ArrowRight className="w-4 h-4" />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto pt-10 space-y-4">
+            <Link to="/contact" tabIndex={open ? 0 : -1} className="btn-primary w-full">
+              Start a Project <ArrowRight className="w-4 h-4" />
             </Link>
+            <a href={`mailto:${SITE.email}`} tabIndex={open ? 0 : -1} className="block text-center text-sm text-[var(--color-ivory-dim)] font-mono">
+              {SITE.email}
+            </a>
           </div>
-        </div>
-      )}
+        </nav>
+      </div>
     </header>
   );
 };
-

@@ -16,6 +16,14 @@ const LEAD_STATUSES = ['new', 'contacted', 'qualified', 'proposal_sent', 'closed
 // src/lib/firebase.ts (same validation, same defaults).
 router.post('/', publicWriteLimiter, async (req, res) => {
   const body = req.body || {};
+
+  // Spam protection: `company_fax` is a hidden honeypot field that real
+  // visitors never see or fill in. Automated submissions that fill it are
+  // rejected with a clear error (nothing is silently discarded).
+  if (typeof body.company_fax === 'string' && body.company_fax.trim() !== '') {
+    return res.status(400).json({ success: false, error: 'Your submission could not be verified. Please email us directly.' });
+  }
+
   const full_name = sanitizeText(body.full_name);
   const email = body.email ? String(body.email).trim() : '';
   const message = sanitizeText(body.message);

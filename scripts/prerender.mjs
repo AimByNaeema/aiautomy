@@ -40,8 +40,18 @@ const PORT = 4173;
 // /login are deliberately excluded (robots.txt already disallows them).
 const ROUTES = [
   '/',
+  '/services',
   '/ai-agents',
   '/web-development',
+  '/services/business-automation',
+  '/services/ai-marketing',
+  '/services/ai-video',
+  '/services/ai-seo',
+  '/services/lead-generation',
+  '/services/ecommerce-ai',
+  '/services/data-intelligence',
+  '/services/custom-engineering',
+  '/industries',
   '/solutions',
   '/platform',
   '/features',
@@ -51,11 +61,13 @@ const ROUTES = [
   '/resources',
   '/get-started',
   '/contact',
-    '/uk',
-    '/us',
+  '/privacy',
+  '/terms',
+  '/uk',
+  '/us',
 ];
 
-function waitForServer(url, tries = 40)
+function waitForServer(url, tries = 40) {
   return new Promise((resolve, reject) => {
     const attempt = (n) => {
       fetch(url)
@@ -85,7 +97,8 @@ async function main() {
   try {
     await waitForServer(`http://localhost:${PORT}/`);
 
-    const browser = await chromium.launch();
+    // Set CHROME_PATH to use an installed Chrome instead of Playwright's bundled browser.
+    const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 
     for (const route of ROUTES) {
       const url = `http://localhost:${PORT}${route}`;

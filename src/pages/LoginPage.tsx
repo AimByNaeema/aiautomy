@@ -183,7 +183,7 @@ export const LoginPage: React.FC = () => {
                     <label className="text-xs font-semibold text-slate-300 block">
                       Password
                     </label>
-                    <a href="#" className="text-[11px] text-orange-400 hover:underline">
+                    <a href="mailto:aiautomys@gmail.com?subject=Account%20password%20help" className="text-[11px] text-orange-400 hover:underline">
                       Forgot Password?
                     </a>
                   </div>

@@ -222,6 +222,8 @@ export interface ProjectLeadSubmission {
   project_timeline?: string;
   message: string;
   source_page?: string;
+  /** Honeypot — must stay empty. Present only so the backend can reject bots. */
+  company_fax?: string;
 }
 
 export type ProjectStatus =

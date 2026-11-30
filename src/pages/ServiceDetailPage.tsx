@@ -1,0 +1,168 @@
+import React from 'react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, Check, Info } from 'lucide-react';
+import { SERVICES, getServiceBySlug, serviceHref } from '../data/services';
+import { PORTFOLIO } from '../data/portfolio';
+import { usePageMetadata } from '../hooks/usePageMetadata';
+import { useJsonLd } from '../hooks/useJsonLd';
+import { PageHero } from '../components/ui/PageHero';
+import { Reveal, SectionHeading } from '../components/ui/Reveal';
+import { ServiceShowcase } from '../components/ui/ServiceShowcase';
+import { ServiceCard } from '../components/home/ServicesGrid';
+import { StatusBadge } from '../components/home/PortfolioShowcase';
+import { FinalCta, PROCESS } from '../components/home/HomeSections';
+import { SITE } from '../data/site';
+
+export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp }) => {
+  const params = useParams();
+  const service = getServiceBySlug(slugProp ?? params.slug);
+
+  usePageMetadata({
+    title: service ? `${service.title} | AIAUTOMY` : 'Services | AIAUTOMY',
+    description: service ? `${service.summary} ${service.tagline}` : 'AIAUTOMY services.',
+  });
+
+  useJsonLd(
+    service
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: service.title,
+          description: service.intro,
+          serviceType: service.title,
+          areaServed: 'Worldwide',
+          provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+          url: `${SITE.url}${serviceHref(service)}`,
+        }
+      : null
+  );
+
+  if (!service) return <Navigate to="/services" replace />;
+
+  const related = SERVICES.filter((s) => s.slug !== service.slug && (s.group === service.group)).slice(0, 3);
+  const projects = PORTFOLIO.filter((p) => p.services.includes(service.slug));
+
+  return (
+    <div>
+      <PageHero
+        eyebrow={`Service ${service.number} · ${service.group}`}
+        crumbs={[{ label: 'Services', href: '/services' }, { label: service.shortTitle }]}
+        title={service.title}
+        intro={service.intro}
+        aside={
+          <Reveal className="rounded-[28px] glass p-7">
+            <p className="serif-accent text-3xl leading-tight text-orange-200">“{service.tagline}”</p>
+            <p className="mt-5 text-sm text-[var(--color-ivory-dim)]">Ideal for</p>
+            <ul className="mt-3 space-y-2">
+              {service.idealFor.map((x) => (
+                <li key={x} className="flex gap-2 text-sm text-[var(--color-ivory)]"><span className="text-orange-400">—</span>{x}</li>
+              ))}
+            </ul>
+          </Reveal>
+        }
+      >
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Link to={`/contact?services=${service.slug}`} className="btn-primary">Start a {service.shortTitle} project <ArrowRight className="w-4 h-4" /></Link>
+          <a href="#capabilities-list" className="btn-ghost">See capabilities</a>
+        </div>
+      </PageHero>
+
+      <section aria-label={`${service.title} showcase`} className="pb-24">
+        <div className="container-x">
+          <Reveal>
+            <ServiceShowcase service={service} />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="capabilities-list" aria-labelledby="cap-title" className="py-24 border-t border-white/[0.06]">
+        <div className="container-x grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4">
+            <SectionHeading eyebrow="Capabilities" title={<span id="cap-title">What’s <span className="serif-accent text-orange-400">included.</span></span>} intro="Pick one capability or combine several — every engagement is scoped to what you need." />
+          </div>
+          <ul className="lg:col-span-8 grid sm:grid-cols-2 border-t border-l border-white/[0.06]">
+            {service.capabilities.map((c, i) => (
+              <Reveal as="li" key={c} delay={(i % 2) * 60} className="flex items-center gap-4 border-r border-b border-white/[0.06] px-5 py-5 hover:bg-white/[0.02] transition-colors">
+                <span className="font-mono text-[11px] text-orange-300/80 w-6">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[var(--color-ivory)]">{c}</span>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="outcomes-title" className="py-24 border-t border-white/[0.06]">
+        <div className="container-x grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4">
+            <SectionHeading eyebrow="What you get" title={<span id="outcomes-title">Designed for <span className="serif-accent text-orange-400">outcomes.</span></span>} />
+          </div>
+          <div className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
+            {service.outcomes.map((o, i) => (
+              <Reveal key={o} delay={i * 60} className="rounded-[24px] surface p-6 flex gap-4">
+                <span className="grid place-items-center h-9 w-9 shrink-0 rounded-xl bg-orange-500/15 text-orange-300"><Check className="w-4 h-4" /></span>
+                <p className="text-[var(--color-ivory)] leading-relaxed">{o}</p>
+              </Reveal>
+            ))}
+            {service.note && (
+              <Reveal className="sm:col-span-2 rounded-[24px] border border-blue-400/20 bg-blue-500/[0.06] p-6 flex gap-4">
+                <Info className="w-5 h-5 shrink-0 text-blue-300 mt-0.5" />
+                <p className="text-sm text-[var(--color-ivory)] leading-relaxed">{service.note}</p>
+              </Reveal>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="svc-process-title" className="py-24 border-t border-white/[0.06]">
+        <div className="container-x">
+          <SectionHeading eyebrow="How it runs" title={<span id="svc-process-title">Our six-stage <span className="serif-accent text-orange-400">process.</span></span>} className="mb-12" />
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            {PROCESS.map((p, i) => (
+              <Reveal as="li" key={p.n} delay={i * 50} className="rounded-[22px] surface p-5">
+                <span className="font-mono text-xs text-orange-300">{p.n}</span>
+                <h3 className="mt-3 font-display text-xl text-[var(--color-ivory)]">{p.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--color-ivory-dim)]">{p.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal className="mt-8"><Link to="/how-it-works" className="text-sm text-orange-300 hover:text-orange-200 inline-flex items-center gap-2">Read about our process and safeguards <ArrowUpRight className="w-4 h-4" /></Link></Reveal>
+        </div>
+      </section>
+
+      {projects.length > 0 && (
+        <section aria-labelledby="svc-work-title" className="py-24 border-t border-white/[0.06]">
+          <div className="container-x">
+            <SectionHeading eyebrow="Related work" title={<span id="svc-work-title">Projects &amp; <span className="serif-accent text-orange-400">concepts.</span></span>} className="mb-10" />
+            <div className="grid md:grid-cols-2 gap-4">
+              {projects.map((p) => (
+                <Reveal key={p.slug}>
+                  <Link to={`/projects#${p.slug}`} className="group flex items-start justify-between gap-6 rounded-[24px] surface p-6 hover:border-white/20 transition-colors">
+                    <span>
+                      <StatusBadge status={p.status} />
+                      <span className="block mt-3 font-display text-2xl text-[var(--color-ivory)]">{p.name}</span>
+                      <span className="block mt-2 text-sm text-[var(--color-ivory-dim)]">{p.summary}</span>
+                    </span>
+                    <ArrowUpRight className="w-5 h-5 shrink-0 text-[var(--color-ivory-dim)] group-hover:text-orange-300" />
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-title" className="py-24 border-t border-white/[0.06]">
+          <div className="container-x">
+            <SectionHeading eyebrow="Pairs well with" title={<span id="related-title">Related <span className="serif-accent text-orange-400">services.</span></span>} className="mb-10" />
+            <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-4">
+              {related.map((s, i) => <ServiceCard key={s.slug} service={s} index={i} />)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <FinalCta title={<>Ready to talk about <span className="serif-accent text-orange-400">{service.shortTitle}?</span></>} />
+    </div>
+  );
+};
