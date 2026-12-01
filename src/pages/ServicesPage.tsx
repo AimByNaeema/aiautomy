@@ -39,7 +39,7 @@ export const ServicesPage: React.FC = () => {
         <Link to="/contact" className="btn-primary mt-8">Start a project <ArrowRight className="w-4 h-4" /></Link>
       </PageHero>
       <ServicesExplorer />
-      <ServicesGrid />
+      <ServicesGrid imageVariant="render" />
       <FinalCta />
     </>
   );

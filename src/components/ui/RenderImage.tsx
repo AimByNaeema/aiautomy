@@ -15,7 +15,9 @@ export type RenderKey =
   | 'finance-operations' | 'startups' | 'local-businesses';
 
 /** Photo-only keys (no 3D render exists for these). */
-export type PhotoKey = 'project-ecommerce-growth-ai' | 'project-cafebot' | 'project-reel-lab';
+export type PhotoKey =
+  | 'project-ecommerce-growth-ai' | 'project-cafebot' | 'project-reel-lab'
+  | 'project-orbit-3d-launch' | 'project-flowline-automation' | 'project-pulse-dashboard';
 export type CardImageKey = RenderKey | PhotoKey;
 
 export const renderSrc = (key: RenderKey, w: 640 | 1200 = 1200) => `/images/renders/${key}-${w}.webp`;
@@ -35,15 +37,18 @@ type Props = {
   /** CSS sizes attribute; defaults suit a card in a 2–3 column grid. */
   sizes?: string;
   priority?: boolean;
+  /** 'render' forces the 3D studio render even when a photo exists. */
+  variant?: 'photo' | 'render';
 };
 
-export const RenderImage: React.FC<Props> = ({ name, alt, className = '', imgClassName = '', sizes = '(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw', priority }) => {
-  const photo = CARD_PHOTOS[name];
+export const RenderImage: React.FC<Props> = ({ name, alt, className = '', imgClassName = '', sizes = '(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw', priority, variant = 'photo' }) => {
+  const photo = variant === 'render' ? undefined : CARD_PHOTOS[name];
+  const src = (w: 640 | 1200) => (photo ? cardPhotoUrl(photo.id, w) : renderSrc(name as RenderKey, w));
   return (
     <div className={`render-frame relative overflow-hidden bg-[#0b1020] ${className}`}>
       <img
-        src={cardImageSrc(name, 1200)}
-        srcSet={`${cardImageSrc(name, 640)} 640w, ${cardImageSrc(name, 1200)} 1200w`}
+        src={src(1200)}
+        srcSet={`${src(640)} 640w, ${src(1200)} 1200w`}
         sizes={sizes}
         alt={photo?.alt ?? alt}
         width={1200}

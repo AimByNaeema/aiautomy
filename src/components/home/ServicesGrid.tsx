@@ -12,7 +12,7 @@ const tintBg: Record<Service['tint'], string> = {
   ivory: 'from-white/[0.05]',
 };
 
-export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: number }> = ({ service, large, index = 0 }) => {
+export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: number; imageVariant?: 'photo' | 'render' | 'none' }> = ({ service, large, index = 0, imageVariant = 'photo' }) => {
   const tilt = useTilt<HTMLAnchorElement>(large ? 4 : 6);
   return (
     <Reveal delay={(index % 3) * 80} className={`h-full ${large ? 'md:col-span-2 lg:col-span-3' : 'lg:col-span-2'}`}>
@@ -27,12 +27,15 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
           <span className="font-mono text-xs text-orange-300">{service.number}</span>
           <span className="chip !text-[10px] font-mono uppercase tracking-wider">{service.group}</span>
         </div>
+{imageVariant !== 'none' && (
         <RenderImage
           name={service.slug as RenderKey}
-          alt={`3D illustration for ${service.title}`}
+          variant={imageVariant === 'render' ? 'render' : 'photo'}
+          alt={`Illustration for ${service.title}`}
           className={`relative z-[2] my-5 rounded-2xl border border-white/[0.06] ${large ? 'aspect-[16/8]' : 'aspect-[16/10]'}`}
           sizes={large ? '(min-width: 1024px) 45vw, (min-width: 768px) 90vw, 100vw' : '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw'}
         />
+        )}
         <h3 className="relative z-[2] font-display text-2xl leading-tight text-[var(--color-ivory)]">{service.title}</h3>
         <p className="relative z-[2] mt-3 text-sm leading-relaxed text-[var(--color-ivory-dim)]">{service.summary}</p>
         <ul className="relative z-[2] mt-5 flex flex-wrap gap-1.5" aria-label="Key capabilities">
@@ -49,7 +52,7 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
   );
 };
 
-export const ServicesGrid: React.FC<{ showHeading?: boolean }> = ({ showHeading = true }) => (
+export const ServicesGrid: React.FC<{ showHeading?: boolean; imageVariant?: 'photo' | 'render' }> = ({ showHeading = true, imageVariant = 'photo' }) => (
   <section id="capabilities" aria-labelledby="capabilities-title" className="relative py-24 md:py-32">
     <div className="container-x">
       {showHeading && (
@@ -71,7 +74,7 @@ export const ServicesGrid: React.FC<{ showHeading?: boolean }> = ({ showHeading 
       )}
       <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-5">
         {SERVICES.map((s, i) => (
-          <ServiceCard key={s.slug} service={s} large={i < 2 || i >= 8} index={i} />
+          <ServiceCard key={s.slug} service={s} large={i < 2 || i >= 8} index={i} imageVariant={imageVariant} />
         ))}
       </div>
     </div>

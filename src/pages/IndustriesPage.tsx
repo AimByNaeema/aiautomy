@@ -17,6 +17,7 @@ const IndustryCard: React.FC<{ ind: Industry; index: number }> = ({ ind, index }
       <TiltLayers />
       <RenderImage
         name={ind.slug as RenderKey}
+        variant="render"
         alt={`3D illustration for ${ind.name}`}
         className="relative z-[2] -mx-7 -mt-7 md:-mx-9 md:-mt-9 mb-7 aspect-[16/8]"
         sizes="(min-width: 768px) 50vw, 100vw"

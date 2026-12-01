@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { SERVICES, SERVICE_GROUPS, serviceHref } from '../../data/services';
 import { Reveal, SectionHeading } from '../ui/Reveal';
-import { RenderImage, type RenderKey } from '../ui/RenderImage';
 
 const R = 150; // node orbit radius in the 400x400 diagram
 
@@ -121,13 +120,7 @@ export const ServicesExplorer: React.FC = () => {
 
           {/* Detail panel */}
           <div className="min-w-0 md:col-span-1 lg:col-span-5" id="explorer-panel" role="tabpanel" aria-labelledby={`tab-${active.slug}`} aria-live="polite">
-              <div key={active.slug} className="rounded-[28px] surface p-7 md:p-8 animate-panel-in overflow-hidden">
-                <RenderImage
-                  name={active.slug as RenderKey}
-                  alt={`3D illustration for ${active.title}`}
-                  className="-mx-7 -mt-7 md:-mx-8 md:-mt-8 mb-6 aspect-[16/8]"
-                  sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw"
-                />
+              <div key={active.slug} className="rounded-[28px] surface p-7 md:p-8 animate-panel-in">
                 <p className="font-mono text-xs text-orange-300 mb-3">{active.number} · {active.group}</p>
                 <h3 className="font-display text-3xl leading-tight text-[var(--color-ivory)]">{active.title}</h3>
                 <p className="mt-2 serif-accent text-xl text-orange-200/90">{active.tagline}</p>

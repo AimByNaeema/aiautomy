@@ -8,7 +8,6 @@ import { useJsonLd } from '../hooks/useJsonLd';
 import { PageHero } from '../components/ui/PageHero';
 import { Reveal, SectionHeading } from '../components/ui/Reveal';
 import { ServiceShowcase } from '../components/ui/ServiceShowcase';
-import { RenderImage, type RenderKey } from '../components/ui/RenderImage';
 import { ServiceCard } from '../components/home/ServicesGrid';
 import { StatusBadge } from '../components/home/PortfolioShowcase';
 import { FinalCta, PROCESS } from '../components/home/HomeSections';
@@ -51,14 +50,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
         title={service.title}
         intro={service.intro}
         aside={
-          <Reveal className="rounded-[28px] glass p-7 overflow-hidden">
-            <RenderImage
-              name={service.slug as RenderKey}
-              alt={`3D illustration for ${service.title}`}
-              className="-mx-7 -mt-7 mb-6 aspect-[16/10]"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              priority
-            />
+          <Reveal className="rounded-[28px] glass p-7">
             <p className="serif-accent text-3xl leading-tight text-orange-200">“{service.tagline}”</p>
             <p className="mt-5 text-sm text-[var(--color-ivory-dim)]">Ideal for</p>
             <ul className="mt-3 space-y-2">
@@ -164,7 +156,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
           <div className="container-x">
             <SectionHeading eyebrow="Pairs well with" title={<span id="related-title">Related <span className="serif-accent text-orange-400">services.</span></span>} className="mb-10" />
             <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-4">
-              {related.map((s, i) => <ServiceCard key={s.slug} service={s} index={i} />)}
+              {related.map((s, i) => <ServiceCard key={s.slug} service={s} index={i} imageVariant="none" />)}
             </div>
           </div>
         </section>

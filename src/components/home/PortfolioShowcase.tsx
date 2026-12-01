@@ -5,24 +5,19 @@ import { PORTFOLIO, STATUS_LABEL, type PortfolioItem } from '../../data/portfoli
 import { getServiceBySlug, serviceHref } from '../../data/services';
 import { Reveal, SectionHeading } from '../ui/Reveal';
 import { ServiceVisual } from '../ui/ServiceVisual';
-import { RenderImage, cardImageSrc, type CardImageKey } from '../ui/RenderImage';
+import { RenderImage, type CardImageKey } from '../ui/RenderImage';
 import { useTilt, TiltLayers } from '../ui/TiltCard';
 
-/**
- * Image for each project card. Projects in development use real photography;
- * studio concepts use the matching 3D studio render (clearly concept art).
- */
+/** Each project has its own photo, used nowhere else on the site. */
 const PROJECT_IMAGE: Record<string, CardImageKey> = {
   'ecommerce-growth-ai': 'project-ecommerce-growth-ai',
   cafebot: 'project-cafebot',
   'reel-lab': 'project-reel-lab',
+  'orbit-3d-launch': 'project-orbit-3d-launch',
+  'flowline-automation': 'project-flowline-automation',
+  'pulse-dashboard': 'project-pulse-dashboard',
 };
-const PROJECT_RENDER_FALLBACK: Record<string, CardImageKey> = {
-  'orbit-3d-launch': 'web-3d-development',
-  'flowline-automation': 'business-automation',
-  'pulse-dashboard': 'data-intelligence',
-};
-const projectRender = (item: PortfolioItem): CardImageKey => PROJECT_IMAGE[item.slug] ?? PROJECT_RENDER_FALLBACK[item.slug] ?? 'custom-engineering';
+const projectRender = (item: PortfolioItem): CardImageKey => PROJECT_IMAGE[item.slug] ?? 'custom-engineering';
 
 const statusStyle: Record<PortfolioItem['status'], string> = {
   live: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
@@ -39,7 +34,7 @@ export const StatusBadge: React.FC<{ status: PortfolioItem['status'] }> = ({ sta
 );
 
 /** Desktop + mobile device composition used for project previews. */
-export const DevicePreview: React.FC<{ item: PortfolioItem }> = ({ item }) => (
+export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'mock' }> = ({ item, media = 'photo' }) => (
   <div className="relative aspect-[16/11]">
     <div className="absolute left-0 top-[6%] w-[82%] rounded-xl border border-white/10 bg-[#0a0e18] overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] transition-transform duration-700 group-hover:-translate-y-1 group-hover:scale-[1.01]">
       <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/[0.06]">
@@ -48,7 +43,13 @@ export const DevicePreview: React.FC<{ item: PortfolioItem }> = ({ item }) => (
         <span className="h-2 w-2 rounded-full bg-orange-400/70" />
         <span className="ml-3 h-3.5 flex-1 max-w-[50%] rounded bg-white/[0.05]" />
       </div>
-      <RenderImage name={projectRender(item)} alt={`${item.name} preview`} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 90vw" />
+      {media === 'photo' ? (
+        <RenderImage name={projectRender(item)} alt={`${item.name} preview`} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 90vw" />
+      ) : (
+        <div className="aspect-[16/10]">
+          <ServiceVisual kind={item.visual} label={`${item.name} desktop preview`} className="h-full w-full" />
+        </div>
+      )}
     </div>
     <div className="absolute right-0 bottom-0 w-[26%] rounded-[18px] border border-white/10 bg-[#0a0e18] p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] transition-transform duration-700 group-hover:-translate-y-2">
       <div className="rounded-[13px] overflow-hidden bg-black/30 aspect-[9/17] flex items-center">
@@ -58,7 +59,7 @@ export const DevicePreview: React.FC<{ item: PortfolioItem }> = ({ item }) => (
   </div>
 );
 
-export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () => void }> = ({ item, onClose }) => {
+export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () => void; media?: 'photo' | 'mock' }> = ({ item, onClose, media = 'photo' }) => {
   const closeRef = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
     if (!item) return;
@@ -88,7 +89,7 @@ export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () =>
         </div>
         <h3 id="project-modal-title" className="font-display text-3xl md:text-4xl text-[var(--color-ivory)]">{item.name}</h3>
         <div className="group my-7">
-          <DevicePreview item={item} />
+          <DevicePreview item={item} media={media} />
         </div>
         <p className="text-[var(--color-ivory-dim)] leading-relaxed">{item.description}</p>
         {item.status === 'concept' && (
@@ -132,7 +133,7 @@ export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () =>
   );
 };
 
-export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioItem) => void; index: number }> = ({ item, onOpen, index }) => {
+export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioItem) => void; index: number; media?: 'photo' | 'mock' }> = ({ item, onOpen, index, media = 'photo' }) => {
   const tilt = useTilt<HTMLButtonElement>(4);
   return (
   <Reveal delay={(index % 2) * 100} className="h-full">
@@ -145,8 +146,8 @@ export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioI
     >
       <TiltLayers />
       <div className="relative z-[2] rounded-2xl bg-gradient-to-br from-[var(--color-midnight)] to-[var(--color-ink)] border border-white/[0.05] p-5 md:p-7 overflow-hidden">
-        <img aria-hidden alt="" src={cardImageSrc(projectRender(item), 640)} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-30 blur-2xl scale-125" />
-        <DevicePreview item={item} />
+        <div aria-hidden className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.22),transparent_65%)]" />
+        <DevicePreview item={item} media={media} />
       </div>
       <div className="relative z-[2] mt-6 flex flex-wrap items-center gap-2">
         <StatusBadge status={item.status} />
@@ -182,11 +183,11 @@ export const PortfolioShowcase: React.FC<{ limit?: number }> = ({ limit = 4 }) =
         </div>
         <div className="grid md:grid-cols-2 gap-5">
           {PORTFOLIO.slice(0, limit).map((p, i) => (
-            <ProjectCard key={p.slug} item={p} onOpen={setOpen} index={i} />
+            <ProjectCard key={p.slug} item={p} onOpen={setOpen} index={i} media="mock" />
           ))}
         </div>
       </div>
-      <ProjectModal item={open} onClose={() => setOpen(null)} />
+      <ProjectModal item={open} onClose={() => setOpen(null)} media="mock" />
     </section>
   );
 };
