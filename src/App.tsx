@@ -10,7 +10,6 @@ import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { PageViewTracker } from './components/PageViewTracker';
 import { ToastNotification } from './components/Modals';
-import ChatWidget from './components/ChatWidget';
 import { HomePage } from './pages/HomePage';
 
 // Route-level code splitting: only the homepage ships in the main bundle.
@@ -37,6 +36,18 @@ const AdminPage = named(() => import('./pages/AdminPage'), 'AdminPage');
 const UKPage = named(() => import('./pages/UKPage'), 'UKPage');
 const USPage = named(() => import('./pages/USPage'), 'USPage');
 
+// The chat assistant is not needed for first paint: load it once the browser is idle.
+const ChatWidget = lazy(() => import('./components/ChatWidget'));
+function useIdle(delay = 2500) {
+  const [ready, setReady] = useState(false);
+  React.useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    const t = window.setTimeout(() => (w.requestIdleCallback ? w.requestIdleCallback(() => setReady(true), { timeout: 2000 }) : setReady(true)), delay);
+    return () => window.clearTimeout(t);
+  }, [delay]);
+  return ready;
+}
+
 const PageFallback = () => (
   <div className="min-h-[70vh] grid place-items-center" role="status" aria-label="Loading page">
     <span className="h-10 w-10 rounded-full border-2 border-white/10 border-t-orange-500 animate-spin" />
@@ -45,6 +56,7 @@ const PageFallback = () => (
 
 export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const chatReady = useIdle();
 
   return (
     <BrowserRouter>
@@ -90,7 +102,11 @@ export default function App() {
 
         <ToastNotification message={toastMessage} onClose={() => setToastMessage(null)} />
 
-        <ChatWidget />
+        {chatReady && (
+          <Suspense fallback={null}>
+            <ChatWidget />
+          </Suspense>
+        )}
       </div>
     </BrowserRouter>
   );

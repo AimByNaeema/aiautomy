@@ -17,7 +17,16 @@ const PROJECT_IMAGE: Record<string, CardImageKey> = {
   'flowline-automation': 'project-flowline-automation',
   'pulse-dashboard': 'project-pulse-dashboard',
 };
-const projectRender = (item: PortfolioItem): CardImageKey => PROJECT_IMAGE[item.slug] ?? 'custom-engineering';
+/** The home page uses a second, different photo per project so nothing repeats. */
+const HOME_IMAGE: Record<string, CardImageKey> = {
+  'ecommerce-growth-ai': 'home-ecommerce-growth-ai',
+  cafebot: 'home-cafebot',
+  'orbit-3d-launch': 'home-orbit-3d-launch',
+  'flowline-automation': 'home-flowline-automation',
+};
+type ProjectImageSet = 'projects' | 'home';
+const projectRender = (item: PortfolioItem, set: ProjectImageSet = 'projects'): CardImageKey =>
+  (set === 'home' ? HOME_IMAGE[item.slug] : undefined) ?? PROJECT_IMAGE[item.slug] ?? 'custom-engineering';
 
 const statusStyle: Record<PortfolioItem['status'], string> = {
   live: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
@@ -34,7 +43,7 @@ export const StatusBadge: React.FC<{ status: PortfolioItem['status'] }> = ({ sta
 );
 
 /** Desktop + mobile device composition used for project previews. */
-export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'mock' }> = ({ item, media = 'photo' }) => (
+export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet }> = ({ item, media = 'photo', imageSet = 'projects' }) => (
   <div className="relative aspect-[16/11]">
     <div className="absolute left-0 top-[6%] w-[82%] rounded-xl border border-white/10 bg-[#0a0e18] overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] transition-transform duration-700 group-hover:-translate-y-1 group-hover:scale-[1.01]">
       <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/[0.06]">
@@ -44,7 +53,7 @@ export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'm
         <span className="ml-3 h-3.5 flex-1 max-w-[50%] rounded bg-white/[0.05]" />
       </div>
       {media === 'photo' ? (
-        <RenderImage name={projectRender(item)} alt={`${item.name} preview`} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 90vw" />
+        <RenderImage name={projectRender(item, imageSet as ProjectImageSet)} alt={`${item.name} preview`} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 90vw" />
       ) : (
         <div className="aspect-[16/10]">
           <ServiceVisual kind={item.visual} label={`${item.name} desktop preview`} className="h-full w-full" />
@@ -59,7 +68,7 @@ export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'm
   </div>
 );
 
-export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () => void; media?: 'photo' | 'mock' }> = ({ item, onClose, media = 'photo' }) => {
+export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () => void; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet }> = ({ item, onClose, media = 'photo', imageSet = 'projects' }) => {
   const closeRef = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
     if (!item) return;
@@ -89,7 +98,7 @@ export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () =>
         </div>
         <h3 id="project-modal-title" className="font-display text-3xl md:text-4xl text-[var(--color-ivory)]">{item.name}</h3>
         <div className="group my-7">
-          <DevicePreview item={item} media={media} />
+          <DevicePreview item={item} media={media} imageSet={imageSet} />
         </div>
         <p className="text-[var(--color-ivory-dim)] leading-relaxed">{item.description}</p>
         {item.status === 'concept' && (
@@ -133,7 +142,7 @@ export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () =>
   );
 };
 
-export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioItem) => void; index: number; media?: 'photo' | 'mock' }> = ({ item, onOpen, index, media = 'photo' }) => {
+export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioItem) => void; index: number; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet }> = ({ item, onOpen, index, media = 'photo', imageSet = 'projects' }) => {
   const tilt = useTilt<HTMLButtonElement>(4);
   return (
   <Reveal delay={(index % 2) * 100} className="h-full">
@@ -147,7 +156,7 @@ export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioI
       <TiltLayers />
       <div className="relative z-[2] rounded-2xl bg-gradient-to-br from-[var(--color-midnight)] to-[var(--color-ink)] border border-white/[0.05] p-5 md:p-7 overflow-hidden">
         <div aria-hidden className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.22),transparent_65%)]" />
-        <DevicePreview item={item} media={media} />
+        <DevicePreview item={item} media={media} imageSet={imageSet} />
       </div>
       <div className="relative z-[2] mt-6 flex flex-wrap items-center gap-2">
         <StatusBadge status={item.status} />
@@ -183,11 +192,11 @@ export const PortfolioShowcase: React.FC<{ limit?: number }> = ({ limit = 4 }) =
         </div>
         <div className="grid md:grid-cols-2 gap-5">
           {PORTFOLIO.slice(0, limit).map((p, i) => (
-            <ProjectCard key={p.slug} item={p} onOpen={setOpen} index={i} media="mock" />
+            <ProjectCard key={p.slug} item={p} onOpen={setOpen} index={i} imageSet="home" />
           ))}
         </div>
       </div>
-      <ProjectModal item={open} onClose={() => setOpen(null)} media="mock" />
+      <ProjectModal item={open} onClose={() => setOpen(null)} imageSet="home" />
     </section>
   );
 };

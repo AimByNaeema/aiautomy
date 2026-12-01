@@ -12,6 +12,7 @@
 // real domain so Google consolidates everything on www.aiautomy.com.
 
 import express from 'express';
+import compression from 'compression';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { existsSync } from 'fs';
@@ -30,12 +31,33 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.static(distDir, { index: false, redirect: false }));
+// gzip/deflate every text response (HTML, JS, CSS, JSON, SVG).
+app.use(compression());
+
+// Vite's hashed files in /assets never change, so browsers may keep them for
+// a year. Other files (renders, og image, sitemap) get a short cache, and HTML
+// is always revalidated so a new deploy shows up immediately.
+app.use(
+  express.static(distDir, {
+    index: false,
+    redirect: false,
+    setHeaders(res, filePath) {
+      if (filePath.includes(`${join('dist', 'assets')}`)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (filePath.endsWith('.html')) {
+        res.setHeader('Cache-Control', 'no-cache');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+      }
+    },
+  })
+);
 
 app.get('*', (req, res) => {
   const routePath = req.path === '/' ? '' : req.path.replace(/\/+$/, '');
   const pagePath = join(distDir, routePath, 'index.html');
 
+  res.setHeader('Cache-Control', 'no-cache');
   if (!routePath.includes('..') && existsSync(pagePath)) {
     return res.sendFile(pagePath);
   }

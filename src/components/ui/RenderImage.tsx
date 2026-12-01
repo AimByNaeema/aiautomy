@@ -17,7 +17,8 @@ export type RenderKey =
 /** Photo-only keys (no 3D render exists for these). */
 export type PhotoKey =
   | 'project-ecommerce-growth-ai' | 'project-cafebot' | 'project-reel-lab'
-  | 'project-orbit-3d-launch' | 'project-flowline-automation' | 'project-pulse-dashboard';
+  | 'project-orbit-3d-launch' | 'project-flowline-automation' | 'project-pulse-dashboard'
+  | 'home-ecommerce-growth-ai' | 'home-cafebot' | 'home-orbit-3d-launch' | 'home-flowline-automation';
 export type CardImageKey = RenderKey | PhotoKey;
 
 export const renderSrc = (key: RenderKey, w: 640 | 1200 = 1200) => `/images/renders/${key}-${w}.webp`;
