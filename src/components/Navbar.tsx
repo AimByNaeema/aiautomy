@@ -118,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                     aria-expanded={megaOpen}
                     aria-controls="services-mega"
                     onClick={() => setMegaOpen((v) => !v)}
-                    className="-ml-2 p-1 text-[var(--color-ivory-dim)] hover:text-white rounded-full"
+                    className="-ml-1.5 p-1.5 text-[var(--color-ivory-dim)] hover:text-white rounded-full"
                   >
                     <ChevronDown className={`w-3.5 h-3.5 transition-transform ${megaOpen ? 'rotate-180' : ''}`} />
                   </button>
