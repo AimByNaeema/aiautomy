@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, Clock3, Code2, Eye, Gauge, Globe2, KeyRound, Layers, LifeBuoy, Minus, Plus, ShieldCheck, Smartphone, Sparkles, UserCheck } from 'lucide-react';
 import { SERVICES, getServiceBySlug, serviceHref } from '../../data/services';
 import { INDUSTRIES, PRICING_MODELS, SITE } from '../../data/site';
+import { RenderImage, type RenderKey } from '../ui/RenderImage';
 import { Reveal, SectionHeading } from '../ui/Reveal';
+import { useCanRun3D } from '../../hooks/useCanRun3D';
+
+const NetworkGlobe = lazy(() => import('../three/NetworkGlobe'));
 
 /* ------------------------------------------------------------------ */
 export const DisciplineStrip: React.FC = () => {
@@ -62,7 +66,13 @@ export const IndustriesSection: React.FC<{ full?: boolean }> = ({ full = false }
           </Reveal>
           <Reveal className="lg:col-span-7" delay={80}>
             <div className="lg:sticky lg:top-28 rounded-[28px] surface p-7 md:p-10 overflow-hidden relative" aria-live="polite">
-              <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.16),transparent_65%)]" />
+              <RenderImage
+                key={current.slug}
+                name={current.slug as RenderKey}
+                alt={`3D illustration for ${current.name}`}
+                className="-mx-7 -mt-7 md:-mx-10 md:-mt-10 mb-8 aspect-[16/7] animate-panel-in"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+              />
               <p className="eyebrow mb-4">Solution examples</p>
               <h3 className="font-display text-3xl md:text-4xl text-[var(--color-ivory)]">{current.name}</h3>
               <p className="mt-3 text-lg text-[var(--color-ivory-dim)]">{current.summary}</p>
@@ -196,7 +206,7 @@ export const PricingModels: React.FC<{ headingAs?: 'h1' | 'h2'; compact?: boolea
         <div className={`grid md:grid-cols-2 ${compact ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-4`}>
           {models.map((m, i) => (
             <Reveal key={m.id} delay={(i % 3) * 70} className="h-full">
-              <div className={`relative h-full flex flex-col rounded-[28px] p-7 ${m.featured ? 'bg-gradient-to-b from-orange-500/[0.14] to-[var(--color-graphite)]/60 border border-orange-400/35' : 'surface'}`}>
+              <div className={`relative h-full flex flex-col rounded-[28px] p-7 ${m.featured ? 'glow-border bg-gradient-to-b from-orange-500/[0.14] to-[var(--color-graphite)]/60 border border-orange-400/35' : 'surface transition-colors duration-300 hover:border-white/20'}`}>
                 <div className="flex items-center justify-between">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-orange-300">{m.label}</p>
                   {m.featured && <span className="rounded-full bg-orange-500 px-2.5 py-1 text-[10px] font-bold text-[#0b0d12] uppercase">Popular</span>}
@@ -278,12 +288,38 @@ export const FaqSection: React.FC = () => {
 };
 
 /* ------------------------------------------------------------------ */
+/** Mounts the WebGL globe only once the CTA is close to the viewport. */
+const CtaGlobe: React.FC = () => {
+  const canRun3D = useCanRun3D();
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '400px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} aria-hidden className="pointer-events-none absolute left-1/2 top-[66%] -translate-x-1/2 aspect-square w-[170%] sm:w-[120%] md:w-[88%] lg:w-[72%] [mask-image:linear-gradient(to_bottom,black_30%,transparent_60%)]">
+      {canRun3D && near ? (
+        <Suspense fallback={null}>
+          <NetworkGlobe className="absolute inset-0 animate-panel-in" />
+        </Suspense>
+      ) : (
+        <div className="absolute inset-[9%] rounded-full border border-white/10 bg-[radial-gradient(circle_at_50%_0%,rgba(255,107,31,0.22),transparent_45%),radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1.5px)] [background-size:auto,14px_14px] shadow-[0_-30px_120px_-30px_rgba(255,107,31,0.45)]" />
+      )}
+    </div>
+  );
+};
+
 export const FinalCta: React.FC<{ title?: React.ReactNode; text?: string }> = ({ title, text }) => (
   <section aria-labelledby="final-cta-title" className="py-20 md:py-28">
     <div className="container-x">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-br from-[var(--color-midnight)] via-[#0a0f1e] to-[var(--color-ink)] px-6 py-16 md:px-16 md:py-24 text-center">
+        <div className="relative overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-br from-[var(--color-midnight)] via-[#0a0f1e] to-[var(--color-ink)] px-6 pt-16 pb-48 md:px-16 md:pt-24 md:pb-72 text-center">
           <div aria-hidden className="absolute inset-0 grid-backdrop opacity-50" />
+          <CtaGlobe />
           <div aria-hidden className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[720px] rounded-full bg-[radial-gradient(ellipse,rgba(255,107,31,0.28),transparent_65%)]" />
           <div className="relative">
             <p className="eyebrow mb-6">Start a project</p>

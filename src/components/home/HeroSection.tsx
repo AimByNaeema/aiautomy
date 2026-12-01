@@ -1,32 +1,59 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import { useCanRun3D } from '../../hooks/useCanRun3D';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bot, Globe2, Workflow, TrendingUp, Database, Megaphone } from 'lucide-react';
 
 const IntelligenceCore = lazy(() => import('../three/IntelligenceCore'));
 
-/** Decide whether to run the live WebGL scene or the static fallback. */
-function useCanRun3D() {
-  const [ok, setOk] = useState(false);
+/** Splits text into words that rise in one after another (CSS: .word-rise). */
+const Words: React.FC<{ text: string; start?: number }> = ({ text, start = 0 }) => (
+  <>
+    {text.split(' ').map((w, i) => (
+      <React.Fragment key={i}>
+        <span className="wr">
+          <span className="wr-i" style={{ '--i': start + i } as React.CSSProperties}>{w}</span>
+        </span>{' '}
+      </React.Fragment>
+    ))}
+  </>
+);
+
+/**
+ * Pointer + scroll parallax for the hero. Writes CSS variables on the section
+ * (no React re-renders): --px/--py in [-1, 1] from the pointer and --sy in
+ * [0, 1] from scroll progress through the hero.
+ */
+function useHeroParallax(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
-    try {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
-      const saveData = Boolean(nav.connection?.saveData);
-      const lowCpu = typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency < 4;
-      const lowMem = typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4;
-      const canvas = document.createElement('canvas');
-      const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-      if (!reduced && !saveData && !lowCpu && !lowMem && gl) {
-        // Defer until the browser is idle so text and CTAs paint first.
-        const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-        if (w.requestIdleCallback) w.requestIdleCallback(() => setOk(true), { timeout: 1200 });
-        else setTimeout(() => setOk(true), 300);
-      }
-    } catch {
-      setOk(false);
-    }
-  }, []);
-  return ok;
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    let px = 0, py = 0, tx = 0, ty = 0;
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const onMove = (e: PointerEvent) => {
+      tx = (e.clientX / window.innerWidth) * 2 - 1;
+      ty = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const tick = () => {
+      raf = 0;
+      px += (tx - px) * 0.12; py += (ty - py) * 0.12;
+      const sy = Math.min(1, Math.max(0, window.scrollY / (el.offsetHeight || 1)));
+      el.style.setProperty('--px', px.toFixed(4));
+      el.style.setProperty('--py', py.toFixed(4));
+      el.style.setProperty('--sy', sy.toFixed(4));
+      if (Math.abs(tx - px) > 0.002 || Math.abs(ty - py) > 0.002) raf = requestAnimationFrame(tick);
+    };
+    if (fine) window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    tick();
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [ref]);
 }
 
 const StaticCore: React.FC = () => (
@@ -42,19 +69,22 @@ const StaticCore: React.FC = () => (
 );
 
 const PANELS = [
-  { label: 'AI Agents', detail: 'Support · Sales · Research', icon: Bot, pos: 'top-[8%] left-[2%]', delay: '0s' },
-  { label: 'Websites', detail: '3D · Web apps · Ecommerce', icon: Globe2, pos: 'top-[4%] right-[4%]', delay: '1.2s' },
-  { label: 'Automation', detail: 'Workflows · CRM · Docs', icon: Workflow, pos: 'top-[44%] -left-[2%]', delay: '2.1s' },
-  { label: 'Growth', detail: 'Leads · Sales systems', icon: TrendingUp, pos: 'top-[40%] right-[-1%]', delay: '0.6s' },
-  { label: 'Data', detail: 'Dashboards · KPIs', icon: Database, pos: 'bottom-[8%] left-[8%]', delay: '1.7s' },
-  { label: 'Marketing', detail: 'Video · SEO · Content', icon: Megaphone, pos: 'bottom-[4%] right-[10%]', delay: '2.6s' },
+  { label: 'AI Agents', detail: 'Support · Sales · Research', icon: Bot, pos: 'top-[8%] left-[2%]', delay: '0s', depth: 26 },
+  { label: 'Websites', detail: '3D · Web apps · Ecommerce', icon: Globe2, pos: 'top-[4%] right-[4%]', delay: '1.2s', depth: 14 },
+  { label: 'Automation', detail: 'Workflows · CRM · Docs', icon: Workflow, pos: 'top-[44%] -left-[2%]', delay: '2.1s', depth: 34 },
+  { label: 'Growth', detail: 'Leads · Sales systems', icon: TrendingUp, pos: 'top-[40%] right-[-1%]', delay: '0.6s', depth: 22 },
+  { label: 'Data', detail: 'Dashboards · KPIs', icon: Database, pos: 'bottom-[8%] left-[8%]', delay: '1.7s', depth: 18 },
+  { label: 'Marketing', detail: 'Video · SEO · Content', icon: Megaphone, pos: 'bottom-[4%] right-[10%]', delay: '2.6s', depth: 30 },
 ];
 
 export const HeroSection: React.FC = () => {
   const canRun3D = useCanRun3D();
+  const heroRef = useRef<HTMLElement | null>(null);
+  useHeroParallax(heroRef);
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-labelledby="hero-title"
       className="relative overflow-hidden min-h-[100svh] flex items-center pt-28 pb-16 lg:pt-24"
@@ -79,9 +109,11 @@ export const HeroSection: React.FC = () => {
           </p>
           <h1
             id="hero-title"
-            className="font-display font-semibold text-[clamp(2.75rem,7vw,6.2rem)] leading-[0.95] text-[var(--color-ivory)]"
+            className="word-rise font-display font-semibold text-[clamp(2.75rem,7vw,6.2rem)] leading-[0.95] text-[var(--color-ivory)]"
+            aria-label="We build what your business needs next."
           >
-            We build what your business <span className="serif-accent text-orange-400">needs next.</span>
+            <Words text="We build what your business" />
+            <span className="serif-accent text-orange-400"><Words text="needs next." start={5} /></span>
           </h1>
           <p className="mt-7 max-w-xl text-lg md:text-xl leading-relaxed text-[var(--color-ivory-dim)]">
             We engineer intelligent AI solutions, premium websites, automation systems and digital experiences that help businesses operate smarter and grow faster.
@@ -111,7 +143,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Visual centrepiece */}
         <div className="lg:col-span-6 relative">
-          <div className="relative mx-auto aspect-square w-full max-w-[640px]">
+          <div className="hero-visual relative mx-auto aspect-square w-full max-w-[640px]">
             <div className="absolute inset-0">
               {canRun3D ? (
                 <Suspense fallback={<StaticCore />}>
@@ -124,10 +156,10 @@ export const HeroSection: React.FC = () => {
 
             {/* Floating glass panels */}
             <ul className="absolute inset-0" aria-label="What the AIAUTOMY system covers">
-              {PANELS.map(({ label, detail, icon: Icon, pos, delay }) => (
-                <li
-                  key={label}
-                  className={`absolute ${pos} glass rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 flex items-center gap-3 animate-float shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]`}
+              {PANELS.map(({ label, detail, icon: Icon, pos, delay, depth }) => (
+                <li key={label} className={`hero-panel absolute ${pos}`} style={{ '--d': depth } as React.CSSProperties}>
+                <div
+                  className="glass rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 flex items-center gap-3 animate-float shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] transition-[border-color,background-color] duration-300 hover:border-orange-400/40 hover:bg-white/[0.07]"
                   style={{ animationDelay: delay }}
                 >
                   <span className="grid place-items-center h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-orange-500/15 text-orange-300 border border-orange-400/20">
@@ -137,6 +169,7 @@ export const HeroSection: React.FC = () => {
                     <span className="block text-[13px] sm:text-sm font-semibold text-[var(--color-ivory)]">{label}</span>
                     <span className="hidden sm:block text-[11px] text-[var(--color-ivory-dim)] font-mono">{detail}</span>
                   </span>
+                </div>
                 </li>
               ))}
             </ul>

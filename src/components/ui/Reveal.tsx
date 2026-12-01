@@ -66,7 +66,7 @@ export const SectionHeading: React.FC<{
         {align === 'left' && <span className="h-px w-8 bg-orange-400/60" aria-hidden />}
         <span className={align === 'center' ? 'mx-auto' : ''}>{eyebrow}</span>
       </p>
-      <H className="font-display text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[1.02] font-semibold text-[var(--color-ivory)]">
+      <H className="heading-wipe font-display text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[1.02] font-semibold text-[var(--color-ivory)]">
         {title}
       </H>
       {intro && <p className={`mt-6 text-base md:text-lg leading-relaxed text-[var(--color-ivory-dim)] max-w-2xl ${align === 'center' ? 'mx-auto' : ''}`}>{intro}</p>}

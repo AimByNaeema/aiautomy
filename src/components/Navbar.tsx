@@ -44,8 +44,13 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const [megaOpen, setMegaOpen] = useState(false);
   const location = useLocation();
 
+  const progressRef = React.useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressRef.current?.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -78,6 +83,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
         scrolled || open ? 'bg-[rgba(5,7,12,0.82)] backdrop-blur-xl border-b border-white/[0.06]' : 'bg-transparent border-b border-transparent'
       }`}
     >
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
+        <div ref={progressRef} className="scroll-progress h-full w-full bg-gradient-to-r from-orange-500 via-orange-300 to-blue-400 opacity-80" />
+      </div>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] btn-primary">
         Skip to content
       </a>

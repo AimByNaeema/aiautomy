@@ -8,6 +8,7 @@ import { useJsonLd } from '../hooks/useJsonLd';
 import { PageHero } from '../components/ui/PageHero';
 import { Reveal, SectionHeading } from '../components/ui/Reveal';
 import { ServiceShowcase } from '../components/ui/ServiceShowcase';
+import { RenderImage, type RenderKey } from '../components/ui/RenderImage';
 import { ServiceCard } from '../components/home/ServicesGrid';
 import { StatusBadge } from '../components/home/PortfolioShowcase';
 import { FinalCta, PROCESS } from '../components/home/HomeSections';
@@ -50,7 +51,14 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
         title={service.title}
         intro={service.intro}
         aside={
-          <Reveal className="rounded-[28px] glass p-7">
+          <Reveal className="rounded-[28px] glass p-7 overflow-hidden">
+            <RenderImage
+              name={service.slug as RenderKey}
+              alt={`3D illustration for ${service.title}`}
+              className="-mx-7 -mt-7 mb-6 aspect-[16/10]"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              priority
+            />
             <p className="serif-accent text-3xl leading-tight text-orange-200">“{service.tagline}”</p>
             <p className="mt-5 text-sm text-[var(--color-ivory-dim)]">Ideal for</p>
             <ul className="mt-3 space-y-2">
