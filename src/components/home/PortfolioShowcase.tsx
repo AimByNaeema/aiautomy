@@ -5,19 +5,24 @@ import { PORTFOLIO, STATUS_LABEL, type PortfolioItem } from '../../data/portfoli
 import { getServiceBySlug, serviceHref } from '../../data/services';
 import { Reveal, SectionHeading } from '../ui/Reveal';
 import { ServiceVisual } from '../ui/ServiceVisual';
-import { RenderImage, renderSrc, type RenderKey } from '../ui/RenderImage';
+import { RenderImage, cardImageSrc, type CardImageKey } from '../ui/RenderImage';
 import { useTilt, TiltLayers } from '../ui/TiltCard';
 
-/** Which studio render represents each project (concept art, not a screenshot). */
-const PROJECT_RENDER: Record<string, RenderKey> = {
-  'ecommerce-growth-ai': 'ecommerce-ai',
-  cafebot: 'restaurants-hospitality',
+/**
+ * Image for each project card. Projects in development use real photography;
+ * studio concepts use the matching 3D studio render (clearly concept art).
+ */
+const PROJECT_IMAGE: Record<string, CardImageKey> = {
+  'ecommerce-growth-ai': 'project-ecommerce-growth-ai',
+  cafebot: 'project-cafebot',
+  'reel-lab': 'project-reel-lab',
+};
+const PROJECT_RENDER_FALLBACK: Record<string, CardImageKey> = {
   'orbit-3d-launch': 'web-3d-development',
   'flowline-automation': 'business-automation',
   'pulse-dashboard': 'data-intelligence',
-  'reel-lab': 'ai-video',
 };
-const projectRender = (item: PortfolioItem): RenderKey => PROJECT_RENDER[item.slug] ?? 'custom-engineering';
+const projectRender = (item: PortfolioItem): CardImageKey => PROJECT_IMAGE[item.slug] ?? PROJECT_RENDER_FALLBACK[item.slug] ?? 'custom-engineering';
 
 const statusStyle: Record<PortfolioItem['status'], string> = {
   live: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
@@ -43,7 +48,7 @@ export const DevicePreview: React.FC<{ item: PortfolioItem }> = ({ item }) => (
         <span className="h-2 w-2 rounded-full bg-orange-400/70" />
         <span className="ml-3 h-3.5 flex-1 max-w-[50%] rounded bg-white/[0.05]" />
       </div>
-      <RenderImage name={projectRender(item)} alt={`${item.name} desktop preview (concept render)`} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 90vw" />
+      <RenderImage name={projectRender(item)} alt={`${item.name} preview`} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 90vw" />
     </div>
     <div className="absolute right-0 bottom-0 w-[26%] rounded-[18px] border border-white/10 bg-[#0a0e18] p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] transition-transform duration-700 group-hover:-translate-y-2">
       <div className="rounded-[13px] overflow-hidden bg-black/30 aspect-[9/17] flex items-center">
@@ -140,7 +145,7 @@ export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioI
     >
       <TiltLayers />
       <div className="relative z-[2] rounded-2xl bg-gradient-to-br from-[var(--color-midnight)] to-[var(--color-ink)] border border-white/[0.05] p-5 md:p-7 overflow-hidden">
-        <img aria-hidden alt="" src={renderSrc(projectRender(item), 640)} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-30 blur-2xl scale-125" />
+        <img aria-hidden alt="" src={cardImageSrc(projectRender(item), 640)} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-30 blur-2xl scale-125" />
         <DevicePreview item={item} />
       </div>
       <div className="relative z-[2] mt-6 flex flex-wrap items-center gap-2">
