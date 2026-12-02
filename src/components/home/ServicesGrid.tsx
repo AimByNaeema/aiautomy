@@ -5,6 +5,16 @@ import { SERVICES, type Service, serviceHref } from '../../data/services';
 import { Reveal, SectionHeading } from '../ui/Reveal';
 import { RenderImage, type RenderKey } from '../ui/RenderImage';
 import { useTilt, TiltLayers } from '../ui/TiltCard';
+import { CardVideo } from '../ui/CardVideo';
+
+/**
+ * Home-page service cards that show a short looping clip instead of a photo
+ * (Mixkit Stock Video Free License; built by scripts/videos/build-card-videos.sh).
+ */
+const SERVICE_VIDEO: Partial<Record<string, { src: string; poster: string; label: string }>> = {
+  'web-3d-development': { src: '/videos/service-web.mp4', poster: '/videos/service-web.webp', label: 'A developer writing code across two monitors' },
+  'ai-agents': { src: '/videos/service-ai-agents.mp4', poster: '/videos/service-ai-agents.webp', label: 'A humanoid robot turning its head and moving its eyes' },
+};
 
 const tintBg: Record<Service['tint'], string> = {
   orange: 'from-orange-500/[0.07]',
@@ -27,7 +37,12 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
           <span className="font-mono text-xs text-orange-300">{service.number}</span>
           <span className="chip !text-[10px] font-mono uppercase tracking-wider">{service.group}</span>
         </div>
-{imageVariant !== 'none' && (
+{imageVariant === 'photo' && SERVICE_VIDEO[service.slug] ? (
+        <CardVideo
+          {...SERVICE_VIDEO[service.slug]!}
+          className={`relative z-[2] my-5 rounded-2xl border border-white/[0.06] ${large ? 'aspect-[16/8]' : 'aspect-[16/10]'}`}
+        />
+      ) : imageVariant !== 'none' && (
         <RenderImage
           name={service.slug as RenderKey}
           variant={imageVariant === 'render' ? 'render' : 'photo'}

@@ -22,6 +22,8 @@ CLIPS=(
   "projects-orbit      4842   0   young-man-snaps-his-fingers-listening-to-music-4842"
   "projects-flowline   4603   0   a-pair-of-employees-working-in-a-call-center-4603"
   "projects-pulse      46746  0   engineers-working-with-multiple-computer-screens-46746"
+  "service-web         41642  0   professional-programmer-working-on-a-big-computer-41642"
+  "service-ai-agents   20961  0   robot-with-moving-eyes-20961"
 )
 DUR=8
 for row in "${CLIPS[@]}"; do
