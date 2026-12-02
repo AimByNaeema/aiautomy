@@ -65,6 +65,7 @@ const ROUTES = [
   '/terms',
   '/uk',
   '/us',
+  '/pk',
 ];
 
 function waitForServer(url, tries = 40) {

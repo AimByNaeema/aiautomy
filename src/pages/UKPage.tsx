@@ -13,13 +13,14 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { usePageMetadata } from '../hooks/usePageMetadata';
+import { usePageMetadata, REGIONAL_ALTERNATES } from '../hooks/usePageMetadata';
 
 export const UKPage: React.FC = () => {
   usePageMetadata({
-    title: 'AI Agents, Websites & SEO for UK Small Businesses | AI Automy',
+    title: 'AI Automation Agency UK — AI Agents, Websites & SEO for Small Businesses | AIAUTOMY',
     description:
       'Custom AI agents, websites, ecommerce and SEO for small businesses in the UK. Human-approved automation, private data, full code ownership. Book a free discovery consultation.',
+    alternates: REGIONAL_ALTERNATES,
   });
 
   const ukVerticals = [

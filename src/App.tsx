@@ -36,6 +36,7 @@ const GetStartedPage = named(() => import('./pages/GetStartedPage'), 'GetStarted
 const AdminPage = named(() => import('./pages/AdminPage'), 'AdminPage');
 const UKPage = named(() => import('./pages/UKPage'), 'UKPage');
 const USPage = named(() => import('./pages/USPage'), 'USPage');
+const PKPage = named(() => import('./pages/PKPage'), 'PKPage');
 
 const PageFallback = () => (
   <div className="min-h-[70vh] grid place-items-center" role="status" aria-label="Loading page">
@@ -77,6 +78,7 @@ export default function App() {
               <Route path="/features" element={<FeaturesPage />} />
               <Route path="/uk" element={<UKPage />} />
               <Route path="/us" element={<USPage />} />
+              <Route path="/pk" element={<PKPage />} />
               <Route path="/resources" element={<ResourcesPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/get-started" element={<GetStartedPage />} />

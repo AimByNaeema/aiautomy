@@ -84,6 +84,13 @@ function buildPage(rawSnapshot) {
     const fromSnap = snapshot.match(re);
     if (fromSnap && re.test(out)) out = out.replace(re, () => fromSnap[0]);
   }
+  // Tags the shell does not contain at all (hreflang alternates on the
+  // country pages, page-level JSON-LD) are appended to <head> as-is.
+  const extraHead = [
+    ...(snapshot.match(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>/gi) || []),
+    ...(snapshot.match(/<script\s+type="application\/ld\+json"\s+data-page="true">[\s\S]*?<\/script>/gi) || []),
+  ];
+  if (extraHead.length) out = out.replace('</head>', () => `${extraHead.join('\n')}\n</head>`);
   const inner = extractRoot(snapshot);
   if (inner) out = out.replace('<div id="root"></div>', () => `<div id="root">${inner}</div>`);
   return out;

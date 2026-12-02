@@ -17,6 +17,8 @@ export const SITE = {
    * are not rendered anywhere on the site.
    */
   socials: [] as { label: string; href: string }[],
+  /** Priority markets, used in structured data (areaServed). */
+  areaServed: ['United Kingdom', 'United States', 'Pakistan', 'Canada', 'Australia', 'United Arab Emirates'],
 };
 
 // ---------------------------------------------------------------------------

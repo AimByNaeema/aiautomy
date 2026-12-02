@@ -100,6 +100,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/solutions?goal=system" className={linkCls}>Custom business system</Link></li>
               <li><Link to="/uk" className={linkCls}>UK businesses</Link></li>
               <li><Link to="/us" className={linkCls}>US businesses</Link></li>
+              <li><Link to="/pk" className={linkCls}>Pakistan businesses</Link></li>
             </ul>
           </div>
           <div>
@@ -139,7 +140,6 @@ export const Footer: React.FC = () => {
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <li><Link to="/privacy" className={linkCls}>Privacy Policy</Link></li>
             <li><Link to="/terms" className={linkCls}>Terms</Link></li>
-            <li><Link to="/admin" className={linkCls}>Admin</Link></li>
           </ul>
         </div>
       </div>

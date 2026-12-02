@@ -17,9 +17,9 @@ import {
 
 export const HomePage: React.FC = () => {
   usePageMetadata({
-    title: 'AIAUTOMY — AI Agency & Premium Web Studio | AI Agents, 3D Websites, Automation',
+    title: 'AIAUTOMY — AI Automation Agency & 3D Web Studio | UK, USA & Pakistan',
     description:
-      'AIAUTOMY engineers AI agents, premium 3D websites, business automation, AI marketing, video and SEO for businesses in the US, UK, Canada, Australia, Europe and worldwide.',
+      'AIAUTOMY builds AI agents and chatbots, premium 3D websites, business automation, AI marketing, video and SEO for businesses in the UK, USA, Pakistan, Canada, Australia and worldwide.',
   });
 
   return (

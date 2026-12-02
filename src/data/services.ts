@@ -31,6 +31,8 @@ export interface Service {
   slug: string;
   title: string;
   shortTitle: string;
+  /** Search-focused <title> text (brand suffix is added automatically). */
+  seoTitle?: string;
   group: ServiceGroup;
   tagline: string;
   summary: string;
@@ -51,6 +53,7 @@ export const SERVICES: Service[] = [
   {
     number: '01',
     slug: 'web-3d-development',
+    seoTitle: 'Website Design & 3D Web Development Services',
     title: 'AI Web & 3D Development',
     shortTitle: 'Web & 3D',
     group: 'Build',
@@ -89,6 +92,7 @@ export const SERVICES: Service[] = [
   {
     number: '02',
     slug: 'ai-agents',
+    seoTitle: 'Custom AI Agent & AI Chatbot Development for Business',
     title: 'AI Agents & Intelligent Assistants',
     shortTitle: 'AI Agents',
     group: 'Automate',
@@ -126,6 +130,7 @@ export const SERVICES: Service[] = [
   {
     number: '03',
     slug: 'business-automation',
+    seoTitle: 'AI Business Automation Services — Workflow & CRM Automation',
     title: 'AI Business Automation',
     shortTitle: 'Automation',
     group: 'Automate',
@@ -157,6 +162,7 @@ export const SERVICES: Service[] = [
   {
     number: '04',
     slug: 'ai-marketing',
+    seoTitle: 'AI Marketing Agency — Strategy, Campaigns & Social Media',
     title: 'AI Marketing & Growth',
     shortTitle: 'Marketing',
     group: 'Grow',
@@ -187,6 +193,7 @@ export const SERVICES: Service[] = [
   {
     number: '05',
     slug: 'ai-video',
+    seoTitle: 'AI Video Production — Product Ads, Reels & Explainer Videos',
     title: 'AI Video & Creative Production',
     shortTitle: 'AI Video',
     group: 'Grow',
@@ -218,6 +225,7 @@ export const SERVICES: Service[] = [
   {
     number: '06',
     slug: 'ai-seo',
+    seoTitle: 'AI SEO Services — SEO Audits, Keyword Research & On-Page SEO',
     title: 'AI SEO & Search Visibility',
     shortTitle: 'AI SEO',
     group: 'Grow',
@@ -248,6 +256,7 @@ export const SERVICES: Service[] = [
   {
     number: '07',
     slug: 'lead-generation',
+    seoTitle: 'AI Lead Generation & Sales Pipeline Systems',
     title: 'AI Lead Generation & Sales Systems',
     shortTitle: 'Lead Gen',
     group: 'Grow',
@@ -277,6 +286,7 @@ export const SERVICES: Service[] = [
   {
     number: '08',
     slug: 'ecommerce-ai',
+    seoTitle: 'Shopify Development & Ecommerce AI Solutions',
     title: 'Ecommerce AI Solutions',
     shortTitle: 'Ecommerce',
     group: 'Grow',
@@ -310,6 +320,7 @@ export const SERVICES: Service[] = [
   {
     number: '09',
     slug: 'data-intelligence',
+    seoTitle: 'AI Dashboards & Business Intelligence Services',
     title: 'AI Data & Business Intelligence',
     shortTitle: 'Data & BI',
     group: 'Automate',
@@ -338,6 +349,7 @@ export const SERVICES: Service[] = [
   {
     number: '10',
     slug: 'custom-engineering',
+    seoTitle: 'Custom AI Software & SaaS Development',
     title: 'Custom AI & Digital Engineering',
     shortTitle: 'Custom Systems',
     group: 'Build',

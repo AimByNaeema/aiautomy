@@ -5,7 +5,20 @@ interface PageMetadataOptions {
   description: string;
   /** Set true for pages that should NOT be indexed by search engines (e.g. /admin, /login). */
   noIndex?: boolean;
+  /**
+   * Regional alternates (hreflang) for pages that target a specific country,
+   * e.g. { 'en-GB': '/uk', 'en-US': '/us', 'en-PK': '/pk', 'x-default': '/' }.
+   */
+  alternates?: Record<string, string>;
 }
+
+/** Shared hreflang set for the country landing pages (/uk, /us, /pk). */
+export const REGIONAL_ALTERNATES: Record<string, string> = {
+  'en-GB': '/uk',
+  'en-US': '/us',
+  'en-PK': '/pk',
+  'x-default': '/',
+};
 
 const SITE_URL = 'https://www.aiautomy.com';
 
@@ -39,7 +52,20 @@ function setCanonical(href: string) {
   el.setAttribute('href', href);
 }
 
-export function usePageMetadata({ title, description, noIndex }: PageMetadataOptions) {
+function setAlternates(alternates?: Record<string, string>) {
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  if (!alternates) return;
+  for (const [lang, path] of Object.entries(alternates)) {
+    const el = document.createElement('link');
+    el.setAttribute('rel', 'alternate');
+    el.setAttribute('hreflang', lang);
+    el.setAttribute('href', `${SITE_URL}${path}`);
+    document.head.appendChild(el);
+  }
+}
+
+export function usePageMetadata({ title, description, noIndex, alternates }: PageMetadataOptions) {
+  const alternatesKey = alternates ? JSON.stringify(alternates) : '';
   useEffect(() => {
     // Update document title
     const fullTitle = title.includes('AIAUTOMY')
@@ -68,7 +94,10 @@ export function usePageMetadata({ title, description, noIndex }: PageMetadataOpt
     // search results while every public marketing page stays indexable.
     setMetaByName('robots', noIndex ? 'noindex, nofollow' : 'index, follow');
 
+    // hreflang alternates (country landing pages only; cleared elsewhere)
+    setAlternates(alternatesKey ? (JSON.parse(alternatesKey) as Record<string, string>) : undefined);
+
     // Scroll to top of window on page mount
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-  }, [title, description, noIndex]);
+  }, [title, description, noIndex, alternatesKey]);
 }

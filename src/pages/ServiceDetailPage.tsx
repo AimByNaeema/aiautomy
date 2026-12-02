@@ -18,7 +18,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
   const service = getServiceBySlug(slugProp ?? params.slug);
 
   usePageMetadata({
-    title: service ? `${service.title} | AIAUTOMY` : 'Services | AIAUTOMY',
+    title: service ? `${service.seoTitle ?? service.title} | AIAUTOMY` : 'Services | AIAUTOMY',
     description: service ? `${service.summary} ${service.tagline}` : 'AIAUTOMY services.',
   });
 
@@ -30,7 +30,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
           name: service.title,
           description: service.intro,
           serviceType: service.title,
-          areaServed: 'Worldwide',
+          areaServed: SITE.areaServed.map((name) => ({ '@type': 'Country', name })),
           provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
           url: `${SITE.url}${serviceHref(service)}`,
         }
