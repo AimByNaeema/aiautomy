@@ -7,6 +7,7 @@ import { Reveal, SectionHeading } from '../ui/Reveal';
 import { ServiceVisual } from '../ui/ServiceVisual';
 import { RenderImage, type CardImageKey } from '../ui/RenderImage';
 import { useTilt, TiltLayers } from '../ui/TiltCard';
+import { CardVideo } from '../ui/CardVideo';
 
 /** Each project has its own photo, used nowhere else on the site. */
 const PROJECT_IMAGE: Record<string, CardImageKey> = {
@@ -25,6 +26,24 @@ const HOME_IMAGE: Record<string, CardImageKey> = {
   'flowline-automation': 'home-flowline-automation',
 };
 type ProjectImageSet = 'projects' | 'home';
+type CardClip = { src: string; poster: string; label: string };
+/**
+ * Short looping clips of real people (Mixkit Stock Video Free License,
+ * commercial use, no attribution required), trimmed and compressed by
+ * scripts/videos/build-card-videos.sh. Each clip is used on one page only.
+ */
+const clip = (name: string, label: string): CardClip => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, label });
+const CARD_VIDEO: Record<ProjectImageSet, Record<string, CardClip>> = {
+  home: {
+    'ecommerce-growth-ai': clip('home-ecommerce', 'A woman browsing a product listing on her phone'),
+    cafebot: clip('home-cafe', 'Two friends chatting over coffee at a café counter'),
+  },
+  projects: {
+    'ecommerce-growth-ai': clip('projects-ecommerce', 'A courier delivering a parcel from an online order'),
+    cafebot: clip('projects-cafe', 'A barista preparing coffee at an espresso machine'),
+    'reel-lab': clip('projects-social', 'A creator recording a vlog on a phone gimbal in the street'),
+  },
+};
 const projectRender = (item: PortfolioItem, set: ProjectImageSet = 'projects'): CardImageKey =>
   (set === 'home' ? HOME_IMAGE[item.slug] : undefined) ?? PROJECT_IMAGE[item.slug] ?? 'custom-engineering';
 
@@ -52,7 +71,9 @@ export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'm
         <span className="h-2 w-2 rounded-full bg-orange-400/70" />
         <span className="ml-3 h-3.5 flex-1 max-w-[50%] rounded bg-white/[0.05]" />
       </div>
-      {media === 'photo' ? (
+      {media === 'photo' && CARD_VIDEO[imageSet as ProjectImageSet]?.[item.slug] ? (
+        <CardVideo {...CARD_VIDEO[imageSet as ProjectImageSet][item.slug]} className="aspect-[16/10]" />
+      ) : media === 'photo' ? (
         <RenderImage name={projectRender(item, imageSet as ProjectImageSet)} alt={`${item.name} preview`} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 90vw" />
       ) : (
         <div className="aspect-[16/10]">

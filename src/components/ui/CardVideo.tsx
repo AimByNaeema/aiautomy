@@ -1,0 +1,71 @@
+import React, { useEffect, useRef } from 'react';
+
+type Props = {
+  /** MP4 (H.264) loop served from /public. */
+  src: string;
+  /** Still frame shown before playback and to reduced-motion / data-saver visitors. */
+  poster: string;
+  /** Describes what the clip shows. */
+  label: string;
+  className?: string;
+};
+
+/**
+ * Silent, looping card video. The file is only requested once the card comes
+ * near the viewport, plays while visible and pauses when scrolled away or the
+ * tab is hidden. Visitors who prefer reduced motion or have Save-Data on keep
+ * the poster frame and never download the video.
+ */
+export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' }) => {
+  const ref = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduce || saveData || typeof IntersectionObserver === 'undefined') return;
+
+    v.muted = true;
+    let visible = false;
+    const play = () => {
+      if (!visible || document.hidden) return;
+      if (!v.getAttribute('src')) v.setAttribute('src', src);
+      v.play().catch(() => { /* autoplay refused: the poster stays */ });
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) play();
+      else v.pause();
+    }, { rootMargin: '150px 0px' });
+    const onVisibility = () => (document.hidden ? v.pause() : play());
+    io.observe(v);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      v.pause();
+    };
+  }, [src]);
+
+  return (
+    <div className={`render-frame relative overflow-hidden bg-[#05070c] ${className}`}>
+      <video
+        ref={ref}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        disablePictureInPicture
+        role="img"
+        aria-label={label}
+        width={960}
+        height={600}
+        className="h-full w-full object-cover photo-grade"
+      />
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a12] via-transparent to-transparent opacity-70" />
+      <span aria-hidden className="render-sheen" />
+    </div>
+  );
+};

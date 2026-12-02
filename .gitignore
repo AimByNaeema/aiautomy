@@ -7,3 +7,4 @@ coverage/
 .env*
 !.env.example
 scripts/render-studio/out/
+scripts/videos/src/
