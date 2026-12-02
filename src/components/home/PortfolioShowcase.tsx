@@ -37,11 +37,16 @@ const CARD_VIDEO: Record<ProjectImageSet, Record<string, CardClip>> = {
   home: {
     'ecommerce-growth-ai': clip('home-ecommerce', 'A woman browsing a product listing on her phone'),
     cafebot: clip('home-cafe', 'Two friends chatting over coffee at a café counter'),
+    'orbit-3d-launch': clip('home-orbit', 'A woman picking up white headphones and listening to music'),
+    'flowline-automation': clip('home-flowline', 'A support agent with a headset smiling as she helps a customer'),
   },
   projects: {
     'ecommerce-growth-ai': clip('projects-ecommerce', 'A courier delivering a parcel from an online order'),
     cafebot: clip('projects-cafe', 'A barista preparing coffee at an espresso machine'),
     'reel-lab': clip('projects-social', 'A creator recording a vlog on a phone gimbal in the street'),
+    'orbit-3d-launch': clip('projects-orbit', 'A young man in headphones listening to music on his phone'),
+    'flowline-automation': clip('projects-flowline', 'Two call-centre colleagues with headsets handling enquiries'),
+    'pulse-dashboard': clip('projects-pulse', 'Engineers watching live data on multiple screens'),
   },
 };
 const projectRender = (item: PortfolioItem, set: ProjectImageSet = 'projects'): CardImageKey =>

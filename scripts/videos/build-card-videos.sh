@@ -17,6 +17,11 @@ CLIPS=(
   "projects-ecommerce  42130  0   delivering-a-package-to-a-woman-at-home-42130"
   "projects-cafe       41856  0   skilled-employee-working-in-a-coffee-shop-41856"
   "projects-social     34468  1   recording-a-blog-girl-walking-down-the-street-34468"
+  "home-orbit          51134  0   woman-takes-her-headphones-to-listen-to-music-51134"
+  "home-flowline       9159   0   woman-helping-customer-in-call-center-smiles-9159"
+  "projects-orbit      4842   0   young-man-snaps-his-fingers-listening-to-music-4842"
+  "projects-flowline   4603   0   a-pair-of-employees-working-in-a-call-center-4603"
+  "projects-pulse      46746  0   engineers-working-with-multiple-computer-screens-46746"
 )
 DUR=8
 for row in "${CLIPS[@]}"; do
