@@ -16,7 +16,13 @@ export const SITE = {
    * Only add social profiles here once the URL is confirmed. Empty entries
    * are not rendered anywhere on the site.
    */
-  socials: [] as { label: string; href: string }[],
+  socials: [
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61594946579759' },
+    { label: 'Instagram', href: 'https://www.instagram.com/aiautomy/' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@aiautomy' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@aiautomy' },
+    { label: 'Pinterest', href: 'https://www.pinterest.com/aiautomy/' },
+  ] as { label: string; href: string }[],
   /** Priority markets, used in structured data (areaServed). */
   areaServed: ['United Kingdom', 'United States', 'Pakistan', 'Canada', 'Australia', 'United Arab Emirates'],
 };
