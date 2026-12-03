@@ -252,15 +252,15 @@ export const FAQS = [
   { q: 'What happens after launch?', a: 'We offer post-launch support, ongoing maintenance and monthly retainers for continuous improvement, content, SEO or new features.' },
 ];
 
-export const FaqSection: React.FC = () => {
+export const FaqSection: React.FC<{ hideHeading?: boolean }> = ({ hideHeading = false }) => {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" aria-labelledby="faq-title" className="py-24 md:py-32 border-t border-white/[0.06]">
+    <section id="faq" aria-labelledby={hideHeading ? undefined : 'faq-title'} aria-label={hideHeading ? 'Frequently asked questions' : undefined} className={`${hideHeading ? 'pt-12 pb-24 md:pb-32' : 'py-24 md:py-32'} border-t border-white/[0.06]`}>
       <div className="container-x grid lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-4">
+        <div className={hideHeading ? 'hidden' : 'lg:col-span-4'}>
           <SectionHeading eyebrow="FAQ" title={<span id="faq-title">Questions, <span className="serif-accent text-orange-400">answered.</span></span>} intro={<>Something else on your mind? Email <a className="text-orange-300 underline underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</>} />
         </div>
-        <Reveal className="lg:col-span-8">
+        <Reveal className={hideHeading ? 'lg:col-span-10 lg:col-start-2' : 'lg:col-span-8'}>
           <ul className="border-t border-white/[0.08]">
             {FAQS.map((f, i) => {
               const isOpen = open === i;

@@ -30,7 +30,7 @@ export const FaqPage: React.FC = () => {
       >
         <Link to="/contact" className="btn-primary">Ask us something else <ArrowRight className="w-4 h-4" /></Link>
       </PageHero>
-      <FaqSection />
+      <FaqSection hideHeading />
       <FinalCta />
     </>
   );
