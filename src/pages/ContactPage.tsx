@@ -159,6 +159,7 @@ export const ContactPage: React.FC = () => {
         crumbs={[{ label: 'Contact' }]}
         title={<>Tell us what you’re <span className="serif-accent text-orange-400">building.</span></>}
         intro="Share a few details and we will reply with practical next steps. It takes about two minutes."
+        video={{ name: 'page-contact', label: 'A business owner talking on the phone while working at a laptop' }}
       />
 
       <section className="pb-28">

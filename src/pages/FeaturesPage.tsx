@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PageBanner } from '../components/StockPhoto';
+import { PageVideo } from '../components/ui/PageVideo';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -260,7 +260,7 @@ export const FeaturesPage: React.FC = () => {
           </p>
         </div>
 
-        <PageBanner photo="features" caption="Clear dashboards and insights so you always know what is working." />
+        <PageVideo name="page-features" label="Reading a report on a tablet beside a cup of coffee" caption="Clear dashboards and insights so you always know what is working." className="mb-14" />
 
         {/* Category Switcher Tabs */}
         <div className="flex items-center justify-center gap-2 flex-wrap my-6">

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PageBanner } from '../components/StockPhoto';
+import { PageVideo } from '../components/ui/PageVideo';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   BookOpen,
@@ -219,7 +219,7 @@ export const ResourcesPage: React.FC = () => {
           </div>
         </div>
 
-        <PageBanner photo="resources" caption="Guides and playbooks to help you grow with AI and ecommerce." />
+        <PageVideo name="page-resources" label="A bright library with shelves of books" caption="Guides and playbooks to help you grow with AI and ecommerce." className="mb-14" />
 
         {/* Category Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 my-6">

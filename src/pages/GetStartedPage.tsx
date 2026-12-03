@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PageBanner } from '../components/StockPhoto';
+import { PageVideo } from '../components/ui/PageVideo';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import {
   ShieldCheck,
@@ -116,7 +116,7 @@ export const GetStartedPage: React.FC = () => {
           </p>
         </div>
 
-        <PageBanner photo="getStarted" caption="Tell us about your idea — we will turn it into a clear project plan." />
+        <PageVideo name="page-get-started" label="A team celebrating together around a desk" caption="Tell us about your idea — we will turn it into a clear project plan." className="mb-14" />
 
         {/* Step Progress Bar */}
         {!isCompleted && (

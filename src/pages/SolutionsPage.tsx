@@ -1,5 +1,5 @@
 import React from 'react';
-import { PageBanner } from '../components/StockPhoto';
+import { PageVideo } from '../components/ui/PageVideo';
 import { Link } from 'react-router-dom';
 import {
   TrendingUp,
@@ -148,7 +148,7 @@ export const SolutionsPage: React.FC = () => {
           </p>
         </div>
 
-        <PageBanner photo="solutions" caption="Practical systems for real businesses — shops, cafes, agencies and online stores." />
+        <PageVideo name="page-solutions" label="A shop owner smiling in her clothing store" caption="Practical systems for real businesses — shops, cafes, agencies and online stores." className="mb-14" />
 
         {/* Solutions Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">

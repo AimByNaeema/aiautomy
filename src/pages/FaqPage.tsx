@@ -23,6 +23,7 @@ export const FaqPage: React.FC = () => {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
+        video={{ name: 'page-faq', label: 'Hands typing a message on a laptop' }}
         eyebrow="FAQ"
         crumbs={[{ label: 'FAQ' }]}
         title={<>Questions, <span className="serif-accent text-orange-400">answered.</span></>}

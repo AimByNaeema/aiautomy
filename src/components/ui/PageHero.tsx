@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { PageVideo } from './PageVideo';
 
 export const PageHero: React.FC<{
   eyebrow: string;
@@ -9,7 +10,8 @@ export const PageHero: React.FC<{
   crumbs?: { label: string; href?: string }[];
   children?: React.ReactNode;
   aside?: React.ReactNode;
-}> = ({ eyebrow, title, intro, crumbs = [], children, aside }) => (
+  video?: { name: string; label: string };
+}> = ({ eyebrow, title, intro, crumbs = [], children, aside, video }) => (
   <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-24">
     <div aria-hidden className="pointer-events-none absolute inset-0">
       <div className="absolute -top-48 right-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(61,123,255,0.14),transparent_65%)]" />
@@ -39,6 +41,7 @@ export const PageHero: React.FC<{
         </div>
         {aside && <div className="lg:col-span-5">{aside}</div>}
       </div>
+      {video && <PageVideo name={video.name} label={video.label} className="mt-14" />}
     </div>
   </section>
 );

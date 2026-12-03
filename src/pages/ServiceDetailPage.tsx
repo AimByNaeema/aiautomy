@@ -13,6 +13,19 @@ import { StatusBadge } from '../components/home/PortfolioShowcase';
 import { FinalCta, PROCESS } from '../components/home/HomeSections';
 import { SITE } from '../data/site';
 
+const SERVICE_PAGE_VIDEO_LABEL: Record<string, string> = {
+  'web-3d-development': 'A designer creating a website layout on a drawing tablet',
+  'ai-agents': 'A humanoid robot greeting visitors',
+  'business-automation': 'An automated machine assembling circuit boards',
+  'ai-marketing': 'A marketing team planning a campaign together',
+  'ai-video': 'A video editor cutting footage on a desktop computer',
+  'ai-seo': 'Someone researching websites on a laptop',
+  'lead-generation': 'Two business people shaking hands on a deal',
+  'ecommerce-ai': 'A warehouse worker checking stock for online orders',
+  'data-intelligence': 'Reviewing colourful charts with a calculator',
+  'custom-engineering': 'Developers writing code on their laptops',
+};
+
 export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp }) => {
   const params = useParams();
   const service = getServiceBySlug(slugProp ?? params.slug);
@@ -49,6 +62,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
         crumbs={[{ label: 'Services', href: '/services' }, { label: service.shortTitle }]}
         title={service.title}
         intro={service.intro}
+        video={{ name: `page-${service.slug}`, label: SERVICE_PAGE_VIDEO_LABEL[service.slug] ?? `${service.title} in action` }}
         aside={
           <Reveal className="rounded-[28px] glass p-7">
             <p className="serif-accent text-3xl leading-tight text-orange-200">“{service.tagline}”</p>

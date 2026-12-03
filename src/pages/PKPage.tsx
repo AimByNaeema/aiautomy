@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { usePageMetadata, REGIONAL_ALTERNATES } from '../hooks/usePageMetadata';
+import { PageVideo } from '../components/ui/PageVideo';
 
 export const PKPage: React.FC = () => {
   usePageMetadata({
@@ -98,6 +99,7 @@ export const PKPage: React.FC = () => {
             Custom AI agents, SEO-friendly websites, and ecommerce support for businesses across Pakistan — from Lahore, Karachi and Islamabad to brands selling worldwide. Clear communication in English or Urdu, human approval built in, and full ownership of the code we build.
           </p>
         </div>
+        <PageVideo name="page-pk" label="Sunlit mountain valleys and peaks" caption="Working with businesses across Pakistan" className="mb-14" />
         {/* Pakistan verticals */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
           {pkVerticals.map((sol) => {

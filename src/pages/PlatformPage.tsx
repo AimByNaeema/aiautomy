@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PageBanner } from '../components/StockPhoto';
+import { PageVideo } from '../components/ui/PageVideo';
 import { Link } from 'react-router-dom';
 import {
   Network,
@@ -129,7 +129,7 @@ export const PlatformPage: React.FC = () => {
           </div>
         </div>
 
-        <PageBanner photo="platform" caption="Reliable, secure infrastructure behind every agent and website we ship." />
+        <PageVideo name="page-platform" label="Engineers setting up servers in a data centre" caption="Reliable, secure infrastructure behind every agent and website we ship." className="mb-14" />
 
         {/* 4-Layer System Architecture Diagram */}
         <div className="my-12 p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">

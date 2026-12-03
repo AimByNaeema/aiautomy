@@ -127,3 +127,51 @@ ffmpeg -y -loglevel error -i "$OUT/industries-montage.mp4" -c:v libx264 -preset 
 for n in service-automation service-custom; do
   ffmpeg -y -loglevel error -i "$OUT/$n.mp4" -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -movflags +faststart -an "/tmp/$n.mp4" && mv "/tmp/$n.mp4" "$OUT/$n.mp4"
 done
+
+# Wide (16:7) banner loops shown under each inner page's header. One clip per
+# page; none of them is used anywhere else on the site.
+# Columns: name, mixkit id, start(s), vertical crop position (0-1), filter.
+PAGE_CLIPS=(
+  "page-services            33407 2  0.45 null"
+  "page-web-3d-development  799   1  0.45 eq=contrast=1.12:gamma=0.88:saturation=1.1"
+  "page-ai-agents           21921 3  0.30 eq=gamma=1.3:brightness=0.03"
+  "page-business-automation 47266 2  0.50 eq=gamma=1.25:brightness=0.03"
+  "page-ai-marketing        48713 1  0.45 eq=gamma=1.1"
+  "page-ai-video            5870  1  0.50 null"
+  "page-ai-seo              4713  2  0.50 eq=gamma=1.1"
+  "page-lead-generation     15773 2  0.50 null"
+  "page-ecommerce-ai        4705  2  0.40 eq=gamma=1.25:brightness=0.03"
+  "page-data-intelligence   38490 3  0.50 null"
+  "page-custom-engineering  42620 1  0.45 eq=gamma=1.1"
+  "page-industries          4648  2  0.40 null"
+  "page-projects            42617 2  0.45 eq=gamma=1.1"
+  "page-how-it-works        48715 1  0.45 eq=gamma=1.15"
+  "page-pricing             47416 0  0.55 null"
+  "page-contact             49287 2  0.35 null"
+  "page-faq                 42652 1  0.50 null"
+  "page-solutions           48714 2  0.35 null"
+  "page-platform            23375 4  0.40 null"
+  "page-features            41201 2  0.50 eq=gamma=1.1"
+  "page-resources           21595 2  0.50 null"
+  "page-get-started         32833 2  0.40 null"
+  "page-uk                  33823 2  0.40 null"
+  "page-us                  4442  1  0.40 null"
+  "page-pk                  9776  2  0.50 null"
+)
+for row in "${PAGE_CLIPS[@]}"; do
+  read -r name id start yc extra <<<"$row"
+  raw="$SRC/$id-720.mp4"
+  [ -s "$raw" ] || curl -fsSL -o "$raw" "https://assets.mixkit.co/videos/$id/$id-720.mp4"
+  len=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$raw")
+  d=$(awk -v l="$len" -v s="$start" -v d="$DUR" 'BEGIN{x=l-s-0.2; print (x<d)?x:d}')
+  fo=$(awk -v d="$d" 'BEGIN{print d-0.45}')
+  crop="$extra,scale=1280:560:force_original_aspect_ratio=increase:flags=lanczos,crop=1280:560:(iw-1280)/2:(ih-560)*$yc,setsar=1"
+  ffmpeg -y -loglevel error -ss "$start" -t "$d" -i "$raw" -vf "$crop,fps=30,fade=t=in:st=0:d=0.45,fade=t=out:st=$fo:d=0.45" \
+    -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -movflags +faststart -an "$OUT/$name.mp4"
+  ffmpeg -y -loglevel error -ss "$(awk -v s="$start" 'BEGIN{print s+1}')" -i "$raw" -frames:v 1 -vf "$crop" -quality 75 "$OUT/$name.webp"
+  for q in 34 36 38; do  # keep each banner under ~750 KB
+    [ "$(stat -c %s "$OUT/$name.mp4")" -le 760000 ] && break
+    ffmpeg -y -loglevel error -i "$OUT/$name.mp4" -c:v libx264 -preset slow -crf $q -pix_fmt yuv420p -movflags +faststart -an "/tmp/$name.mp4" && mv "/tmp/$name.mp4" "$OUT/$name.mp4"
+  done
+  printf '%-26s %5s KB  (%ss)\n' "$name" "$(( $(stat -c %s "$OUT/$name.mp4") / 1024 ))" "$d"
+done

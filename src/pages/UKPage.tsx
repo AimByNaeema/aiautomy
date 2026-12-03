@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { usePageMetadata, REGIONAL_ALTERNATES } from '../hooks/usePageMetadata';
+import { PageVideo } from '../components/ui/PageVideo';
 
 export const UKPage: React.FC = () => {
   usePageMetadata({
@@ -98,6 +99,7 @@ export const UKPage: React.FC = () => {
             Custom AI agents, SEO-friendly websites, and ecommerce support for small businesses across the UK — with human approval built in, your data kept private, and full ownership of the code we build.
           </p>
         </div>
+        <PageVideo name="page-uk" label="Big Ben and the Houses of Parliament in London on a sunny day" caption="Working with businesses across the UK" className="mb-14" />
         {/* UK verticals */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
           {ukVerticals.map((sol) => {

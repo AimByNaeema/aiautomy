@@ -16,6 +16,7 @@ export const PricingPage: React.FC = () => {
   return (
     <>
       <PageHero
+        video={{ name: 'page-pricing', label: 'Someone working out costs with a calculator and charts' }}
         eyebrow="Pricing"
         crumbs={[{ label: 'Pricing' }]}
         title={<>Invest with <span className="serif-accent text-orange-400">clarity.</span></>}
