@@ -122,3 +122,8 @@ build_montage industries-montage \
   "5903  2 null"
 # (industries montage is re-encoded at CRF 32 after building to stay near 1 MB)
 ffmpeg -y -loglevel error -i "$OUT/industries-montage.mp4" -c:v libx264 -preset slow -crf 32 -pix_fmt yuv420p -movflags +faststart -an /tmp/im.mp4 && mv /tmp/im.mp4 "$OUT/industries-montage.mp4"
+
+# The two busiest scenes are re-encoded at CRF 31 to keep them under ~650 KB.
+for n in service-automation service-custom; do
+  ffmpeg -y -loglevel error -i "$OUT/$n.mp4" -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -movflags +faststart -an "/tmp/$n.mp4" && mv "/tmp/$n.mp4" "$OUT/$n.mp4"
+done
