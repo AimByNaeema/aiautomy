@@ -269,8 +269,14 @@
 .group:hover .render-sheen::after, .tilt-card:hover .render-sheen::after { animation: sheen 1.3s ease forwards; }
 
 /* Hero parallax (vars set by useHeroParallax) */
-.hero-visual { transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -8px + var(--sy, 0) * -70px), 0) scale(calc(1 - var(--sy, 0) * 0.08)); opacity: calc(1 - var(--sy, 0) * 0.55); will-change: transform; }
-.hero-panel { transform: translate3d(calc(var(--px, 0) * var(--d, 20) * 1px), calc(var(--py, 0) * var(--d, 20) * 0.8px + var(--sy, 0) * var(--d, 20) * -2.2px), 0); }
+.hero-visual { transform: translate3d(calc(var(--px, 0) * -26px), calc(var(--py, 0) * -20px + var(--sy, 0) * -70px), 0) scale(calc(1 - var(--sy, 0) * 0.08)); opacity: calc(1 - var(--sy, 0) * 0.55); will-change: transform; }
+.hero-panel { transform: translate3d(calc(var(--px, 0) * var(--d, 20) * 1.6px), calc(var(--py, 0) * var(--d, 20) * 1.3px + var(--sy, 0) * var(--d, 20) * -2.2px), 0); }
+/* Ambient light and grid drift against the mouse; a soft spotlight follows it. */
+.hero-glow-a { transform: translate3d(calc(var(--px, 0) * -70px), calc(var(--py, 0) * -50px), 0); will-change: transform; }
+.hero-glow-b { transform: translate3d(calc(var(--px, 0) * 60px), calc(var(--py, 0) * 45px), 0); will-change: transform; }
+.hero-grid { transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0); }
+.hero-spot { opacity: 0; transition: opacity 0.6s ease; background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 107, 31, 0.11), rgba(61, 123, 255, 0.05) 35%, transparent 62%); }
+[data-pointer="fine"] .hero-spot { opacity: 1; }
 
 /* Home page backdrop: still fallback star field + fade-in for the 3D layer */
 .home-starfield {
@@ -359,3 +365,28 @@
 ::-webkit-scrollbar-track { background: #05070c; }
 ::-webkit-scrollbar-thumb { background: #1f2738; border-radius: 6px; border: 2px solid #05070c; }
 ::-webkit-scrollbar-thumb:hover { background: #2c364b; }
+
+/* Custom cursor (home page, mouse only — see components/ui/CustomCursor.tsx) */
+html.has-custom-cursor,
+html.has-custom-cursor * { cursor: none !important; }
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
+.custom-cursor { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; }
+.custom-cursor[data-visible="true"] { opacity: 1; }
+.custom-cursor[data-state="text"] { opacity: 0; }
+.cc-ring, .cc-dot { position: fixed; left: 0; top: 0; will-change: transform; }
+.cc-ring-shape {
+  display: block; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 9999px;
+  border: 1px solid rgba(243, 238, 228, 0.55);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease;
+}
+.cc-dot-shape {
+  display: block; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 9999px;
+  background: var(--color-ivory);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+.custom-cursor[data-state="link"] .cc-ring-shape { transform: scale(1.7); border-color: rgba(255, 107, 31, 0.9); background-color: rgba(255, 107, 31, 0.14); }
+.custom-cursor[data-state="link"] .cc-dot-shape { transform: scale(0.5); background: #ff6b1f; }
+.custom-cursor[data-down="true"] .cc-ring-shape { transform: scale(0.8); }
+.custom-cursor[data-state="link"][data-down="true"] .cc-ring-shape { transform: scale(1.35); }

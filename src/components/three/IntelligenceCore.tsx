@@ -198,9 +198,12 @@ const IntelligenceCore: React.FC<{ className?: string }> = ({ className = '' }) 
       });
       particles.rotation.y = t * 0.012;
 
-      // Ease toward pointer
-      root.rotation.y += (pointer.x * 0.35 - root.rotation.y) * 0.04;
-      root.rotation.x += (pointer.y * 0.2 - root.rotation.x) * 0.04;
+      // Ease toward pointer: the core turns with the mouse and the warm key
+      // light follows it, so the highlight moves across the facets.
+      root.rotation.y += (pointer.x * 0.9 - root.rotation.y) * 0.06;
+      root.rotation.x += (pointer.y * 0.5 - root.rotation.x) * 0.06;
+      key.position.x += (4 + pointer.x * 5 - key.position.x) * 0.08;
+      key.position.y += (3 - pointer.y * 4 - key.position.y) * 0.08;
       root.position.y = Math.sin(t * 0.6) * 0.08;
 
       renderer.render(scene, camera);

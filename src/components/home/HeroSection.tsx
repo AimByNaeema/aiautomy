@@ -20,8 +20,9 @@ const Words: React.FC<{ text: string; start?: number }> = ({ text, start = 0 }) 
 
 /**
  * Pointer + scroll parallax for the hero. Writes CSS variables on the section
- * (no React re-renders): --px/--py in [-1, 1] from the pointer and --sy in
- * [0, 1] from scroll progress through the hero.
+ * (no React re-renders): --px/--py in [-1, 1] from the pointer, --mx/--my as
+ * the pointer's position inside the hero (for the cursor spotlight) and --sy
+ * in [0, 1] from scroll progress through the hero.
  */
 function useHeroParallax(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -29,21 +30,33 @@ function useHeroParallax(ref: React.RefObject<HTMLElement | null>) {
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
     let px = 0, py = 0, tx = 0, ty = 0;
+    // Cursor spotlight position, in px inside the hero.
+    let mx = 0, my = 0, mtx = 0, mty = 0, spotStarted = false;
     const fine = window.matchMedia('(pointer: fine)').matches;
+    if (fine) el.dataset.pointer = 'fine';
     const onMove = (e: PointerEvent) => {
       tx = (e.clientX / window.innerWidth) * 2 - 1;
       ty = (e.clientY / window.innerHeight) * 2 - 1;
+      const r = el.getBoundingClientRect();
+      mtx = e.clientX - r.left;
+      mty = e.clientY - r.top;
+      if (!spotStarted) { mx = mtx; my = mty; spotStarted = true; }
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
     const tick = () => {
       raf = 0;
       px += (tx - px) * 0.12; py += (ty - py) * 0.12;
+      mx += (mtx - mx) * 0.16; my += (mty - my) * 0.16;
       const sy = Math.min(1, Math.max(0, window.scrollY / (el.offsetHeight || 1)));
       el.style.setProperty('--px', px.toFixed(4));
       el.style.setProperty('--py', py.toFixed(4));
       el.style.setProperty('--sy', sy.toFixed(4));
-      if (Math.abs(tx - px) > 0.002 || Math.abs(ty - py) > 0.002) raf = requestAnimationFrame(tick);
+      if (spotStarted) {
+        el.style.setProperty('--mx', `${mx.toFixed(1)}px`);
+        el.style.setProperty('--my', `${my.toFixed(1)}px`);
+      }
+      if (Math.abs(tx - px) > 0.002 || Math.abs(ty - py) > 0.002 || Math.abs(mtx - mx) > 0.5 || Math.abs(mty - my) > 0.5) raf = requestAnimationFrame(tick);
     };
     if (fine) window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -93,9 +106,10 @@ export const HeroSection: React.FC = () => {
     >
       {/* Ambient lighting */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 right-[-10%] h-[680px] w-[680px] rounded-full bg-[radial-gradient(circle,rgba(61,123,255,0.18),transparent_65%)]" />
-        <div className="absolute bottom-[-20%] left-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.12),transparent_65%)]" />
-        <div className="absolute inset-0 grid-backdrop opacity-60" />
+        <div className="hero-glow-a absolute -top-40 right-[-10%] h-[680px] w-[680px] rounded-full bg-[radial-gradient(circle,rgba(61,123,255,0.18),transparent_65%)]" />
+        <div className="hero-glow-b absolute bottom-[-20%] left-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.12),transparent_65%)]" />
+        <div className="hero-grid absolute inset-0 grid-backdrop opacity-60" />
+        <div className="hero-spot absolute inset-0" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--color-ink)]" />
       </div>
 

@@ -15,6 +15,8 @@ import {
   FinalCta,
 } from '../components/home/HomeSections';
 
+import { CustomCursor } from '../components/ui/CustomCursor';
+
 const NeuralFlowBackground = lazy(() => import('../components/three/NeuralFlowBackground'));
 
 /**
@@ -54,6 +56,7 @@ export const HomePage: React.FC = () => {
   return (
     <>
       <HomeBackdrop />
+      <CustomCursor />
       <div className="relative z-[1]">
       <HeroSection />
       <DisciplineStrip />

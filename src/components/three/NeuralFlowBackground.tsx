@@ -195,8 +195,8 @@ const NeuralFlowBackground: React.FC<{ className?: string }> = ({ className = ''
             sin(t * 0.3 + aSeed * 17.0)
           ) * 0.06;
           // lean toward the pointer
-          p.x += uPointer.x * 0.6 * (0.4 + aSeed);
-          p.y += uPointer.y * 0.4 * (0.4 + aSeed);
+          p.x += uPointer.x * 1.4 * (0.4 + aSeed);
+          p.y += uPointer.y * 1.0 * (0.4 + aSeed);
 
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mv;
@@ -265,13 +265,13 @@ const NeuralFlowBackground: React.FC<{ className?: string }> = ({ className = ''
       if (document.hidden) return;
       const t = clock.getElapsedTime();
       morph += (targetMorph - morph) * 0.045;
-      pointer.lerp(pointerTarget, 0.05);
+      pointer.lerp(pointerTarget, 0.07);
       uniforms.uTime.value = t;
       uniforms.uMorph.value = morph;
       uniforms.uPointer.value.copy(pointer);
       // gentle camera drift that also follows the page
-      camera.position.x = Math.sin(t * 0.05) * 0.6 + pointer.x * 0.5;
-      camera.position.y = Math.cos(t * 0.04) * 0.4 + pointer.y * 0.3;
+      camera.position.x = Math.sin(t * 0.05) * 0.6 + pointer.x * 1.4;
+      camera.position.y = Math.cos(t * 0.04) * 0.4 + pointer.y * 0.9;
       camera.lookAt(0, 0, 0);
       renderer.render(scene, camera);
     };
