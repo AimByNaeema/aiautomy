@@ -182,7 +182,9 @@ export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () =>
   );
 };
 
-export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioItem) => void; index: number; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet }> = ({ item, onOpen, index, media = 'photo', imageSet = 'projects' }) => {
+/** `wide`: a lone last card in a 2-column grid — spans both columns with the
+ *  video on the left and the details on the right, so no gap is left. */
+export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioItem) => void; index: number; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet; wide?: boolean }> = ({ item, onOpen, index, media = 'photo', imageSet = 'projects', wide = false }) => {
   const tilt = useTilt<HTMLButtonElement>(4);
   return (
   <Reveal delay={(index % 2) * 100} className="h-full">
@@ -190,14 +192,14 @@ export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioI
       type="button"
       onClick={() => onOpen(item)}
       {...tilt}
-      className="tilt-card hover-glow group relative overflow-hidden text-left w-full h-full flex flex-col rounded-[28px] surface p-3 md:p-3.5 hover:border-white/20 hover:shadow-[0_40px_80px_-40px_rgba(255,107,31,0.45)]"
+      className={`tilt-card hover-glow group relative overflow-hidden text-left w-full h-full flex flex-col rounded-[28px] surface p-3 md:p-3.5 hover:border-white/20 hover:shadow-[0_40px_80px_-40px_rgba(255,107,31,0.45)] ${wide ? 'md:flex-row md:items-center md:gap-4' : ''}`}
       aria-label={`Open project details: ${item.name}`}
     >
       <TiltLayers />
-      <div className="relative z-[2]">
+      <div className={`relative z-[2] ${wide ? 'md:w-[56%] md:shrink-0' : ''}`}>
         <DevicePreview item={item} media={media} imageSet={imageSet} index={index} />
       </div>
-      <div className="relative z-[2] flex flex-1 flex-col px-3 pb-3 pt-5 md:px-4 md:pb-4">
+      <div className={`relative z-[2] flex flex-1 flex-col px-3 pb-3 pt-5 md:px-4 md:pb-4 ${wide ? 'md:self-stretch md:justify-center md:px-6 md:py-6' : ''}`}>
         <span className="text-[11px] font-mono uppercase tracking-wider text-orange-300/90">{item.category}</span>
         <h3 className="mt-2 font-display text-2xl text-[var(--color-ivory)]">{item.name}</h3>
         <p className="mt-2 text-sm text-[var(--color-ivory-dim)] leading-relaxed">{item.summary}</p>

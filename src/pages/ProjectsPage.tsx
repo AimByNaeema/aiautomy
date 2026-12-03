@@ -62,7 +62,7 @@ export const ProjectsPage: React.FC = () => {
           </Reveal>
           <div className="grid md:grid-cols-2 gap-5" aria-live="polite">
             {items.map((p, i) => (
-              <div key={p.slug} id={p.slug} className="scroll-mt-28"><ProjectCard item={p} onOpen={setOpen} index={i} /></div>
+              <div key={p.slug} id={p.slug} className={`scroll-mt-28 ${i === items.length - 1 && items.length % 2 === 1 ? 'md:col-span-2' : ''}`}><ProjectCard item={p} onOpen={setOpen} index={i} wide={i === items.length - 1 && items.length % 2 === 1} /></div>
             ))}
           </div>
           {items.length === 0 && <p className="text-[var(--color-ivory-dim)]">No projects in this category yet.</p>}

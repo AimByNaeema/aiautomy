@@ -25,12 +25,14 @@ const INDUSTRY_VIDEO_LABEL: Record<string, string> = {
 import { useTilt, TiltLayers } from '../components/ui/TiltCard';
 import { getServiceBySlug, serviceHref } from '../data/services';
 
-const IndustryCard: React.FC<{ ind: Industry; index: number }> = ({ ind, index }) => {
+/** `wide`: the last card when the count is odd — spans both columns with the
+ *  video on the left and the text on the right, so no empty gap is left. */
+const IndustryCard: React.FC<{ ind: Industry; index: number; wide?: boolean }> = ({ ind, index, wide = false }) => {
   const tilt = useTilt<HTMLElement>(4);
   return (
-    <article {...tilt} className="tilt-card group relative h-full overflow-hidden rounded-[28px] surface p-7 md:p-9 flex flex-col hover:border-white/20">
+    <article {...tilt} className={`tilt-card group relative h-full overflow-hidden rounded-[28px] surface flex flex-col hover:border-white/20 ${wide ? 'p-7 md:p-0 md:flex-row' : 'p-7 md:p-9'}`}>
       <TiltLayers />
-      <div className="relative z-[2] -mx-7 -mt-7 md:-mx-9 md:-mt-9 mb-7 aspect-[16/8] overflow-hidden">
+      <div className={`relative z-[2] overflow-hidden ${wide ? '-mx-7 -mt-7 mb-7 aspect-[16/8] md:m-0 md:w-1/2 md:shrink-0 md:aspect-auto md:min-h-[340px]' : '-mx-7 -mt-7 md:-mx-9 md:-mt-9 mb-7 aspect-[16/8]'}`}>
         <CardVideo
           src={`/videos/industry-${ind.slug}.mp4`}
           poster={`/videos/industry-${ind.slug}.webp`}
@@ -38,6 +40,7 @@ const IndustryCard: React.FC<{ ind: Industry; index: number }> = ({ ind, index }
           className="absolute inset-0 h-full w-full"
         />
       </div>
+      <div className={wide ? 'relative z-[2] flex flex-1 flex-col md:p-9 lg:p-11' : 'contents'}>
       <div className="relative z-[2] flex items-baseline justify-between gap-4">
         <h2 className="font-display text-3xl text-[var(--color-ivory)]">{ind.name}</h2>
         <span className="font-mono text-xs text-orange-300">{String(index + 1).padStart(2, '0')}</span>
@@ -55,6 +58,7 @@ const IndustryCard: React.FC<{ ind: Industry; index: number }> = ({ ind, index }
           return s ? <Link key={slug} to={serviceHref(s)} className="chip hover:text-white hover:border-white/25">{s.shortTitle} <ArrowUpRight className="w-3 h-3" /></Link> : null;
         })}
         <Link to={`/contact?industry=${encodeURIComponent(ind.name)}`} className="chip !border-orange-400/30 !text-orange-200 hover:!bg-orange-500/10">Discuss your project <ArrowRight className="w-3 h-3" /></Link>
+      </div>
       </div>
     </article>
   );
@@ -79,8 +83,8 @@ export const IndustriesPage: React.FC = () => {
       <section className="pb-24">
         <div className="container-x grid md:grid-cols-2 gap-4">
           {INDUSTRIES.map((ind, i) => (
-            <Reveal key={ind.slug} delay={(i % 2) * 80} id={ind.slug} className="scroll-mt-28">
-              <IndustryCard ind={ind} index={i} />
+            <Reveal key={ind.slug} delay={(i % 2) * 80} id={ind.slug} className={`scroll-mt-28 ${i === INDUSTRIES.length - 1 && INDUSTRIES.length % 2 === 1 ? 'md:col-span-2' : ''}`}>
+              <IndustryCard ind={ind} index={i} wide={i === INDUSTRIES.length - 1 && INDUSTRIES.length % 2 === 1} />
             </Reveal>
           ))}
         </div>
