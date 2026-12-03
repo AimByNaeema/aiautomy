@@ -38,7 +38,7 @@ export const SolutionsPage: React.FC = () => {
         'Engage visitors instantly the moment they show intent',
         'Ask structured qualification questions before booking calls',
         'Route high-value prospects directly to your calendar or CRM',
-        'A/B tested high-conversion landing page layouts',
+        'Landing pages structured around one clear next step',
       ],
       serviceLink: '/contact?service=custom_ai_agent',
       ctaText: 'Explore Lead Intake Solutions',
@@ -49,9 +49,9 @@ export const SolutionsPage: React.FC = () => {
       icon: Headphones,
       badge: 'Customer Experience',
       summary:
-        'Deliver instant, accurate answers to customer questions 24/7 using an AI agent trained exclusively on your business menus, policies, catalogs, and documentation.',
+        'Answer common customer questions around the clock with an AI agent grounded in your approved menus, policies, catalogues and documentation.',
       benefits: [
-        'Zero waiting time for standard FAQs, hours, and policies',
+        'Quick answers to standard FAQs, hours and policies',
         'Accurate guidance grounded strictly in verified company knowledge',
         'Automated ticket creation and escalation to human staff',
         'Frees up human team members for complex customer issues',
@@ -65,11 +65,11 @@ export const SolutionsPage: React.FC = () => {
       icon: Layout,
       badge: 'Brand & Credibility',
       summary:
-        'Replace slow, outdated websites with custom, responsive web systems that load in milliseconds and reflect the true quality of your business.',
+        'Replace slow, outdated websites with custom, responsive websites built for speed that reflect the true quality of your business.',
       benefits: [
         'Modern high-contrast typography and clear layout hierarchy',
-        'Sub-second page speeds with Core Web Vitals optimization',
-        'Integrated lead capture and secure PostgreSQL persistence',
+        'Performance work aimed at good Core Web Vitals',
+        'Integrated lead capture with secure storage',
         'Mobile-first responsive design for all devices',
       ],
       serviceLink: '/contact?service=web_development',
@@ -81,12 +81,12 @@ export const SolutionsPage: React.FC = () => {
       icon: Zap,
       badge: 'Efficiency & Operations',
       summary:
-        'Eliminate repetitive data entry and manual cross-checking. Connect forms, databases, notifications, and internal tools with structured approval checkpoints.',
+        'Cut down repetitive data entry and manual cross-checking. Connect forms, databases, notifications, and internal tools with structured approval checkpoints.',
       benefits: [
         'Automatic synchronization between web forms and your CRM',
         'Instant alerts via email, Slack, or SMS for critical events',
         'Multi-step workflow execution with human approval gates',
-        'Reduction in human error and manual data transfer time',
+        'Fewer manual copy-and-paste steps between tools',
       ],
       serviceLink: '/contact?service=ai_automation',
       ctaText: 'Discuss Workflow Automation',
@@ -101,8 +101,8 @@ export const SolutionsPage: React.FC = () => {
       benefits: [
         'AI shopping assistance that guides customers to the right product',
         'Automated product description drafting and keyword clustering',
-        'Frictionless checkout experience optimized for mobile conversions',
-        'Inventory and catalog telemetry monitoring',
+        'Checkout and product pages reviewed for mobile shoppers',
+        'Inventory and catalogue monitoring',
       ],
       serviceLink: '/contact?service=ecommerce_solution',
       ctaText: 'Explore Ecommerce Systems',

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { NotFoundPage } from './NotFoundPage';
 import { ArrowRight, ArrowUpRight, Check, Info } from 'lucide-react';
 import { SERVICES, getServiceBySlug, serviceHref } from '../data/services';
 import { PORTFOLIO } from '../data/portfolio';
@@ -63,7 +64,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
       : null
   );
 
-  if (!service) return <Navigate to="/services" replace />;
+  if (!service) return <NotFoundPage />;
 
   const related = SERVICES.filter((s) => s.slug !== service.slug && (s.group === service.group)).slice(0, 3);
   const projects = PORTFOLIO.filter((p) => p.services.includes(service.slug));

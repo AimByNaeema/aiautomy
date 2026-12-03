@@ -180,19 +180,19 @@ export const PKPage: React.FC = () => {
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
-              to="/get-started"
+              to="/contact"
               className="px-8 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 font-bold text-sm text-white shadow-lg flex items-center gap-2 transition-colors"
             >
               <span>Get Started</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              to="/contact"
+            <a
+              href="mailto:aiautomys@gmail.com"
               className="px-8 py-3.5 rounded-xl border border-slate-700 hover:border-orange-500/50 hover:bg-orange-500/10 font-bold text-sm text-white flex items-center gap-2 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Contact Us</span>
-            </Link>
+              <span>Email Us</span>
+            </a>
           </div>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
             Prefer to chat first? Use the chat assistant on this page — we reply personally.

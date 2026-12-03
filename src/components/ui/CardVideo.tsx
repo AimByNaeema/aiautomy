@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 type Props = {
   /** MP4 (H.264) loop served from /public. */
@@ -14,7 +14,9 @@ type Props = {
  * Silent, looping card video. The file is only requested once the card comes
  * near the viewport, plays while visible and pauses when scrolled away or the
  * tab is hidden. Visitors who prefer reduced motion or have Save-Data on keep
- * the poster frame and never download the video.
+ * the poster frame and never download the video. The poster image itself is
+ * also only requested once the card is within a screen or so of the viewport,
+ * so a long page does not download every still frame up front.
  */
 /** Bump when clips are re-encoded so browsers drop cached copies. */
 const VIDEO_VERSION = '5';
@@ -22,6 +24,18 @@ const bust = (u: string) => `${u}${u.includes('?') ? '&' : '?'}v=${VIDEO_VERSION
 
 export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' }) => {
   const ref = useRef<HTMLVideoElement | null>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || near) return;
+    if (typeof IntersectionObserver === 'undefined') { setNear(true); return; }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setNear(true); io.disconnect(); }
+    }, { rootMargin: '1000px 0px' });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [near]);
 
   useEffect(() => {
     const v = ref.current;
@@ -63,7 +77,7 @@ export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' 
     <div className={`render-frame relative overflow-hidden bg-[#05070c] ${className}`}>
       <video
         ref={ref}
-        poster={bust(poster)}
+        poster={near ? bust(poster) : undefined}
         muted
         loop
         playsInline

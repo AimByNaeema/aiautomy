@@ -48,7 +48,7 @@ export const PORTFOLIO: PortfolioItem[] = [
     tech: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Multi-agent graph', 'Vector search'],
     services: ['ecommerce-ai', 'ai-agents', 'data-intelligence'],
     visual: 'ecommerce',
-    link: { label: 'View platform overview', href: '/platform' },
+    link: { label: 'Explore Ecommerce AI services', href: '/services/ecommerce-ai' },
   },
   {
     slug: 'cafebot',

@@ -122,7 +122,6 @@ export const Footer: React.FC = () => {
               <li><Link to="/how-it-works#security" className={linkCls}>Security &amp; oversight</Link></li>
               <li><Link to="/pricing" className={linkCls}>Pricing &amp; scoping</Link></li>
               <li><Link to="/faq" className={linkCls}>FAQ</Link></li>
-              <li><Link to="/resources" className={linkCls}>Resources</Link></li>
               <li><Link to="/contact" className="text-orange-300 hover:text-orange-200 font-semibold">Start a project</Link></li>
               {SITE.socials.map((s) => (
                 <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className={linkCls}>{s.label}</a></li>

@@ -1,6 +1,6 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
+import App, { preloadRoute } from './App.tsx';
 // Self-hosted fonts (no third-party font requests)
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/bricolage-grotesque';
@@ -13,8 +13,12 @@ import './index.css';
 // and no-JS visitors always see fully visible content.
 document.documentElement.classList.add('js-reveal');
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// Load the current page's code first, so React replaces the prerendered HTML
+// with the same page in one step instead of showing a loading spinner.
+preloadRoute(window.location.pathname).finally(() => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+});

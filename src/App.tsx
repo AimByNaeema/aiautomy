@@ -11,32 +11,64 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { PageViewTracker } from './components/PageViewTracker';
 import { ToastNotification } from './components/Modals';
 import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { lazyPage, type PreloadablePage } from './lib/lazyPage';
 
 // Route-level code splitting: only the homepage ships in the main bundle.
-const named = <T extends Record<string, unknown>>(loader: () => Promise<T>, key: keyof T) =>
-  lazy(() => loader().then((m) => ({ default: m[key] as React.ComponentType<any> })));
+// lazyPage() pages can be preloaded, so a direct visit renders the page
+// straight away instead of flashing a loading spinner (see preloadRoute).
+const ServicesPage = lazyPage(() => import('./pages/ServicesPage'), 'ServicesPage');
+const ServiceDetailPage = lazyPage(() => import('./pages/ServiceDetailPage'), 'ServiceDetailPage');
+const IndustriesPage = lazyPage(() => import('./pages/IndustriesPage'), 'IndustriesPage');
+const ProjectsPage = lazyPage(() => import('./pages/ProjectsPage'), 'ProjectsPage');
+const HowItWorksPage = lazyPage(() => import('./pages/HowItWorksPage'), 'HowItWorksPage');
+const PricingPage = lazyPage(() => import('./pages/PricingPage'), 'PricingPage');
+const FaqPage = lazyPage(() => import('./pages/FaqPage'), 'FaqPage');
+const ContactPage = lazyPage(() => import('./pages/ContactPage'), 'ContactPage');
+const PrivacyPage = lazyPage(() => import('./pages/LegalPages'), 'PrivacyPage');
+const TermsPage = lazyPage(() => import('./pages/LegalPages'), 'TermsPage');
+const SolutionsPage = lazyPage(() => import('./pages/SolutionsPage'), 'SolutionsPage');
+const AdminPage = lazyPage(() => import('./pages/AdminPage'), 'AdminPage');
+const UKPage = lazyPage(() => import('./pages/UKPage'), 'UKPage');
+const USPage = lazyPage(() => import('./pages/USPage'), 'USPage');
+const PKPage = lazyPage(() => import('./pages/PKPage'), 'PKPage');
 
-const ServicesPage = named(() => import('./pages/ServicesPage'), 'ServicesPage');
-const ServiceDetailPage = named(() => import('./pages/ServiceDetailPage'), 'ServiceDetailPage');
-const IndustriesPage = named(() => import('./pages/IndustriesPage'), 'IndustriesPage');
-const ProjectsPage = named(() => import('./pages/ProjectsPage'), 'ProjectsPage');
-const HowItWorksPage = named(() => import('./pages/HowItWorksPage'), 'HowItWorksPage');
-const PricingPage = named(() => import('./pages/PricingPage'), 'PricingPage');
-const FaqPage = named(() => import('./pages/FaqPage'), 'FaqPage');
-const ContactPage = named(() => import('./pages/ContactPage'), 'ContactPage');
-const PrivacyPage = named(() => import('./pages/LegalPages'), 'PrivacyPage');
-const TermsPage = named(() => import('./pages/LegalPages'), 'TermsPage');
-// Existing pages, preserved
-const PlatformPage = named(() => import('./pages/PlatformPage'), 'PlatformPage');
-const SolutionsPage = named(() => import('./pages/SolutionsPage'), 'SolutionsPage');
-const FeaturesPage = named(() => import('./pages/FeaturesPage'), 'FeaturesPage');
-const ResourcesPage = named(() => import('./pages/ResourcesPage'), 'ResourcesPage');
-const LoginPage = named(() => import('./pages/LoginPage'), 'LoginPage');
-const GetStartedPage = named(() => import('./pages/GetStartedPage'), 'GetStartedPage');
-const AdminPage = named(() => import('./pages/AdminPage'), 'AdminPage');
-const UKPage = named(() => import('./pages/UKPage'), 'UKPage');
-const USPage = named(() => import('./pages/USPage'), 'USPage');
-const PKPage = named(() => import('./pages/PKPage'), 'PKPage');
+// Retired pages from the earlier SaaS-style site (/platform, /features,
+// /resources, /get-started, /login). They described a product and figures
+// that do not match the agency, so each now redirects to the page that
+// actually covers it; the server sends the same 301s (serve-static.js).
+// The page files are kept in src/pages for reference but are not routed.
+const RETIRED_REDIRECTS: Record<string, string> = {
+  '/platform': '/services',
+  '/features': '/services',
+  '/resources': '/faq',
+  '/get-started': '/contact',
+  '/login': '/admin',
+};
+
+const ROUTE_PAGES: [RegExp, PreloadablePage][] = [
+  [/^\/services\/?$/, ServicesPage],
+  [/^\/(ai-agents|web-development|services\/[^/]+)\/?$/, ServiceDetailPage],
+  [/^\/industries\/?$/, IndustriesPage],
+  [/^\/projects\/?$/, ProjectsPage],
+  [/^\/how-it-works\/?$/, HowItWorksPage],
+  [/^\/pricing\/?$/, PricingPage],
+  [/^\/faq\/?$/, FaqPage],
+  [/^\/contact\/?$/, ContactPage],
+  [/^\/privacy\/?$/, PrivacyPage],
+  [/^\/terms\/?$/, TermsPage],
+  [/^\/solutions\/?$/, SolutionsPage],
+  [/^\/admin\/?$/, AdminPage],
+  [/^\/uk\/?$/, UKPage],
+  [/^\/us\/?$/, USPage],
+  [/^\/pk\/?$/, PKPage],
+];
+
+/** Load the code for the page at `pathname` before the first render. */
+export function preloadRoute(pathname: string): Promise<unknown> {
+  const match = ROUTE_PAGES.find(([re]) => re.test(pathname));
+  return match ? match[1].preload().catch(() => undefined) : Promise.resolve();
+}
 
 // The chat assistant is not needed for first paint: load it once the browser is idle.
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
@@ -87,17 +119,17 @@ export default function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
-              <Route path="/platform" element={<PlatformPage />} />
               <Route path="/solutions" element={<SolutionsPage />} />
-              <Route path="/features" element={<FeaturesPage />} />
               <Route path="/uk" element={<UKPage />} />
               <Route path="/us" element={<USPage />} />
               <Route path="/pk" element={<PKPage />} />
-              <Route path="/resources" element={<ResourcesPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/get-started" element={<GetStartedPage />} />
               <Route path="/admin" element={<AdminPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="/platform" element={<Navigate to={RETIRED_REDIRECTS['/platform']} replace />} />
+              <Route path="/features" element={<Navigate to={RETIRED_REDIRECTS['/features']} replace />} />
+              <Route path="/resources" element={<Navigate to={RETIRED_REDIRECTS['/resources']} replace />} />
+              <Route path="/get-started" element={<Navigate to={RETIRED_REDIRECTS['/get-started']} replace />} />
+              <Route path="/login" element={<Navigate to={RETIRED_REDIRECTS['/login']} replace />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </main>
