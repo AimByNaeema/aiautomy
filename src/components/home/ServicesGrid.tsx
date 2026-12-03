@@ -44,8 +44,7 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
       >
         <TiltLayers />
         {!headingOnly && (
-        <div className="relative z-[2] flex items-center justify-between">
-          <span className="font-mono text-xs text-orange-300">{service.number}</span>
+        <div className="relative z-[2] flex items-center justify-end">
           <span className="chip !text-[10px] font-mono uppercase tracking-wider">{service.group}</span>
         </div>
         )}

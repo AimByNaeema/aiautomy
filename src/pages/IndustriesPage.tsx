@@ -41,9 +41,8 @@ const IndustryCard: React.FC<{ ind: Industry; index: number; wide?: boolean }> =
         />
       </div>
       <div className={wide ? 'relative z-[2] flex flex-1 flex-col md:p-9 lg:p-11' : 'contents'}>
-      <div className="relative z-[2] flex items-baseline justify-between gap-4">
+      <div className="relative z-[2]">
         <h2 className="font-display text-3xl text-[var(--color-ivory)]">{ind.name}</h2>
-        <span className="font-mono text-xs text-orange-300">{String(index + 1).padStart(2, '0')}</span>
       </div>
       <p className="relative z-[2] mt-3 text-[var(--color-ivory-dim)]">{ind.summary}</p>
       <p className="relative z-[2] mt-7 eyebrow">Example solutions</p>

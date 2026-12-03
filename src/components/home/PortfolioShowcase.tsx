@@ -87,9 +87,7 @@ export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'm
       <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070c]/80 via-transparent to-[#05070c]/25" />
       <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 bg-[radial-gradient(90%_70%_at_100%_0%,rgba(255,107,31,0.22),transparent_60%)]" />
       <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-        {typeof index === 'number' && !minimal ? (
-          <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur-md">{String(index + 1).padStart(2, '0')}</span>
-        ) : <span />}
+        <span />
         <span className="rounded-full bg-black/40 backdrop-blur-md"><StatusBadge status={item.status} /></span>
       </div>
       <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3">
