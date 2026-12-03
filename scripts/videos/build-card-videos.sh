@@ -57,6 +57,7 @@ DEMO_CLIPS=(
   "demo-assistant  4872   1  0.50"
   "demo-ecommerce  42133  1  0.50"
   "demo-website    1730   1  0.45"
+  "planner-team    21225  1  0.50"
 )
 for row in "${DEMO_CLIPS[@]}"; do
   read -r name id start xc <<<"$row"
@@ -86,23 +87,38 @@ MONTAGE=(
   "22961 8  eq=gamma=1.3:brightness=0.03"
   "46635 2  eq=gamma=1.25:brightness=0.02"
 )
-SEG=2.4; XF=0.5
-inputs=(); filters=""; i=0
-for row in "${MONTAGE[@]}"; do
-  read -r id start extra <<<"$row"
-  raw="$SRC/$id-720.mp4"
-  [ -s "$raw" ] || curl -fsSL -o "$raw" "https://assets.mixkit.co/videos/$id/$id-720.mp4"
-  inputs+=(-ss "$start" -t "$SEG" -i "$raw")
-  filters+="[$i:v]$extra,scale=960:600:force_original_aspect_ratio=increase:flags=lanczos,crop=960:600,setsar=1,fps=30,format=yuv420p[v$i];"
-  i=$((i+1))
-done
-prev="v0"; off=0
-for ((k=1; k<i; k++)); do
-  off=$(awk -v o="$off" -v s="$SEG" -v x="$XF" 'BEGIN{print o+s-x}')
-  filters+="[$prev][v$k]xfade=transition=fade:duration=$XF:offset=$off[x$k];"
-  prev="x$k"
-done
-ffmpeg -y -loglevel error "${inputs[@]}" -filter_complex "${filters}[$prev]null[out]" -map "[out]" \
-  -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart -an "$OUT/explorer-montage.mp4"
-ffmpeg -y -loglevel error -ss 0.8 -i "$OUT/explorer-montage.mp4" -frames:v 1 -quality 78 "$OUT/explorer-montage.webp"
-printf '%-20s %5s KB\n' explorer-montage "$(( $(stat -c %s "$OUT/explorer-montage.mp4") / 1024 ))"
+build_montage() { # name, then rows "id start filter"
+  local name=$1; shift
+  local SEG=2.4 XF=0.5 inputs=() filters="" i=0 prev off k id start extra raw
+  for row in "$@"; do
+    read -r id start extra <<<"$row"
+    raw="$SRC/$id-720.mp4"
+    [ -s "$raw" ] || curl -fsSL -o "$raw" "https://assets.mixkit.co/videos/$id/$id-720.mp4"
+    inputs+=(-ss "$start" -t "$SEG" -i "$raw")
+    filters+="[$i:v]$extra,scale=960:600:force_original_aspect_ratio=increase:flags=lanczos,crop=960:600,setsar=1,fps=30,format=yuv420p[v$i];"
+    i=$((i+1))
+  done
+  prev="v0"; off=0
+  for ((k=1; k<i; k++)); do
+    off=$(awk -v o="$off" -v s="$SEG" -v x="$XF" 'BEGIN{print o+s-x}')
+    filters+="[$prev][v$k]xfade=transition=fade:duration=$XF:offset=$off[x$k];"
+    prev="x$k"
+  done
+  ffmpeg -y -loglevel error "${inputs[@]}" -filter_complex "${filters}[$prev]null[out]" -map "[out]" \
+    -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart -an "$OUT/$name.mp4"
+  ffmpeg -y -loglevel error -ss 0.8 -i "$OUT/$name.mp4" -frames:v 1 -quality 78 "$OUT/$name.webp"
+  printf '%-20s %5s KB\n' "$name" "$(( $(stat -c %s "$OUT/$name.mp4") / 1024 ))"
+}
+build_montage explorer-montage "${MONTAGE[@]}"
+
+# Industries section: one montage across sectors (none used elsewhere on home).
+build_montage industries-montage \
+  "15901 1 null" \
+  "13126 3 null" \
+  "4043  3 eq=gamma=1.3:brightness=0.03" \
+  "17469 4 null" \
+  "48166 2 null" \
+  "5717  2 null" \
+  "5903  2 null"
+# (industries montage is re-encoded at CRF 32 after building to stay near 1 MB)
+ffmpeg -y -loglevel error -i "$OUT/industries-montage.mp4" -c:v libx264 -preset slow -crf 32 -pix_fmt yuv420p -movflags +faststart -an /tmp/im.mp4 && mv /tmp/im.mp4 "$OUT/industries-montage.mp4"

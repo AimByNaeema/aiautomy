@@ -12,8 +12,6 @@ import {
   IndustriesSection,
   ProcessSection,
   WhySection,
-  PricingModels,
-  FaqSection,
   FinalCta,
 } from '../components/home/HomeSections';
 
@@ -67,8 +65,6 @@ export const HomePage: React.FC = () => {
       <IndustriesSection />
       <ProcessSection />
       <WhySection />
-      <PricingModels compact />
-      <FaqSection />
       <FinalCta />
       </div>
     </>

@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, Clock3, Code2, Eye, Gauge, Globe2, KeyRound, Layers, LifeBuoy, Minus, Plus, ShieldCheck, Smartphone, Sparkles, UserCheck } from 'lucide-react';
 import { SERVICES, getServiceBySlug, serviceHref } from '../../data/services';
 import { INDUSTRIES, PRICING_MODELS, SITE } from '../../data/site';
-import { RenderImage, type RenderKey } from '../ui/RenderImage';
 import { Reveal, SectionHeading } from '../ui/Reveal';
+import { CardVideo } from '../ui/CardVideo';
 import { useCanRun3D } from '../../hooks/useCanRun3D';
 
 const NetworkGlobe = lazy(() => import('../three/NetworkGlobe'));
@@ -66,13 +66,15 @@ export const IndustriesSection: React.FC<{ full?: boolean }> = ({ full = false }
           </Reveal>
           <Reveal className="lg:col-span-7" delay={80}>
             <div className="lg:sticky lg:top-28 rounded-[28px] surface p-7 md:p-10 overflow-hidden relative" aria-live="polite">
-              <RenderImage
-                key={current.slug}
-                name={current.slug as RenderKey}
-                alt={`3D illustration for ${current.name}`}
-                className="-mx-7 -mt-7 md:-mx-10 md:-mt-10 mb-8 aspect-[16/7] animate-panel-in"
-                sizes="(min-width: 1024px) 55vw, 100vw"
-              />
+              <div className="relative -mx-7 -mt-7 md:-mx-10 md:-mt-10 mb-8 aspect-[16/7] overflow-hidden">
+                <CardVideo
+                  src="/videos/industries-montage.mp4"
+                  poster="/videos/industries-montage.webp"
+                  label="Montage of businesses we design for: a clothing store, a property viewing, a busy restaurant, a clinic, a classroom, a contract signing and a grocery shop"
+                  className="absolute inset-0 h-full w-full"
+                />
+                <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/45 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/90 backdrop-blur-md">11 industries · one studio</span>
+              </div>
               <p className="eyebrow mb-4">Solution examples</p>
               <h3 className="font-display text-3xl md:text-4xl text-[var(--color-ivory)]">{current.name}</h3>
               <p className="mt-3 text-lg text-[var(--color-ivory-dim)]">{current.summary}</p>

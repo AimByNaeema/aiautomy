@@ -58,6 +58,7 @@ const ROUTES = [
   '/projects',
   '/how-it-works',
   '/pricing',
+  '/faq',
   '/resources',
   '/get-started',
   '/contact',

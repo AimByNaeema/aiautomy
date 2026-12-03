@@ -5,6 +5,7 @@ import {
   ShoppingBag, Sparkles, TrendingUp, Zap, type LucideIcon,
 } from 'lucide-react';
 import { Reveal, SectionHeading } from '../ui/Reveal';
+import { CardVideo } from '../ui/CardVideo';
 import { getServiceBySlug, serviceHref } from '../../data/services';
 import { INDUSTRIES, PRICING_MODELS, TIMELINES, type PricingModel } from '../../data/site';
 
@@ -108,7 +109,6 @@ export const ProjectPlanner: React.FC = () => {
 
   return (
     <section ref={sectionRef} id="planner" aria-labelledby="planner-title" className="relative py-24 md:py-32">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 -z-0 h-[420px] bg-[radial-gradient(50%_50%_at_70%_50%,rgba(255,107,31,0.10),transparent_70%)]" />
       <div className="container-x relative">
         <SectionHeading
           eyebrow="Project planner"
@@ -116,114 +116,128 @@ export const ProjectPlanner: React.FC = () => {
           intro="Pick what you want to achieve. We suggest the services that fit and show our published starting point — then send the plan to us in one click. No sign-up needed."
           className="mb-12"
         />
-        <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-start">
-          <Reveal>
-            <div className="surface rounded-[28px] p-6 md:p-8 space-y-9">
-              <Step n={1} title="What do you want to achieve?" hint="Pick one or more">
-                {GOALS.map(({ id, label, icon: Icon }) => {
-                  const on = goals.includes(id);
-                  return (
-                    <button key={id} type="button" aria-pressed={on} onClick={() => toggleGoal(id)} className={chip(on)}>
-                      {on ? <Check className="h-4 w-4 text-orange-300" /> : <Icon className="h-4 w-4" />}
-                      {label}
-                    </button>
-                  );
-                })}
-              </Step>
-              <Step n={2} title="What kind of business?" hint="Optional">
-                {INDUSTRIES.map((i) => (
-                  <button key={i.slug} type="button" aria-pressed={industry === i.slug} onClick={() => setIndustry(industry === i.slug ? '' : i.slug)} className={chip(industry === i.slug)}>
-                    {i.name}
-                  </button>
-                ))}
-              </Step>
-              <Step n={3} title="When do you want to start?" hint="Optional">
-                {TIMELINES.map((t) => (
-                  <button key={t} type="button" aria-pressed={timeline === t} onClick={() => setTimeline(timeline === t ? '' : t)} className={chip(timeline === t)}>
-                    {t}
-                  </button>
-                ))}
-              </Step>
-            </div>
-          </Reveal>
-
-          <Reveal delay={120} className="lg:sticky lg:top-28">
-            <div ref={resultRef} id="planner-result" className="scroll-mt-24 glow-border relative overflow-hidden rounded-[28px] border border-orange-400/25 bg-gradient-to-b from-orange-500/[0.10] via-[var(--color-graphite)]/70 to-[var(--color-ink)] p-6 md:p-8" aria-live="polite">
-              <div aria-hidden className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.25),transparent_65%)] animate-aurora" />
-              <div className="relative flex items-center justify-between gap-3">
-                <p className="eyebrow inline-flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" /> Your plan</p>
-                {(goals.length > 0 || industry || timeline) && (
-                  <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 text-xs text-[var(--color-ivory-dim)] hover:text-white">
-                    <RotateCcw className="h-3.5 w-3.5" /> Start over
-                  </button>
-                )}
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[32px] border border-white/[0.08] bg-gradient-to-br from-[var(--color-graphite)]/75 via-[var(--color-ink)]/85 to-[var(--color-midnight)]/75 p-3 md:p-4">
+            <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.16),transparent_65%)] animate-aurora" />
+            <div className="relative grid gap-4 lg:grid-cols-12">
+              {/* Video that explains the idea */}
+              <div className="relative overflow-hidden rounded-[24px] ring-1 ring-white/10 h-60 sm:h-72 lg:h-auto lg:col-span-4">
+                <CardVideo
+                  src="/videos/planner-team.mp4"
+                  poster="/videos/planner-team.webp"
+                  label="A team mapping out a project with sticky notes on a glass board"
+                  className="absolute inset-0 h-full w-full"
+                />
+                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/15 bg-black/50 p-4 backdrop-blur-md">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-orange-300">How it works</p>
+                  <ol className="mt-2 space-y-1.5 text-[13px] text-white/90">
+                    {['Pick your goals', 'See services & starting price', 'Send the plan in one click'].map((t, i) => (
+                      <li key={t} className="flex items-center gap-2.5">
+                        <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-mono ${(i === 0 && goals.length) || (i > 0 && plan.ready) ? 'bg-orange-500 text-white' : 'bg-white/15 text-white/80'}`}>{i + 1}</span>
+                        {t}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               </div>
 
-              {!plan.ready ? (
-                <div className="relative mt-6">
-                  <p className="font-display text-2xl text-[var(--color-ivory)]">Pick a goal to see your plan.</p>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--color-ivory-dim)]">You will get the services that fit, our published starting point and ideas for your industry — instantly.</p>
-                  <div className="mt-7 space-y-3" aria-hidden>
-                    {[78, 62, 70].map((w, i) => <div key={i} className="h-10 rounded-xl bg-white/[0.04] animate-pulse" style={{ width: `${w}%` }} />)}
-                  </div>
-                </div>
-              ) : (
-                <div key={plan.services.join()} className="relative mt-6 animate-[panel-in_0.5s_ease_both]">
-                  <p className="text-xs font-mono uppercase tracking-wider text-[var(--color-ivory-dim)]">Recommended services</p>
-                  <ul className="mt-3 space-y-2">
-                    {plan.services.map((s, i) => {
-                      const svc = getServiceBySlug(s);
-                      if (!svc) return null;
+              {/* Questions and the live plan, in the same card */}
+              <div className="lg:col-span-8 rounded-[24px] border border-white/[0.06] bg-[#0b0f18]/70 p-5 md:p-7">
+                <div className="space-y-8">
+                  <Step n={1} title="What do you want to achieve?" hint="Pick one or more">
+                    {GOALS.map(({ id, label, icon: Icon }) => {
+                      const on = goals.includes(id);
                       return (
-                        <li key={s}>
-                          <Link to={serviceHref(svc)} className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 transition-colors hover:border-orange-400/50 hover:bg-white/[0.07]">
-                            <span className="flex items-center gap-3">
-                              <span className="font-mono text-[11px] text-orange-300">{String(i + 1).padStart(2, '0')}</span>
-                              <span className="text-sm text-[var(--color-ivory)]">{svc.title}</span>
-                            </span>
-                            <ArrowUpRight className="h-4 w-4 text-[var(--color-ivory-dim)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-300" />
-                          </Link>
-                        </li>
+                        <button key={id} type="button" aria-pressed={on} onClick={() => toggleGoal(id)} className={chip(on)}>
+                          {on ? <Check className="h-4 w-4 text-orange-300" /> : <Icon className="h-4 w-4" />}
+                          {label}
+                        </button>
                       );
                     })}
-                  </ul>
+                  </Step>
+                  <Step n={2} title="What kind of business?" hint="Optional">
+                    {INDUSTRIES.map((i) => (
+                      <button key={i.slug} type="button" aria-pressed={industry === i.slug} onClick={() => setIndustry(industry === i.slug ? '' : i.slug)} className={chip(industry === i.slug)}>
+                        {i.name}
+                      </button>
+                    ))}
+                  </Step>
+                  <Step n={3} title="When do you want to start?" hint="Optional">
+                    {TIMELINES.map((t) => (
+                      <button key={t} type="button" aria-pressed={timeline === t} onClick={() => setTimeline(timeline === t ? '' : t)} className={chip(timeline === t)}>
+                        {t}
+                      </button>
+                    ))}
+                  </Step>
+                </div>
 
-                  <div className="mt-6 rounded-2xl border border-white/10 bg-black/25 p-4">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[var(--color-ivory-dim)]">Starting point</p>
-                    {plan.model ? (
-                      <>
-                        <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                          <span className="font-display text-3xl text-white">{plan.model.price}</span>
-                          <span className="text-sm text-[var(--color-ivory)]">{plan.model.name}</span>
-                        </p>
-                        <p className="mt-1 text-xs text-[var(--color-ivory-dim)]">{plan.model.priceNote}</p>
-                      </>
-                    ) : (
-                      <p className="mt-2 font-display text-2xl text-white">Custom quote <span className="text-sm font-sans text-[var(--color-ivory-dim)]">· based on scope</span></p>
+                <div ref={resultRef} id="planner-result" className="scroll-mt-24 mt-8 border-t border-white/[0.08] pt-7" aria-live="polite">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="eyebrow inline-flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" /> Your plan</p>
+                    {(goals.length > 0 || industry || timeline) && (
+                      <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 text-xs text-[var(--color-ivory-dim)] hover:text-white">
+                        <RotateCcw className="h-3.5 w-3.5" /> Start over
+                      </button>
                     )}
-                    <p className="mt-3 text-[11px] leading-relaxed text-[var(--color-ivory-dim)]">From our published pricing. Your final quote is confirmed after we understand your scope.</p>
                   </div>
-
-                  {plan.ind && (
-                    <div className="mt-6">
-                      <p className="text-xs font-mono uppercase tracking-wider text-[var(--color-ivory-dim)]">Ideas for {plan.ind.name}</p>
-                      <ul className="mt-3 space-y-1.5">
-                        {plan.ind.examples.slice(0, 3).map((e) => (
-                          <li key={e} className="flex gap-2 text-sm text-[var(--color-ivory)]"><Check className="mt-0.5 h-4 w-4 shrink-0 text-orange-300" />{e}</li>
-                        ))}
-                      </ul>
+                  {!plan.ready ? (
+                    <p className="mt-4 text-sm text-[var(--color-ivory-dim)]">Pick a goal above — your recommended services, our published starting point and ideas for your industry appear here instantly.</p>
+                  ) : (
+                    <div key={plan.services.join()} className="mt-5 grid gap-5 md:grid-cols-2 animate-[panel-in_0.5s_ease_both]">
+                      <div>
+                        <p className="text-xs font-mono uppercase tracking-wider text-[var(--color-ivory-dim)]">Recommended services</p>
+                        <ul className="mt-3 space-y-2">
+                          {plan.services.map((s, i) => {
+                            const svc = getServiceBySlug(s);
+                            if (!svc) return null;
+                            return (
+                              <li key={s}>
+                                <Link to={serviceHref(svc)} className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 transition-colors hover:border-orange-400/50 hover:bg-white/[0.07]">
+                                  <span className="flex items-center gap-3">
+                                    <span className="font-mono text-[11px] text-orange-300">{String(i + 1).padStart(2, '0')}</span>
+                                    <span className="text-sm text-[var(--color-ivory)]">{svc.title}</span>
+                                  </span>
+                                  <ArrowUpRight className="h-4 w-4 text-[var(--color-ivory-dim)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-300" />
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                        {plan.ind && (
+                          <div className="mt-5">
+                            <p className="text-xs font-mono uppercase tracking-wider text-[var(--color-ivory-dim)]">Ideas for {plan.ind.name}</p>
+                            <ul className="mt-2 space-y-1.5">
+                              {plan.ind.examples.slice(0, 3).map((e) => (
+                                <li key={e} className="flex gap-2 text-sm text-[var(--color-ivory)]"><Check className="mt-0.5 h-4 w-4 shrink-0 text-orange-300" />{e}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex flex-col rounded-2xl border border-orange-400/25 bg-gradient-to-b from-orange-500/[0.10] to-transparent p-5">
+                        <p className="text-xs font-mono uppercase tracking-wider text-[var(--color-ivory-dim)]">Starting point</p>
+                        {plan.model ? (
+                          <>
+                            <p className="mt-2 font-display text-4xl text-white">{plan.model.price}</p>
+                            <p className="mt-1 text-sm text-[var(--color-ivory)]">{plan.model.name}</p>
+                            <p className="mt-1 text-xs text-[var(--color-ivory-dim)]">{plan.model.priceNote}</p>
+                          </>
+                        ) : (
+                          <p className="mt-2 font-display text-3xl text-white">Custom quote <span className="block text-sm font-sans text-[var(--color-ivory-dim)]">based on scope</span></p>
+                        )}
+                        <p className="mt-3 text-[11px] leading-relaxed text-[var(--color-ivory-dim)]">From our published pricing. Your final quote is confirmed after we understand your scope.</p>
+                        <Link to={plan.href} className="btn-primary mt-auto w-full justify-center !py-3.5 mt-5">
+                          Send this plan <ArrowRight className="h-4 w-4" />
+                        </Link>
+                        <p className="mt-2 text-center text-[11px] text-[var(--color-ivory-dim)]">Opens the contact form with your plan filled in. Nothing is sent until you submit it.</p>
+                      </div>
                     </div>
                   )}
-
-                  <Link to={plan.href} className="btn-primary mt-7 w-full justify-center !py-3.5">
-                    Send this plan to AIAUTOMY <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <p className="mt-3 text-center text-[11px] text-[var(--color-ivory-dim)]">Opens the contact form with your plan filled in. Nothing is sent until you submit it.</p>
                 </div>
-              )}
+              </div>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
       <button
         type="button"

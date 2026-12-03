@@ -22,6 +22,7 @@ const IndustriesPage = named(() => import('./pages/IndustriesPage'), 'Industries
 const ProjectsPage = named(() => import('./pages/ProjectsPage'), 'ProjectsPage');
 const HowItWorksPage = named(() => import('./pages/HowItWorksPage'), 'HowItWorksPage');
 const PricingPage = named(() => import('./pages/PricingPage'), 'PricingPage');
+const FaqPage = named(() => import('./pages/FaqPage'), 'FaqPage');
 const ContactPage = named(() => import('./pages/ContactPage'), 'ContactPage');
 const PrivacyPage = named(() => import('./pages/LegalPages'), 'PrivacyPage');
 const TermsPage = named(() => import('./pages/LegalPages'), 'TermsPage');
@@ -82,6 +83,7 @@ export default function App() {
               <Route path="/how-it-works" element={<HowItWorksPage />} />
               <Route path="/process" element={<Navigate to="/how-it-works" replace />} />
               <Route path="/pricing" element={<PricingPage />} />
+              <Route path="/faq" element={<FaqPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />

@@ -121,6 +121,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/how-it-works" className={linkCls}>Process</Link></li>
               <li><Link to="/how-it-works#security" className={linkCls}>Security &amp; oversight</Link></li>
               <li><Link to="/pricing" className={linkCls}>Pricing &amp; scoping</Link></li>
+              <li><Link to="/faq" className={linkCls}>FAQ</Link></li>
               <li><Link to="/resources" className={linkCls}>Resources</Link></li>
               <li><Link to="/contact" className="text-orange-300 hover:text-orange-200 font-semibold">Start a project</Link></li>
               {SITE.socials.map((s) => (

@@ -97,6 +97,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.aiautomy.com/faq</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.aiautomy.com/contact</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
