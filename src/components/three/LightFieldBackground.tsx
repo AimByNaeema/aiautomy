@@ -3,8 +3,7 @@ import * as THREE from 'three';
 
 /**
  * Full-page light field behind the home page, drawn in one fragment shader on
- * a full-screen quad: the page's own dim blue and orange lighting placed at
- * different depths, a few bright white lights with a small star flare that
+ * a full-screen quad: dim navy-blue lighting placed at different depths, a few bright white lights with a small star flare that
  * flashes now and then, and a shooting star that crosses the page every few
  * seconds, flying in from the distance with a fading tail. The background colour stays the site's dark ink.
  *
@@ -78,7 +77,7 @@ const FRAGMENT = /* glsl */ `
     float r = dot(d, d);
     float headGlow = 0.0008 / (r + 0.0008) + exp(-r * 55.0) * 0.5;
     float fade = smoothstep(0.0, 0.1, k) * smoothstep(1.0, 0.82, k);
-    vec3 c = vec3(1.0, 0.96, 0.9) * (headGlow * 1.6 + tail * 1.7) + vec3(1.0, 0.55, 0.25) * tail * 0.45;
+    vec3 c = vec3(1.0, 0.96, 0.9) * (headGlow * 1.6 + tail * 1.7) + vec3(0.55, 0.7, 1.0) * tail * 0.35;
     return c * fade * (1.2 / z);
   }
 
@@ -88,10 +87,10 @@ const FRAGMENT = /* glsl */ `
     float s = uScroll;
     vec3 col = vec3(0.0);
 
-    // The page's own lighting (blue top right, orange bottom left), now in depth
+    // Navy-blue lighting only (one tone), placed at different depths
     col += glow(uv, vec3(0.95 + 0.12 * sin(t * 0.09), 0.55 + 0.1 * cos(t * 0.11) - sin(s * 0.5) * 0.12, 1.7), vec3(0.24, 0.46, 1.0) * 0.16, 1.1);
-    col += glow(uv, vec3(-0.95 + 0.12 * cos(t * 0.08), -0.55 + 0.1 * sin(t * 0.1) + sin(s * 0.45) * 0.12, 1.7), vec3(1.0, 0.42, 0.12) * 0.13, 1.0);
-    col += glow(uv, vec3(0.5 + 0.18 * sin(t * 0.13), 0.0 + 0.12 * cos(t * 0.17) + sin(s * 0.8) * 0.1, 1.1), vec3(1.0, 0.45, 0.15) * 0.07, 0.35);
+    col += glow(uv, vec3(-0.95 + 0.12 * cos(t * 0.08), -0.55 + 0.1 * sin(t * 0.1) + sin(s * 0.45) * 0.12, 1.7), vec3(0.12, 0.24, 0.62) * 0.13, 1.0);
+    col += glow(uv, vec3(0.5 + 0.18 * sin(t * 0.13), 0.0 + 0.12 * cos(t * 0.17) + sin(s * 0.8) * 0.1, 1.1), vec3(0.25, 0.45, 1.0) * 0.06, 0.35);
     col += glow(uv, vec3(-0.35 + 0.2 * sin(t * 0.07), 0.35 + 0.1 * cos(t * 0.09), 2.4), vec3(0.3, 0.5, 1.0) * 0.06, 0.8);
 
     // White lights at different depths

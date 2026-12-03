@@ -117,9 +117,6 @@ const ChatDemo: React.FC<{ id: string }> = ({ id }) => {
       {clip && (
         <div className="relative hidden md:block min-h-[340px] lg:min-h-0 overflow-hidden rounded-2xl ring-1 ring-white/10">
           <CardVideo key={id} src={clip.src} poster={clip.poster} label={clip.label} className="absolute inset-0 h-full w-full" />
-          <span className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/45 px-3 py-2 text-[12px] leading-snug text-white/90 backdrop-blur-md">
-            <span className="mr-1.5 text-orange-300">✦</span>{clip.caption}
-          </span>
         </div>
       )}
     <div className="flex min-h-0 flex-col">

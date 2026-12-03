@@ -71,7 +71,7 @@ export const StatusBadge: React.FC<{ status: PortfolioItem['status'] }> = ({ sta
 );
 
 /** Full-bleed project preview: looping clip (or still) with glass labels and a hover call-to-action. */
-export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet; index?: number }> = ({ item, media = 'photo', imageSet = 'projects', index }) => {
+export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet; index?: number; minimal?: boolean }> = ({ item, media = 'photo', imageSet = 'projects', index, minimal = false }) => {
   const clip = media === 'photo' ? CARD_VIDEO[imageSet as ProjectImageSet]?.[item.slug] : undefined;
   return (
     <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#0a0e18] ring-1 ring-white/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
@@ -87,15 +87,17 @@ export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'm
       <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070c]/80 via-transparent to-[#05070c]/25" />
       <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 bg-[radial-gradient(90%_70%_at_100%_0%,rgba(255,107,31,0.22),transparent_60%)]" />
       <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-        {typeof index === 'number' ? (
+        {typeof index === 'number' && !minimal ? (
           <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur-md">{String(index + 1).padStart(2, '0')}</span>
         ) : <span />}
         <span className="rounded-full bg-black/40 backdrop-blur-md"><StatusBadge status={item.status} /></span>
       </div>
       <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3">
+        {minimal ? <span /> : (
         <span className="max-w-[78%] rounded-xl border border-white/15 bg-black/45 px-3 py-2 text-[12px] leading-snug text-white/90 backdrop-blur-md">
           <span className="mr-1.5 text-orange-300">✦</span>{item.highlights[0]}
         </span>
+        )}
         <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-orange-500 text-white shadow-[0_12px_30px_-8px_rgba(255,107,31,0.9)] translate-y-2 scale-90 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100">
           <ArrowUpRight className="h-5 w-5" />
         </span>
@@ -184,7 +186,8 @@ export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () =>
 
 /** `wide`: a lone last card in a 2-column grid — spans both columns with the
  *  video on the left and the details on the right, so no gap is left. */
-export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioItem) => void; index: number; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet; wide?: boolean }> = ({ item, onOpen, index, media = 'photo', imageSet = 'projects', wide = false }) => {
+/** `minimal`: just the clip, its honest status label and the project name (home page). */
+export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioItem) => void; index: number; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet; wide?: boolean; minimal?: boolean }> = ({ item, onOpen, index, media = 'photo', imageSet = 'projects', wide = false, minimal = false }) => {
   const tilt = useTilt<HTMLButtonElement>(4);
   return (
   <Reveal delay={(index % 2) * 100} className="h-full">
@@ -197,11 +200,12 @@ export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioI
     >
       <TiltLayers />
       <div className={`relative z-[2] ${wide ? 'md:w-[56%] md:shrink-0' : ''}`}>
-        <DevicePreview item={item} media={media} imageSet={imageSet} index={index} />
+        <DevicePreview item={item} media={media} imageSet={imageSet} index={index} minimal={minimal} />
       </div>
       <div className={`relative z-[2] flex flex-1 flex-col px-3 pb-3 pt-5 md:px-4 md:pb-4 ${wide ? 'md:self-stretch md:justify-center md:px-6 md:py-6' : ''}`}>
-        <span className="text-[11px] font-mono uppercase tracking-wider text-orange-300/90">{item.category}</span>
-        <h3 className="mt-2 font-display text-2xl text-[var(--color-ivory)]">{item.name}</h3>
+        {!minimal && <span className="text-[11px] font-mono uppercase tracking-wider text-orange-300/90">{item.category}</span>}
+        <h3 className={`${minimal ? '' : 'mt-2 '}font-display text-2xl text-[var(--color-ivory)]`}>{item.name}</h3>
+        {!minimal && (<>
         <p className="mt-2 text-sm text-[var(--color-ivory-dim)] leading-relaxed">{item.summary}</p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
           <ul className="flex flex-wrap gap-1.5">
@@ -211,13 +215,14 @@ export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioI
             View project <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </span>
         </div>
+        </>)}
       </div>
     </button>
   </Reveal>
   );
 };
 
-export const PortfolioShowcase: React.FC<{ limit?: number }> = ({ limit = 4 }) => {
+export const PortfolioShowcase: React.FC<{ limit?: number; minimal?: boolean }> = ({ limit = 4, minimal = false }) => {
   const [open, setOpen] = useState<PortfolioItem | null>(null);
   return (
     <section id="work" aria-labelledby="work-title" className="py-24 md:py-32">
@@ -234,7 +239,7 @@ export const PortfolioShowcase: React.FC<{ limit?: number }> = ({ limit = 4 }) =
         </div>
         <div className="grid md:grid-cols-2 gap-5">
           {PORTFOLIO.slice(0, limit).map((p, i) => (
-            <ProjectCard key={p.slug} item={p} onOpen={setOpen} index={i} imageSet="home" />
+            <ProjectCard key={p.slug} item={p} onOpen={setOpen} index={i} imageSet="home" minimal={minimal} />
           ))}
         </div>
       </div>

@@ -44,9 +44,9 @@ export const HomePage: React.FC = () => {
       <div className="relative z-[1]" data-travel-root>
       <HeroSection />
       <DisciplineStrip />
-      <ServicesGrid />
+      <ServicesGrid headingOnly />
       <ServicesExplorer />
-      <PortfolioShowcase />
+      <PortfolioShowcase minimal />
       <ProjectPlanner />
       <AiDemoSection />
       <IndustriesSection />

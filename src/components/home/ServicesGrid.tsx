@@ -31,7 +31,8 @@ const tintBg: Record<Service['tint'], string> = {
   ivory: 'from-white/[0.05]',
 };
 
-export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: number; imageVariant?: 'photo' | 'render' | 'none' }> = ({ service, large, index = 0, imageVariant = 'photo' }) => {
+/** `headingOnly`: show just the clip and the service name (home page). */
+export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: number; imageVariant?: 'photo' | 'render' | 'none'; headingOnly?: boolean }> = ({ service, large, index = 0, imageVariant = 'photo', headingOnly = false }) => {
   const tilt = useTilt<HTMLAnchorElement>(large ? 4 : 6);
   return (
     <Reveal delay={(index % 3) * 80} className={`h-full ${large ? 'md:col-span-2 lg:col-span-3' : 'lg:col-span-2'}`}>
@@ -42,14 +43,16 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
         aria-label={`${service.title} — view service details`}
       >
         <TiltLayers />
+        {!headingOnly && (
         <div className="relative z-[2] flex items-center justify-between">
           <span className="font-mono text-xs text-orange-300">{service.number}</span>
           <span className="chip !text-[10px] font-mono uppercase tracking-wider">{service.group}</span>
         </div>
+        )}
 {imageVariant === 'photo' && SERVICE_VIDEO[service.slug] ? (
         <CardVideo
           {...SERVICE_VIDEO[service.slug]!}
-          className={`relative z-[2] my-5 rounded-2xl border border-white/[0.06] ${large ? 'aspect-[16/8]' : 'aspect-[16/10]'}`}
+          className={`relative z-[2] ${headingOnly ? 'mb-5' : 'my-5'} rounded-2xl border border-white/[0.06] ${large ? 'aspect-[16/8]' : 'aspect-[16/10]'}`}
         />
       ) : imageVariant !== 'none' && (
         <RenderImage
@@ -61,6 +64,7 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
         />
         )}
         <h3 className="relative z-[2] font-display text-2xl leading-tight text-[var(--color-ivory)]">{service.title}</h3>
+        {!headingOnly && (<>
         <p className="relative z-[2] mt-3 text-sm leading-relaxed text-[var(--color-ivory-dim)]">{service.summary}</p>
         <ul className="relative z-[2] mt-5 flex flex-wrap gap-1.5" aria-label="Key capabilities">
           {service.capabilities.slice(0, large ? 6 : 4).map((c) => (
@@ -71,12 +75,13 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
           Explore service
           <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
+        </>)}
       </Link>
     </Reveal>
   );
 };
 
-export const ServicesGrid: React.FC<{ showHeading?: boolean; imageVariant?: 'photo' | 'render' }> = ({ showHeading = true, imageVariant = 'photo' }) => (
+export const ServicesGrid: React.FC<{ showHeading?: boolean; imageVariant?: 'photo' | 'render'; headingOnly?: boolean }> = ({ showHeading = true, imageVariant = 'photo', headingOnly = false }) => (
   <section id="capabilities" aria-labelledby="capabilities-title" className="relative py-24 md:py-32">
     <div className="container-x">
       {showHeading && (
@@ -98,7 +103,7 @@ export const ServicesGrid: React.FC<{ showHeading?: boolean; imageVariant?: 'pho
       )}
       <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-5">
         {SERVICES.map((s, i) => (
-          <ServiceCard key={s.slug} service={s} large={i < 2 || i >= 8} index={i} imageVariant={imageVariant} />
+          <ServiceCard key={s.slug} service={s} large={i < 2 || i >= 8} index={i} imageVariant={imageVariant} headingOnly={headingOnly} />
         ))}
       </div>
     </div>

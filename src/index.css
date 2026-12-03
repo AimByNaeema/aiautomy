@@ -275,14 +275,14 @@
 .hero-glow-a { transform: translate3d(calc(var(--px, 0) * -70px), calc(var(--py, 0) * -50px), 0); will-change: transform; }
 .hero-glow-b { transform: translate3d(calc(var(--px, 0) * 60px), calc(var(--py, 0) * 45px), 0); will-change: transform; }
 .hero-grid { transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0); }
-.hero-spot { opacity: 0; transition: opacity 0.6s ease; background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 107, 31, 0.11), rgba(61, 123, 255, 0.05) 35%, transparent 62%); }
+.hero-spot { opacity: 0; transition: opacity 0.6s ease; background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgba(110, 150, 255, 0.10), rgba(61, 123, 255, 0.05) 35%, transparent 62%); }
 [data-pointer="fine"] .hero-spot { opacity: 1; }
 
 /* Home page backdrop: still fallback star field + fade-in for the 3D layer */
 .home-starfield {
   background-image:
     radial-gradient(900px 600px at 85% 10%, rgba(61, 123, 255, 0.07), transparent 70%),
-    radial-gradient(800px 600px at 10% 90%, rgba(255, 107, 31, 0.06), transparent 70%);
+    radial-gradient(800px 600px at 10% 90%, rgba(30, 60, 150, 0.08), transparent 70%);
 }
 /* White flash behind the content while flying between sections (SectionRail) */
 .travel-flash { background: radial-gradient(70% 60% at 50% 45%, rgba(255, 250, 242, 0.55), rgba(255, 196, 150, 0.12) 45%, transparent 75%); }

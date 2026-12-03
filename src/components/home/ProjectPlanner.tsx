@@ -128,17 +128,6 @@ export const ProjectPlanner: React.FC = () => {
                   label="A team mapping out a project with sticky notes on a glass board"
                   className="absolute inset-0 h-full w-full"
                 />
-                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/15 bg-black/50 p-4 backdrop-blur-md">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-orange-300">How it works</p>
-                  <ol className="mt-2 space-y-1.5 text-[13px] text-white/90">
-                    {['Pick your goals', 'See services & starting price', 'Send the plan in one click'].map((t, i) => (
-                      <li key={t} className="flex items-center gap-2.5">
-                        <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-mono ${(i === 0 && goals.length) || (i > 0 && plan.ready) ? 'bg-orange-500 text-white' : 'bg-white/15 text-white/80'}`}>{i + 1}</span>
-                        {t}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
               </div>
 
               {/* Questions and the live plan, in the same card */}

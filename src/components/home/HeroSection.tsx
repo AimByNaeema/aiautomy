@@ -107,7 +107,7 @@ export const HeroSection: React.FC = () => {
       {/* Ambient lighting */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="hero-glow-a absolute -top-40 right-[-10%] h-[680px] w-[680px] rounded-full bg-[radial-gradient(circle,rgba(61,123,255,0.18),transparent_65%)]" />
-        <div className="hero-glow-b absolute bottom-[-20%] left-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.12),transparent_65%)]" />
+        <div className="hero-glow-b absolute bottom-[-20%] left-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(40,80,190,0.14),transparent_65%)]" />
         <div className="hero-grid absolute inset-0 grid-backdrop opacity-60" />
         <div className="hero-spot absolute inset-0" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--color-ink)]" />
