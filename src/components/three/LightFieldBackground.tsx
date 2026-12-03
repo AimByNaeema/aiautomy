@@ -50,20 +50,21 @@ const FRAGMENT = /* glsl */ `
     return vec3(1.0, 0.97, 0.92) * s / pos.z;
   }
 
-  // A shooting star: every few seconds one light flies across the page from
-  // far away toward the viewer, leaving a fading tail behind it.
+  // A shooting star: every few seconds one light flies corner to corner
+  // across the page, from far away toward the viewer, with a fading tail.
+  // It takes the four diagonals in turn, so every corner gets one.
   vec3 comet(vec2 uv) {
-    float period = 7.0;
+    float period = 4.0;
     float cycle = floor(uTime / period);
     float sec = fract(uTime / period) * period;
-    float dur = 2.6;
+    float dur = 1.15;
     if (sec > dur) return vec3(0.0);
     float k = sec / dur;
-    float r1 = hash(vec2(cycle, 1.3));
-    float r2 = hash(vec2(cycle, 7.1));
-    float side = r1 < 0.5 ? -1.0 : 1.0;
-    vec2 a = vec2(-1.15 * side, 0.32 + 0.22 * r2);
-    vec2 b = vec2(1.15 * side, -0.22 - 0.22 * r1);
+    float hw = 0.5 * uRes.x / uRes.y + 0.2;
+    float hh = 0.68;
+    float m = mod(cycle, 4.0);
+    vec2 a = m < 0.5 ? vec2(-hw, hh) : m < 1.5 ? vec2(hw, hh) : m < 2.5 ? vec2(hw, -hh) : vec2(-hw, -hh);
+    vec2 b = -a;
     float e = 1.0 - pow(1.0 - k, 1.4);
     float z = mix(2.3, 0.95, e);                       // comes closer as it travels
     vec2 head = mix(a, b, e) + uPointer * (0.42 / z);  // same 3D parallax as the lights
