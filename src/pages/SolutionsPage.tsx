@@ -126,7 +126,7 @@ export const SolutionsPage: React.FC = () => {
   ];
 
   return (
-    <div className="pt-24 pb-20 bg-slate-950 text-white min-h-screen">
+    <div className="pt-24 pb-20 text-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Solutions by Business Goal' }]} />
         <PageVideo name="page-solutions" label="A shop owner smiling in her clothing store" caption="Practical systems for real businesses — shops, cafes, agencies and online stores." className="mt-2 mb-12" />

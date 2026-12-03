@@ -31,8 +31,8 @@ export const Footer: React.FC = () => {
   const headCls = 'font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-ivory)] mb-5';
 
   return (
-    <footer id="main-footer" className="relative border-t border-white/[0.06] bg-[var(--color-ink)] text-sm overflow-hidden">
-      <div aria-hidden className="absolute -top-40 left-1/2 -translate-x-1/2 h-80 w-[900px] rounded-full bg-[radial-gradient(ellipse,rgba(255,107,31,0.08),transparent_70%)]" />
+    <footer id="main-footer" className="relative z-[1] border-t border-white/[0.06] text-sm overflow-hidden">
+      <div aria-hidden className="absolute -top-40 left-1/2 -translate-x-1/2 h-80 w-[900px] rounded-full bg-[radial-gradient(ellipse,rgba(40,80,190,0.12),transparent_70%)]" />
 
       <div className="container-x relative pt-20 pb-10">
         {/* Brand row */}

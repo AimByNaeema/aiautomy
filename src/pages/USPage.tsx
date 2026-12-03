@@ -81,7 +81,7 @@ export const USPage: React.FC = () => {
   ];
 
   return (
-    <div className="pt-24 pb-20 bg-slate-950 text-white min-h-screen">
+    <div className="pt-24 pb-20 text-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'United States' }]} />
         <PageVideo name="page-us" label="Times Square in New York on a sunny day" caption="Working with businesses across the USA" className="mt-2 mb-12" />

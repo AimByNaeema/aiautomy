@@ -15,7 +15,7 @@ export const PageHero: React.FC<{
   <section className="relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-24">
     <div aria-hidden className="pointer-events-none absolute inset-0">
       <div className="absolute -top-48 right-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(61,123,255,0.14),transparent_65%)]" />
-      <div className="absolute top-10 left-[-15%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.09),transparent_65%)]" />
+      <div className="absolute top-10 left-[-15%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(40,80,190,0.12),transparent_65%)]" />
       <div className="absolute inset-0 grid-backdrop opacity-50" />
     </div>
     <div className="container-x relative">
