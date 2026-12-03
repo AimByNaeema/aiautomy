@@ -1,8 +1,8 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Check, Clock3, Code2, Eye, Gauge, Globe2, KeyRound, Layers, LifeBuoy, Minus, Plus, ShieldCheck, Smartphone, Sparkles, UserCheck } from 'lucide-react';
-import { SERVICES, getServiceBySlug, serviceHref } from '../../data/services';
-import { INDUSTRIES, PRICING_MODELS, SITE } from '../../data/site';
+import { ArrowRight, Check, Clock3, Code2, Eye, Gauge, Globe2, KeyRound, Layers, LifeBuoy, Minus, Plus, ShieldCheck, Smartphone, UserCheck } from 'lucide-react';
+import { SERVICES } from '../../data/services';
+import { PRICING_MODELS, SITE } from '../../data/site';
 import { Reveal, SectionHeading } from '../ui/Reveal';
 import { CardVideo } from '../ui/CardVideo';
 import { useCanRun3D } from '../../hooks/useCanRun3D';
@@ -27,84 +27,32 @@ export const DisciplineStrip: React.FC = () => {
 };
 
 /* ------------------------------------------------------------------ */
-export const IndustriesSection: React.FC<{ full?: boolean }> = ({ full = false }) => {
-  const [active, setActive] = useState(INDUSTRIES[0].slug);
-  const current = INDUSTRIES.find((i) => i.slug === active)!;
-  return (
-    <section id="industries" aria-labelledby="industries-title" className="py-24 md:py-32 border-t border-white/[0.06]">
-      <div className="container-x">
+export const IndustriesSection: React.FC = () => (
+  <section id="industries" aria-labelledby="industries-title" className="py-24 md:py-32 border-t border-white/[0.06]">
+    <div className="container-x">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
         <SectionHeading
           eyebrow="Industries we serve"
           title={<span id="industries-title">Built around how <span className="serif-accent text-orange-400">your industry</span> works.</span>}
-          intro="Examples of AI and digital solutions we can design for each sector. These are solution concepts — every engagement is scoped to your business."
-          className="mb-12"
+          intro="Retail, property, hospitality, healthcare admin, education, professional services and more — every engagement is scoped to your business."
         />
-        <div className="grid lg:grid-cols-12 gap-6">
-          <Reveal className="lg:col-span-5">
-            <ul className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
-              {INDUSTRIES.map((ind, i) => {
-                const on = ind.slug === active;
-                return (
-                  <li key={ind.slug}>
-                    <button
-                      type="button"
-                      onClick={() => setActive(ind.slug)}
-                      onMouseEnter={() => setActive(ind.slug)}
-                      aria-pressed={on}
-                      className={`w-full flex items-center justify-between py-4 text-left transition-colors ${on ? 'text-white' : 'text-[var(--color-ivory-dim)] hover:text-white'}`}
-                    >
-                      <span className="flex items-baseline gap-4">
-                        <span className="font-mono text-[11px] text-orange-300/80">{String(i + 1).padStart(2, '0')}</span>
-                        <span className="font-display text-xl md:text-2xl">{ind.name}</span>
-                      </span>
-                      <ArrowRight className={`w-4 h-4 transition-all ${on ? 'text-orange-400 translate-x-0 opacity-100' : '-translate-x-2 opacity-0'}`} />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </Reveal>
-          <Reveal className="lg:col-span-7" delay={80}>
-            <div className="lg:sticky lg:top-28 rounded-[28px] surface p-7 md:p-10 overflow-hidden relative" aria-live="polite">
-              <div className="relative -mx-7 -mt-7 md:-mx-10 md:-mt-10 mb-8 aspect-[16/7] overflow-hidden">
-                <CardVideo
-                  src="/videos/industries-montage.mp4"
-                  poster="/videos/industries-montage.webp"
-                  label="Montage of businesses we design for: a clothing store, a property viewing, a busy restaurant, a clinic, a classroom, a contract signing and a grocery shop"
-                  className="absolute inset-0 h-full w-full"
-                />
-                <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/45 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/90 backdrop-blur-md">11 industries · one studio</span>
-              </div>
-              <p className="eyebrow mb-4">Solution examples</p>
-              <h3 className="font-display text-3xl md:text-4xl text-[var(--color-ivory)]">{current.name}</h3>
-              <p className="mt-3 text-lg text-[var(--color-ivory-dim)]">{current.summary}</p>
-              <ul className="mt-8 grid sm:grid-cols-2 gap-3">
-                {current.examples.map((ex) => (
-                  <li key={ex} className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 text-sm text-[var(--color-ivory)]">
-                    <Sparkles className="w-4 h-4 mt-0.5 text-orange-400 shrink-0" />
-                    {ex}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8 text-xs font-mono uppercase tracking-wider text-[var(--color-ivory-dim)] mb-3">Relevant services</p>
-              <div className="flex flex-wrap gap-2">
-                {current.services.map((slug) => {
-                  const s = getServiceBySlug(slug);
-                  return s ? <Link key={slug} to={serviceHref(s)} className="chip hover:text-white hover:border-white/25">{s.title} <ArrowUpRight className="w-3 h-3" /></Link> : null;
-                })}
-              </div>
-              {!full && (
-                <Link to="/industries" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-orange-300 hover:text-orange-200">
-                  View all industries <ArrowRight className="w-4 h-4" />
-                </Link>
-              )}
-            </div>
-          </Reveal>
-        </div>
+        <Reveal>
+          <Link to="/industries" className="btn-ghost whitespace-nowrap">View all industries <ArrowRight className="w-4 h-4" /></Link>
+        </Reveal>
       </div>
-    </section>
-  );
-};
+      <Reveal>
+        <div className="relative overflow-hidden rounded-[32px] ring-1 ring-white/10 shadow-[0_50px_100px_-50px_rgba(61,123,255,0.45)] aspect-[16/10] md:aspect-[16/8] lg:aspect-[16/7]">
+          <CardVideo
+            src="/videos/industries-montage.mp4"
+            poster="/videos/industries-montage.webp"
+            label="Montage of businesses we design for: a clothing store, a property viewing, a busy restaurant, a clinic, a classroom, a contract signing and a grocery shop"
+            className="absolute inset-0 h-full w-full"
+          />
+        </div>
+      </Reveal>
+    </div>
+  </section>
+);
 
 /* ------------------------------------------------------------------ */
 export const PROCESS = [
