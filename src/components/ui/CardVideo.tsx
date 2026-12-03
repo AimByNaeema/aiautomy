@@ -16,6 +16,10 @@ type Props = {
  * tab is hidden. Visitors who prefer reduced motion or have Save-Data on keep
  * the poster frame and never download the video.
  */
+/** Bump when clips are re-encoded so browsers drop cached copies. */
+const VIDEO_VERSION = '3';
+const bust = (u: string) => `${u}${u.includes('?') ? '&' : '?'}v=${VIDEO_VERSION}`;
+
 export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' }) => {
   const ref = useRef<HTMLVideoElement | null>(null);
 
@@ -30,7 +34,7 @@ export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' 
     let visible = false;
     const play = () => {
       if (!visible || document.hidden) return;
-      if (!v.getAttribute('src')) v.setAttribute('src', src);
+      if (!v.getAttribute('src')) v.setAttribute('src', bust(src));
       v.play().catch(() => { /* autoplay refused: the poster stays */ });
     };
     const io = new IntersectionObserver(([entry]) => {
@@ -52,7 +56,7 @@ export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' 
     <div className={`render-frame relative overflow-hidden bg-[#05070c] ${className}`}>
       <video
         ref={ref}
-        poster={poster}
+        poster={bust(poster)}
         muted
         loop
         playsInline

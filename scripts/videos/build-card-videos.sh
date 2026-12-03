@@ -22,7 +22,7 @@ CLIPS=(
   "projects-orbit      4842   0   young-man-snaps-his-fingers-listening-to-music-4842"
   "projects-flowline   4603   0   a-pair-of-employees-working-in-a-call-center-4603"
   "projects-pulse      4809   2   business-people-at-work-meeting-4809"
-  "service-web         1730   1   software-developer-working-while-drinks-coffee-1730"
+  "service-web         4938   0   hands-of-a-girl-working-on-a-computer-4938"
   "service-ai-agents   20961  0   robot-with-moving-eyes-20961"
   "service-automation  47257  2   robot-working-in-a-production-line-47257"
   "service-marketing   46680  1   brainstorming-over-the-meeting-table-46680"
@@ -35,7 +35,7 @@ CLIPS=(
 )
 DUR=8
 # Extra lift for naturally dim footage, so every card reads bright.
-declare -A LIFT=( [projects-cafe]="eq=gamma=1.45:brightness=0.03:saturation=1.08," [home-orbit]="eq=gamma=1.3:brightness=0.02," [service-web]="eq=gamma=1.3:brightness=0.03," [service-seo]="eq=gamma=1.1," )
+declare -A LIFT=( [projects-cafe]="eq=gamma=1.45:brightness=0.03:saturation=1.08," [home-orbit]="eq=gamma=1.3:brightness=0.02," [service-web]="eq=gamma=1.08:brightness=0.02," [service-seo]="eq=gamma=1.1," )
 for row in "${CLIPS[@]}"; do
   read -r name id start _page <<<"$row"
   raw="$SRC/$id-720.mp4"

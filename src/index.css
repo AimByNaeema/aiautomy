@@ -314,6 +314,7 @@
   animation: spin-angle 5s linear infinite;
 }
 @keyframes spin-angle { to { --angle: 360deg; } }
+@keyframes tour-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 /* Same conic border, shown only on hover (cards that clip their overflow) */
 .hover-glow::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 3; pointer-events: none;
