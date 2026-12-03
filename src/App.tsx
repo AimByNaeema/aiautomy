@@ -6,6 +6,7 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
+import { SiteBackdrop } from './components/ui/SiteBackdrop';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { PageViewTracker } from './components/PageViewTracker';
@@ -103,9 +104,10 @@ export default function App() {
       <ScrollToTop />
       <PageViewTracker />
       <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ivory)] font-sans selection:bg-orange-500 selection:text-white flex flex-col">
+        <SiteBackdrop />
         <Navbar />
 
-        <main id="main-content" className="flex-grow" tabIndex={-1}>
+        <main id="main-content" className="relative z-[1] flex-grow" tabIndex={-1}>
           <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
