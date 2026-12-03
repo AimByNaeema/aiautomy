@@ -21,11 +21,21 @@ CLIPS=(
   "home-flowline       9159   0   woman-helping-customer-in-call-center-smiles-9159"
   "projects-orbit      4842   0   young-man-snaps-his-fingers-listening-to-music-4842"
   "projects-flowline   4603   0   a-pair-of-employees-working-in-a-call-center-4603"
-  "projects-pulse      46746  0   engineers-working-with-multiple-computer-screens-46746"
-  "service-web         41642  0   professional-programmer-working-on-a-big-computer-41642"
+  "projects-pulse      4809   2   business-people-at-work-meeting-4809"
+  "service-web         1730   1   software-developer-working-while-drinks-coffee-1730"
   "service-ai-agents   20961  0   robot-with-moving-eyes-20961"
+  "service-automation  47257  2   robot-working-in-a-production-line-47257"
+  "service-marketing   46680  1   brainstorming-over-the-meeting-table-46680"
+  "service-video       34470  2   young-man-preparing-a-film-set-34470"
+  "service-seo         42664  0   professional-woman-working-in-an-office-42664"
+  "service-leads       4547   3   people-having-a-work-meeting-around-a-table-4547"
+  "service-ecommerce   42121  1   couple-buying-online-42121"
+  "service-data        46750  1   ceo-giving-feed-back-to-his-team-46750"
+  "service-custom      918    1   busy-office-space-918"
 )
 DUR=8
+# Extra lift for naturally dim footage, so every card reads bright.
+declare -A LIFT=( [projects-cafe]="eq=gamma=1.45:brightness=0.03:saturation=1.08," [home-orbit]="eq=gamma=1.3:brightness=0.02," [service-web]="eq=gamma=1.3:brightness=0.03," [service-seo]="eq=gamma=1.1," )
 for row in "${CLIPS[@]}"; do
   read -r name id start _page <<<"$row"
   raw="$SRC/$id-720.mp4"
@@ -34,9 +44,9 @@ for row in "${CLIPS[@]}"; do
   d=$(awk -v l="$len" -v s="$start" -v d="$DUR" 'BEGIN{x=l-s-0.2; print (x<d)?x:d}')
   fo=$(awk -v d="$d" 'BEGIN{print d-0.45}')
   ffmpeg -y -loglevel error -ss "$start" -t "$d" -i "$raw" \
-    -vf "scale=-2:600:flags=lanczos,crop=960:600,setsar=1,fps=30,fade=t=in:st=0:d=0.45,fade=t=out:st=$fo:d=0.45" \
+    -vf "${LIFT[$name]:-}scale=-2:600:flags=lanczos,crop=960:600,setsar=1,fps=30,fade=t=in:st=0:d=0.45,fade=t=out:st=$fo:d=0.45" \
     -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart -an "$OUT/$name.mp4"
   ffmpeg -y -loglevel error -ss "$(awk -v s="$start" 'BEGIN{print s+1}')" -i "$raw" -frames:v 1 \
-    -vf "scale=-2:600:flags=lanczos,crop=960:600" -quality 78 "$OUT/$name.webp"
+    -vf "${LIFT[$name]:-}scale=-2:600:flags=lanczos,crop=960:600" -quality 78 "$OUT/$name.webp"
   printf '%-20s %5s KB  (%ss)\n' "$name" "$(( $(stat -c %s "$OUT/$name.mp4") / 1024 ))" "$d"
 done

@@ -46,7 +46,7 @@ const CARD_VIDEO: Record<ProjectImageSet, Record<string, CardClip>> = {
     'reel-lab': clip('projects-social', 'A creator recording a vlog on a phone gimbal in the street'),
     'orbit-3d-launch': clip('projects-orbit', 'A young man in headphones listening to music on his phone'),
     'flowline-automation': clip('projects-flowline', 'Two call-centre colleagues with headsets handling enquiries'),
-    'pulse-dashboard': clip('projects-pulse', 'Engineers watching live data on multiple screens'),
+    'pulse-dashboard': clip('projects-pulse', 'Colleagues reviewing charts and reports together at a desk'),
   },
 };
 const projectRender = (item: PortfolioItem, set: ProjectImageSet = 'projects'): CardImageKey =>

@@ -11,9 +11,18 @@ import { CardVideo } from '../ui/CardVideo';
  * Home-page service cards that show a short looping clip instead of a photo
  * (Mixkit Stock Video Free License; built by scripts/videos/build-card-videos.sh).
  */
+const v = (name: string, label: string) => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, label });
 const SERVICE_VIDEO: Partial<Record<string, { src: string; poster: string; label: string }>> = {
-  'web-3d-development': { src: '/videos/service-web.mp4', poster: '/videos/service-web.webp', label: 'A developer writing code across two monitors' },
-  'ai-agents': { src: '/videos/service-ai-agents.mp4', poster: '/videos/service-ai-agents.webp', label: 'A humanoid robot turning its head and moving its eyes' },
+  'web-3d-development': v('service-web', 'A developer writing code on a laptop beside a cup of coffee'),
+  'ai-agents': v('service-ai-agents', 'A humanoid robot turning its head and moving its eyes'),
+  'business-automation': v('service-automation', 'A robotic arm working on a bright factory line'),
+  'ai-marketing': v('service-marketing', 'A team brainstorming a campaign around a meeting table'),
+  'ai-video': v('service-video', 'A creator setting up a camera and lights for a video shoot'),
+  'ai-seo': v('service-seo', 'A marketer reviewing website analytics on a laptop'),
+  'lead-generation': v('service-leads', 'A sales team meeting around a table in a bright office'),
+  'ecommerce-ai': v('service-ecommerce', 'A couple choosing a product to buy online on a laptop'),
+  'data-intelligence': v('service-data', 'A manager presenting charts on a screen to his team'),
+  'custom-engineering': v('service-custom', 'A busy, bright tech office with people working at their desks'),
 };
 
 const tintBg: Record<Service['tint'], string> = {

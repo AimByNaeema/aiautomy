@@ -62,9 +62,9 @@ export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' 
         aria-label={label}
         width={960}
         height={600}
-        className="h-full w-full object-cover photo-grade"
+        className="h-full w-full object-cover"
       />
-      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a12] via-transparent to-transparent opacity-70" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a12]/80 via-transparent to-transparent opacity-40" />
       <span aria-hidden className="render-sheen" />
     </div>
   );
