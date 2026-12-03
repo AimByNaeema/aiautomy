@@ -129,6 +129,7 @@ export const SolutionsPage: React.FC = () => {
     <div className="pt-24 pb-20 bg-slate-950 text-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Solutions by Business Goal' }]} />
+        <PageVideo name="page-solutions" label="A shop owner smiling in her clothing store" caption="Practical systems for real businesses — shops, cafes, agencies and online stores." className="mt-2 mb-12" />
 
         {/* Header */}
         <div className="pt-4 pb-14 text-center max-w-3xl mx-auto space-y-4">
@@ -148,7 +149,6 @@ export const SolutionsPage: React.FC = () => {
           </p>
         </div>
 
-        <PageVideo name="page-solutions" label="A shop owner smiling in her clothing store" caption="Practical systems for real businesses — shops, cafes, agencies and online stores." className="mb-14" />
 
         {/* Solutions Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">

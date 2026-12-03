@@ -84,6 +84,7 @@ export const PKPage: React.FC = () => {
     <div className="pt-24 pb-20 bg-slate-950 text-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'Pakistan' }]} />
+        <PageVideo name="page-pk" label="Sunlit mountain valleys and peaks" caption="Working with businesses across Pakistan" className="mt-2 mb-12" />
         {/* Header */}
         <div className="pt-4 pb-14 text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs">
@@ -99,7 +100,6 @@ export const PKPage: React.FC = () => {
             Custom AI agents, SEO-friendly websites, and ecommerce support for businesses across Pakistan — from Lahore, Karachi and Islamabad to brands selling worldwide. Clear communication in English or Urdu, human approval built in, and full ownership of the code we build.
           </p>
         </div>
-        <PageVideo name="page-pk" label="Sunlit mountain valleys and peaks" caption="Working with businesses across Pakistan" className="mb-14" />
         {/* Pakistan verticals */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
           {pkVerticals.map((sol) => {

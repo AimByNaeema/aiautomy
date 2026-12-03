@@ -84,6 +84,7 @@ export const USPage: React.FC = () => {
     <div className="pt-24 pb-20 bg-slate-950 text-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'United States' }]} />
+        <PageVideo name="page-us" label="Times Square in New York on a sunny day" caption="Working with businesses across the USA" className="mt-2 mb-12" />
         {/* Header */}
         <div className="pt-4 pb-14 text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs">
@@ -99,7 +100,6 @@ export const USPage: React.FC = () => {
             Custom AI agents, SEO-friendly websites, and ecommerce support for small businesses across the USA — with human approval built in, your data kept private, and full ownership of the code we build.
           </p>
         </div>
-        <PageVideo name="page-us" label="Times Square in New York on a sunny day" caption="Working with businesses across the USA" className="mb-14" />
         {/* US verticals */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
           {usVerticals.map((sol) => {

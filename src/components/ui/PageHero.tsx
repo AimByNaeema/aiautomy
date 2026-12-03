@@ -12,7 +12,7 @@ export const PageHero: React.FC<{
   aside?: React.ReactNode;
   video?: { name: string; label: string };
 }> = ({ eyebrow, title, intro, crumbs = [], children, aside, video }) => (
-  <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-24">
+  <section className="relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-24">
     <div aria-hidden className="pointer-events-none absolute inset-0">
       <div className="absolute -top-48 right-[-10%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(61,123,255,0.14),transparent_65%)]" />
       <div className="absolute top-10 left-[-15%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.09),transparent_65%)]" />
@@ -32,6 +32,8 @@ export const PageHero: React.FC<{
           </ol>
         </nav>
       )}
+      {/* The page video comes first, then the heading and text. */}
+      {video && <PageVideo name={video.name} label={video.label} className="mb-12 md:mb-14" />}
       <div className={`grid gap-12 items-end ${aside ? 'lg:grid-cols-12' : ''}`}>
         <div className={aside ? 'lg:col-span-7' : 'max-w-4xl'}>
           <p className="eyebrow mb-6 flex items-center gap-3"><span className="h-px w-8 bg-orange-400/60" aria-hidden />{eyebrow}</p>
@@ -41,7 +43,6 @@ export const PageHero: React.FC<{
         </div>
         {aside && <div className="lg:col-span-5">{aside}</div>}
       </div>
-      {video && <PageVideo name={video.name} label={video.label} className="mt-14" />}
     </div>
   </section>
 );
