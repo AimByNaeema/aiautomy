@@ -80,7 +80,7 @@ done
 MONTAGE=(
   "914   2  eq=gamma=1.05"
   "22987 3  null"
-  "42283 2  null"
+  "46682 3  null"
   "34477 3  null"
   "42137 2  null"
   "29991 3  eq=gamma=1.3:brightness=0.03"
