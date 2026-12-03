@@ -148,7 +148,7 @@ PAGE_CLIPS=(
   "page-ecommerce-ai        4705  2  0.40 eq=gamma=1.25:brightness=0.03"
   "page-data-intelligence   38490 3  0.50 null"
   "page-custom-engineering  42620 1  0.45 eq=gamma=1.1"
-  "page-industries          4648  2  0.40 null"
+  "page-industries          8872  1  0.15 null"
   "page-projects            42617 2  0.45 eq=gamma=1.1"
   "page-how-it-works        48715 1  0.45 eq=gamma=1.15"
   "page-pricing             47416 0  0.55 null"

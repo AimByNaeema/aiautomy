@@ -19,7 +19,7 @@ type Props = {
  * so a long page does not download every still frame up front.
  */
 /** Bump when clips are re-encoded so browsers drop cached copies. */
-const VIDEO_VERSION = '5';
+const VIDEO_VERSION = '6';
 const bust = (u: string) => `${u}${u.includes('?') ? '&' : '?'}v=${VIDEO_VERSION}`;
 
 export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' }) => {

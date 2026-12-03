@@ -74,7 +74,7 @@ export const IndustriesPage: React.FC = () => {
   return (
     <>
       <PageHero
-        video={{ name: 'page-industries', label: 'An architect walking a site with business clients' }}
+        video={{ name: 'page-industries', label: 'A marketing consultant explaining a growth plan with a report' }}
         eyebrow="Industries"
         crumbs={[{ label: 'Industries' }]}
         title={<>Solutions shaped by <span className="serif-accent text-orange-400">how your sector works.</span></>}
