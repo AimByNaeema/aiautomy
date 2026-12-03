@@ -50,7 +50,7 @@ export const GetStartedPage: React.FC = () => {
 
   const services = [
     { id: 'custom_ai_agent', title: 'Custom AI Digital Employee', icon: Bot, desc: 'Specialized agent for support, menus, sales, or staff workflows' },
-    { id: 'web_development', title: 'Modern Business Website', icon: Layout, desc: 'High-performance responsive site with sub-second speeds' },
+    { id: 'web_development', title: 'Modern Business Website', icon: Layout, desc: 'Fast, responsive business website' },
     { id: 'ecommerce_solution', title: 'Ecommerce & Growth Platform', icon: Globe, desc: 'Storefront optimization, product discovery, & listing SEO' },
     { id: 'ai_automation', title: 'AI Business Automation', icon: Zap, desc: 'Multi-step workflow pipelines connecting tools & databases' },
     { id: 'custom_digital_solution', title: 'Custom Digital System', icon: Sparkles, desc: 'Full-stack bespoke web app with AI logic and a secure database' },

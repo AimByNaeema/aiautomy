@@ -20,6 +20,7 @@ import {
 } from '../types';
 import { getSessionToken, setSession } from './session';
 import { sanitizeText, isValidEmail } from './sanitize';
+import { SERVICES } from '../data/services';
 
 // The deployed backend's base URL (e.g. https://your-app.up.railway.app).
 // Empty string falls back to same-origin requests, which only works if the
@@ -155,11 +156,11 @@ export const INITIAL_SERVICES: ServiceRecord[] = [
     short_description:
       'Professional, responsive, SEO-friendly websites and web applications built for trust, speed, and conversion.',
     full_description:
-      'From modern brand storefronts and SaaS platforms to dynamic customer dashboards and high-converting landing pages — engineered with clean code, sub-second performance, and responsive mobile precision.',
+      'From modern brand storefronts and SaaS platforms to dynamic customer dashboards and high-converting landing pages — engineered with clean code, performance budgets we measure, and mobile-first layouts.',
     icon_key: 'Layout',
     key_features: [
-      'Sub-second load times (<1.0s FCP)',
-      '100% mobile-first responsive precision',
+      'Performance checked with PageSpeed before launch',
+      'Mobile-first responsive layouts',
       'Semantic SEO markup and meta tags',
     ],
     deliverables: [
@@ -443,8 +444,29 @@ export async function fetchPublishedServices(): Promise<ServiceRecord[]> {
   } catch (err) {
     console.warn('[api] fetchPublishedServices fallback:', err);
   }
-  return INITIAL_SERVICES;
+  return SITE_CATALOG_SERVICES;
 }
+
+/**
+ * The services actually published on the site (src/data/services.ts), in the
+ * ServiceRecord shape. Used when the database has no published services, so
+ * the chat widget stays grounded in the same ten services visitors can see.
+ */
+const SITE_CATALOG_SERVICES: ServiceRecord[] = SERVICES.map((s, i) => ({
+  id: `site-${s.slug}`,
+  slug: s.slug,
+  title: s.title,
+  short_description: s.summary,
+  full_description: s.intro,
+  icon_key: s.visual,
+  key_features: s.capabilities,
+  deliverables: s.outcomes,
+  is_available_for_custom_projects: true,
+  sort_order: i + 1,
+  is_published: true,
+  created_at: '2026-12-03T00:00:00.000Z',
+  updated_at: '2026-12-03T00:00:00.000Z',
+}));
 
 /**
  * Fetches published agent categories, falling back to the baseline list.

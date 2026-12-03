@@ -88,7 +88,8 @@ function buildPage(rawSnapshot) {
   // country pages, page-level JSON-LD) are appended to <head> as-is.
   const extraHead = [
     ...(snapshot.match(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>/gi) || []),
-    ...(snapshot.match(/<script\s+type="application\/ld\+json"\s+data-page="true">[\s\S]*?<\/script>/gi) || []),
+    // A page's JSON-LD block appears once, even if a snapshot holds copies.
+    ...new Set(snapshot.match(/<script\s+type="application\/ld\+json"\s+data-page="true">[\s\S]*?<\/script>/gi) || []),
   ];
   if (extraHead.length) out = out.replace('</head>', () => `${extraHead.join('\n')}\n</head>`);
   const inner = extractRoot(snapshot);

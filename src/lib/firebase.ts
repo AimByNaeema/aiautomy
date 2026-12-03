@@ -195,11 +195,11 @@ export const INITIAL_SERVICES: ServiceRecord[] = [
     short_description:
       'Professional, responsive, SEO-friendly websites and web applications built for trust, speed, and conversion.',
     full_description:
-      'From modern brand storefronts and SaaS platforms to dynamic customer dashboards and high-converting landing pages — engineered with clean code, sub-second performance, and responsive mobile precision.',
+      'From modern brand storefronts and SaaS platforms to dynamic customer dashboards and high-converting landing pages — engineered with clean code, performance budgets we measure, and mobile-first layouts.',
     icon_key: 'Layout',
     key_features: [
-      'Sub-second load times (<1.0s FCP)',
-      '100% mobile-first responsive precision',
+      'Performance checked with PageSpeed before launch',
+      'Mobile-first responsive layouts',
       'Semantic SEO markup and meta tags',
     ],
     deliverables: [
