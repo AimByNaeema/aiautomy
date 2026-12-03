@@ -389,7 +389,8 @@ html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
 /* Section progress rail (home page, large screens — see components/ui/SectionRail.tsx) */
 .section-rail { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 40; }
 .section-rail ol { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.rail-item { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 8px; height: 22px; padding: 0 0 0 12px; background: none; border: 0; color: rgba(243, 238, 228, 0.55); font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.18em; }
+.section-rail li { display: block; }
+.rail-item { position: relative; width: 100%; display: flex; align-items: center; justify-content: flex-end; gap: 8px; height: 22px; padding: 0 0 0 12px; background: none; border: 0; color: rgba(243, 238, 228, 0.55); font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.18em; }
 .rail-tick { display: block; width: 14px; height: 1px; background: rgba(243, 238, 228, 0.32); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; }
 .rail-num, .rail-name { opacity: 0; transform: translateX(6px); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); white-space: nowrap; pointer-events: none; }
 .rail-name { position: absolute; right: 44px; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: rgba(5, 7, 12, 0.82); color: var(--color-ivory); }
