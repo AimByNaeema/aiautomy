@@ -50,3 +50,26 @@ for row in "${CLIPS[@]}"; do
     -vf "${LIFT[$name]:-}scale=-2:600:flags=lanczos,crop=960:600" -quality 78 "$OUT/$name.webp"
   printf '%-20s %5s KB  (%ss)\n' "$name" "$(( $(stat -c %s "$OUT/$name.mp4") / 1024 ))" "$d"
 done
+
+# Portrait (4:5) clips for the AI demo panels. Columns: name, id, start, x-centre (0-1).
+DEMO_CLIPS=(
+  "demo-support    21400  1  0.62"
+  "demo-assistant  4872   1  0.50"
+  "demo-ecommerce  42133  1  0.50"
+  "demo-website    1730   1  0.45"
+)
+for row in "${DEMO_CLIPS[@]}"; do
+  read -r name id start xc <<<"$row"
+  raw="$SRC/$id-720.mp4"
+  [ -s "$raw" ] || curl -fsSL -o "$raw" "https://assets.mixkit.co/videos/$id/$id-720.mp4"
+  len=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$raw")
+  d=$(awk -v l="$len" -v s="$start" -v d="$DUR" 'BEGIN{x=l-s-0.2; print (x<d)?x:d}')
+  fo=$(awk -v d="$d" 'BEGIN{print d-0.45}')
+  lift=""; [ "$name" = demo-website ] && lift="eq=gamma=1.3:brightness=0.03,"
+  vf="${lift}scale=480:600:force_original_aspect_ratio=increase:flags=lanczos,crop=480:600:(iw-480)*$xc:(ih-600)/2,setsar=1,fps=30,fade=t=in:st=0:d=0.45,fade=t=out:st=$fo:d=0.45"
+  ffmpeg -y -loglevel error -ss "$start" -t "$d" -i "$raw" -vf "$vf" \
+    -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart -an "$OUT/$name.mp4"
+  ffmpeg -y -loglevel error -ss "$(awk -v s="$start" 'BEGIN{print s+1}')" -i "$raw" -frames:v 1 \
+    -vf "${lift}scale=480:600:force_original_aspect_ratio=increase:flags=lanczos,crop=480:600:(iw-480)*$xc:(ih-600)/2" -quality 78 "$OUT/$name.webp"
+  printf '%-20s %5s KB  (%ss)\n' "$name" "$(( $(stat -c %s "$OUT/$name.mp4") / 1024 ))" "$d"
+done

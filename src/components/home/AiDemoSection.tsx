@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bot, Briefcase, CheckCircle2, Circle, Filter, Globe2, Headphones, Loader2, Play, RotateCcw, ShoppingBag, User, Workflow } from 'lucide-react';
 import { Reveal, SectionHeading } from '../ui/Reveal';
+import { CardVideo } from '../ui/CardVideo';
 
 /* --------------------------------------------------------------------------
    All demos below are client-side simulations with scripted or rule-based
@@ -46,6 +47,14 @@ const CHAT_DEMOS: Record<string, { intro: string; scripts: Script[] }> = {
   },
 };
 
+/** Real-world scene beside each chat demo (Mixkit Stock Video Free License). */
+const DEMO_VIDEO: Record<string, { src: string; poster: string; label: string; caption: string }> = {
+  support: { src: '/videos/demo-support.mp4', poster: '/videos/demo-support.webp', label: 'A support agent with a headset answering a customer', caption: 'Your team stays in the loop' },
+  assistant: { src: '/videos/demo-assistant.mp4', poster: '/videos/demo-assistant.webp', label: 'Two colleagues reviewing work together on a laptop', caption: 'Drafts for people to approve' },
+  ecommerce: { src: '/videos/demo-ecommerce.mp4', poster: '/videos/demo-ecommerce.webp', label: 'A shopper browsing deals in an online store on a phone', caption: 'Listings shoppers act on' },
+  website: { src: '/videos/demo-website.mp4', poster: '/videos/demo-website.webp', label: 'Someone working on a website on a laptop', caption: 'Answers from your own site' },
+};
+
 const ChatDemo: React.FC<{ id: string }> = ({ id }) => {
   const demo = CHAT_DEMOS[id];
   const [messages, setMessages] = useState<Msg[]>([{ from: 'agent', text: demo.intro }]);
@@ -65,6 +74,30 @@ const ChatDemo: React.FC<{ id: string }> = ({ id }) => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, typing]);
 
+  // Play the first two questions by itself once the demo is on screen, so the
+  // panel is never empty. Stops as soon as the visitor clicks a question.
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const interacted = useRef(false);
+  const autoStep = useRef(0);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined' || !rootRef.current) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.4 });
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!seen || typing || interacted.current || autoStep.current >= Math.min(2, demo.scripts.length)) return;
+    const t = window.setTimeout(() => {
+      if (interacted.current) return;
+      const i = autoStep.current++;
+      ask(i);
+    }, autoStep.current === 0 ? 700 : 1800);
+    timers.current.push(t);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seen, typing, messages.length]);
+
   const ask = (i: number) => {
     const s = demo.scripts[i];
     setUsed((u) => [...u, i]);
@@ -78,9 +111,19 @@ const ChatDemo: React.FC<{ id: string }> = ({ id }) => {
     );
   };
 
+  const clip = DEMO_VIDEO[id];
   return (
-    <div className="flex flex-col lg:h-full">
-      <div ref={logRef} className="flex-1 min-h-[300px] max-h-[380px] overflow-y-auto space-y-3 pr-1" aria-live="polite">
+    <div ref={rootRef} className="grid h-full gap-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]">
+      {clip && (
+        <div className="relative hidden md:block min-h-[340px] lg:min-h-0 overflow-hidden rounded-2xl ring-1 ring-white/10">
+          <CardVideo key={id} src={clip.src} poster={clip.poster} label={clip.label} className="absolute inset-0 h-full w-full" />
+          <span className="absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/45 px-3 py-2 text-[12px] leading-snug text-white/90 backdrop-blur-md">
+            <span className="mr-1.5 text-orange-300">✦</span>{clip.caption}
+          </span>
+        </div>
+      )}
+    <div className="flex min-h-0 flex-col">
+      <div ref={logRef} className="flex-1 min-h-[300px] max-h-[380px] lg:max-h-none overflow-y-auto space-y-3 pr-1" aria-live="polite">
         {messages.map((m, i) =>
           m.from === 'system' ? (
             <p key={i} className="text-center text-[11px] font-mono text-amber-200/90 bg-amber-500/10 border border-amber-400/20 rounded-full px-3 py-1.5 mx-auto w-fit">{m.text}</p>
@@ -103,17 +146,18 @@ const ChatDemo: React.FC<{ id: string }> = ({ id }) => {
         <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-ivory-dim)] mb-2">Try asking</p>
         <div className="flex flex-wrap gap-2">
           {demo.scripts.map((s, i) => (
-            <button key={s.prompt} type="button" disabled={typing || used.includes(i)} onClick={() => ask(i)} className="rounded-full border border-white/12 px-3.5 py-2 text-xs text-[var(--color-ivory)] hover:border-orange-400/50 hover:bg-orange-500/5 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            <button key={s.prompt} type="button" disabled={typing || used.includes(i)} onClick={() => { interacted.current = true; ask(i); }} className="rounded-full border border-white/12 px-3.5 py-2 text-xs text-[var(--color-ivory)] hover:border-orange-400/50 hover:bg-orange-500/5 disabled:opacity-40 disabled:cursor-not-allowed transition">
               {s.prompt}
             </button>
           ))}
           {used.length > 0 && (
-            <button type="button" onClick={() => { timers.current.forEach(clearTimeout); setMessages([{ from: 'agent', text: demo.intro }]); setUsed([]); setTyping(false); }} className="rounded-full px-3 py-2 text-xs text-[var(--color-ivory-dim)] hover:text-white inline-flex items-center gap-1">
+            <button type="button" onClick={() => { interacted.current = true; timers.current.forEach(clearTimeout); setMessages([{ from: 'agent', text: demo.intro }]); setUsed([]); setTyping(false); }} className="rounded-full px-3 py-2 text-xs text-[var(--color-ivory-dim)] hover:text-white inline-flex items-center gap-1">
               <RotateCcw className="w-3 h-3" /> Reset
             </button>
           )}
         </div>
       </div>
+    </div>
     </div>
   );
 };
@@ -305,7 +349,7 @@ export const AiDemoSection: React.FC = () => {
           </Reveal>
 
           <Reveal className="lg:col-span-8" delay={80}>
-            <div id="demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${active}`} className="rounded-[28px] surface p-5 md:p-7 lg:h-full">
+            <div id="demo-panel" role="tabpanel" aria-labelledby={`demo-tab-${active}`} className="flex flex-col rounded-[28px] surface p-5 md:p-7 lg:h-full">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-white/[0.06]">
                 <div className="flex items-center gap-3">
                   <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
@@ -315,7 +359,9 @@ export const AiDemoSection: React.FC = () => {
                   Demo simulation · not a live AI model
                 </span>
               </div>
-              {active === 'lead' ? <LeadDemo /> : active === 'workflow' ? <WorkflowDemo /> : <ChatDemo key={active} id={active} />}
+              <div className="min-h-0 flex-1">
+                {active === 'lead' ? <LeadDemo /> : active === 'workflow' ? <WorkflowDemo /> : <ChatDemo key={active} id={active} />}
+              </div>
             </div>
           </Reveal>
         </div>
