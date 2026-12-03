@@ -281,11 +281,11 @@
 /* Home page backdrop: still fallback star field + fade-in for the 3D layer */
 .home-starfield {
   background-image:
-    radial-gradient(760px 520px at 82% 18%, rgba(255, 107, 31, 0.16), transparent 70%),
-    radial-gradient(900px 620px at 12% 22%, rgba(61, 123, 255, 0.14), transparent 70%),
-    radial-gradient(820px 560px at 30% 88%, rgba(20, 178, 158, 0.10), transparent 70%),
-    radial-gradient(640px 460px at 92% 82%, rgba(158, 77, 255, 0.10), transparent 70%);
+    radial-gradient(900px 600px at 85% 10%, rgba(61, 123, 255, 0.07), transparent 70%),
+    radial-gradient(800px 600px at 10% 90%, rgba(255, 107, 31, 0.06), transparent 70%);
 }
+/* White flash behind the content while flying between sections (SectionRail) */
+.travel-flash { background: radial-gradient(70% 60% at 50% 45%, rgba(255, 250, 242, 0.55), rgba(255, 196, 150, 0.12) 45%, transparent 75%); }
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 .animate-backdrop-in { animation: backdrop-in 2.4s ease both; }
 

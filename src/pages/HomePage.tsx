@@ -49,6 +49,7 @@ const HomeBackdrop: React.FC = () => {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div className="absolute inset-0 home-starfield" />
+      <div className="travel-flash absolute inset-0 opacity-0" />
       {ready && (
         <Suspense fallback={null}>
           <LightFieldBackground className="absolute inset-0 animate-backdrop-in" />
@@ -72,7 +73,7 @@ export const HomePage: React.FC = () => {
       <HomeBackdrop />
       <CustomCursor />
       <SectionRail sections={HOME_SECTIONS} />
-      <div className="relative z-[1]">
+      <div className="relative z-[1]" data-travel-root>
       <HeroSection />
       <DisciplineStrip />
       <ServicesGrid />
