@@ -35,6 +35,7 @@ export const ContactPage: React.FC = () => {
   }, [params]);
   const project = params.get('project');
   const industry = params.get('industry');
+  const brief = (params.get('brief') || '').slice(0, 800);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -44,7 +45,7 @@ export const ContactPage: React.FC = () => {
   const [services, setServices] = useState<string[]>(initialServices);
   const [budget, setBudget] = useState('');
   const [timeline, setTimeline] = useState('');
-  const [description, setDescription] = useState(project ? `I’m interested in a project similar to ${project}. ` : '');
+  const [description, setDescription] = useState(brief ? `${brief} ` : project ? `I’m interested in a project similar to ${project}. ` : '');
   const [referral, setReferral] = useState('');
   const [honeypot, setHoneypot] = useState('');
 

@@ -6,6 +6,7 @@ import { ServicesGrid } from '../components/home/ServicesGrid';
 import { ServicesExplorer } from '../components/home/ServicesExplorer';
 import { PortfolioShowcase } from '../components/home/PortfolioShowcase';
 import { AiDemoSection } from '../components/home/AiDemoSection';
+import { ProjectPlanner } from '../components/home/ProjectPlanner';
 import {
   DisciplineStrip,
   IndustriesSection,
@@ -61,6 +62,7 @@ export const HomePage: React.FC = () => {
       <ServicesGrid />
       <ServicesExplorer />
       <PortfolioShowcase />
+      <ProjectPlanner />
       <AiDemoSection />
       <IndustriesSection />
       <ProcessSection />

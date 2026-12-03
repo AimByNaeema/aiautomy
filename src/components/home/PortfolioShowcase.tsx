@@ -66,33 +66,39 @@ export const StatusBadge: React.FC<{ status: PortfolioItem['status'] }> = ({ sta
   </span>
 );
 
-/** Desktop + mobile device composition used for project previews. */
-export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet }> = ({ item, media = 'photo', imageSet = 'projects' }) => (
-  <div className="relative aspect-[16/11]">
-    <div className="absolute left-0 top-[6%] w-[82%] rounded-xl border border-white/10 bg-[#0a0e18] overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] transition-transform duration-700 group-hover:-translate-y-1 group-hover:scale-[1.01]">
-      <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/[0.06]">
-        <span className="h-2 w-2 rounded-full bg-white/15" />
-        <span className="h-2 w-2 rounded-full bg-white/15" />
-        <span className="h-2 w-2 rounded-full bg-orange-400/70" />
-        <span className="ml-3 h-3.5 flex-1 max-w-[50%] rounded bg-white/[0.05]" />
+/** Full-bleed project preview: looping clip (or still) with glass labels and a hover call-to-action. */
+export const DevicePreview: React.FC<{ item: PortfolioItem; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet; index?: number }> = ({ item, media = 'photo', imageSet = 'projects', index }) => {
+  const clip = media === 'photo' ? CARD_VIDEO[imageSet as ProjectImageSet]?.[item.slug] : undefined;
+  return (
+    <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#0a0e18] ring-1 ring-white/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
+      <div className="absolute inset-0 transition-transform duration-[1400ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.06]">
+        {clip ? (
+          <CardVideo {...clip} className="h-full w-full" />
+        ) : media === 'photo' ? (
+          <RenderImage name={projectRender(item, imageSet as ProjectImageSet)} alt={`${item.name} preview`} className="h-full w-full" sizes="(min-width: 768px) 45vw, 90vw" />
+        ) : (
+          <ServiceVisual kind={item.visual} label={`${item.name} preview`} className="h-full w-full" />
+        )}
       </div>
-      {media === 'photo' && CARD_VIDEO[imageSet as ProjectImageSet]?.[item.slug] ? (
-        <CardVideo {...CARD_VIDEO[imageSet as ProjectImageSet][item.slug]} className="aspect-[16/10]" />
-      ) : media === 'photo' ? (
-        <RenderImage name={projectRender(item, imageSet as ProjectImageSet)} alt={`${item.name} preview`} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 90vw" />
-      ) : (
-        <div className="aspect-[16/10]">
-          <ServiceVisual kind={item.visual} label={`${item.name} desktop preview`} className="h-full w-full" />
-        </div>
-      )}
-    </div>
-    <div className="absolute right-0 bottom-0 w-[26%] rounded-[18px] border border-white/10 bg-[#0a0e18] p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] transition-transform duration-700 group-hover:-translate-y-2">
-      <div className="rounded-[13px] overflow-hidden bg-black/30 aspect-[9/17] flex items-center">
-        <ServiceVisual kind={item.visual} label={`${item.name} mobile preview`} className="w-[260%] -ml-[80%]" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070c]/80 via-transparent to-[#05070c]/25" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 bg-[radial-gradient(90%_70%_at_100%_0%,rgba(255,107,31,0.22),transparent_60%)]" />
+      <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+        {typeof index === 'number' ? (
+          <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur-md">{String(index + 1).padStart(2, '0')}</span>
+        ) : <span />}
+        <span className="rounded-full bg-black/40 backdrop-blur-md"><StatusBadge status={item.status} /></span>
+      </div>
+      <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3">
+        <span className="max-w-[78%] rounded-xl border border-white/15 bg-black/45 px-3 py-2 text-[12px] leading-snug text-white/90 backdrop-blur-md">
+          <span className="mr-1.5 text-orange-300">✦</span>{item.highlights[0]}
+        </span>
+        <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-orange-500 text-white shadow-[0_12px_30px_-8px_rgba(255,107,31,0.9)] translate-y-2 scale-90 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100">
+          <ArrowUpRight className="h-5 w-5" />
+        </span>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () => void; media?: 'photo' | 'mock'; imageSet?: ProjectImageSet }> = ({ item, onClose, media = 'photo', imageSet = 'projects' }) => {
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -176,26 +182,26 @@ export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioI
       type="button"
       onClick={() => onOpen(item)}
       {...tilt}
-      className="tilt-card group relative overflow-hidden text-left w-full h-full flex flex-col rounded-[28px] surface p-5 md:p-6 hover:border-white/20 hover:shadow-[0_40px_80px_-40px_rgba(255,107,31,0.4)]"
+      className="tilt-card hover-glow group relative overflow-hidden text-left w-full h-full flex flex-col rounded-[28px] surface p-3 md:p-3.5 hover:border-white/20 hover:shadow-[0_40px_80px_-40px_rgba(255,107,31,0.45)]"
       aria-label={`Open project details: ${item.name}`}
     >
       <TiltLayers />
-      <div className="relative z-[2] rounded-2xl bg-gradient-to-br from-[var(--color-midnight)] to-[var(--color-ink)] border border-white/[0.05] p-5 md:p-7 overflow-hidden">
-        <div aria-hidden className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.22),transparent_65%)]" />
-        <DevicePreview item={item} media={media} imageSet={imageSet} />
+      <div className="relative z-[2]">
+        <DevicePreview item={item} media={media} imageSet={imageSet} index={index} />
       </div>
-      <div className="relative z-[2] mt-6 flex flex-wrap items-center gap-2">
-        <StatusBadge status={item.status} />
-        <span className="text-xs text-[var(--color-ivory-dim)] font-mono">{item.category}</span>
+      <div className="relative z-[2] flex flex-1 flex-col px-3 pb-3 pt-5 md:px-4 md:pb-4">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-orange-300/90">{item.category}</span>
+        <h3 className="mt-2 font-display text-2xl text-[var(--color-ivory)]">{item.name}</h3>
+        <p className="mt-2 text-sm text-[var(--color-ivory-dim)] leading-relaxed">{item.summary}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+          <ul className="flex flex-wrap gap-1.5">
+            {item.tech.slice(0, 3).map((t) => <li key={t} className="chip !text-[10.5px] font-mono">{t}</li>)}
+          </ul>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-300 transition-colors group-hover:text-orange-200">
+            View project <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
+        </div>
       </div>
-      <h3 className="relative z-[2] mt-3 font-display text-2xl text-[var(--color-ivory)] flex items-center justify-between gap-4">
-        {item.name}
-        <ArrowUpRight className="w-5 h-5 shrink-0 text-[var(--color-ivory-dim)] transition-all group-hover:text-orange-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </h3>
-      <p className="relative z-[2] mt-2 text-sm text-[var(--color-ivory-dim)] leading-relaxed">{item.summary}</p>
-      <ul className="relative z-[2] mt-4 flex flex-wrap gap-1.5">
-        {item.tech.slice(0, 4).map((t) => <li key={t} className="chip !text-[10.5px] font-mono">{t}</li>)}
-      </ul>
     </button>
   </Reveal>
   );

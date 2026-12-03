@@ -314,6 +314,15 @@
   animation: spin-angle 5s linear infinite;
 }
 @keyframes spin-angle { to { --angle: 360deg; } }
+/* Same conic border, shown only on hover (cards that clip their overflow) */
+.hover-glow::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 3; pointer-events: none;
+  background: conic-gradient(from var(--angle), transparent 0 60%, rgba(255, 138, 61, 0.95) 78%, rgba(120, 160, 255, 0.6) 86%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.5s ease; animation: spin-angle 4s linear infinite;
+}
+.hover-glow:hover::after, .hover-glow:focus-visible::after { opacity: 1; }
 
 /* Slow drifting aurora used behind sections */
 @keyframes aurora { 0%, 100% { transform: translate3d(-6%, 0, 0) scale(1); } 50% { transform: translate3d(6%, -4%, 0) scale(1.12); } }
@@ -322,6 +331,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  .hover-glow::after { animation: none; }
   .tilt-card { transform: none !important; }
   .hero-visual, .hero-panel { transform: none !important; opacity: 1 !important; }
   .js-reveal .reveal .render-img { transform: none; filter: var(--grade, none); }
