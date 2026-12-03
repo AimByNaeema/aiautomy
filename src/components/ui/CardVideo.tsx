@@ -17,7 +17,7 @@ type Props = {
  * the poster frame and never download the video.
  */
 /** Bump when clips are re-encoded so browsers drop cached copies. */
-const VIDEO_VERSION = '3';
+const VIDEO_VERSION = '4';
 const bust = (u: string) => `${u}${u.includes('?') ? '&' : '?'}v=${VIDEO_VERSION}`;
 
 export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' }) => {
