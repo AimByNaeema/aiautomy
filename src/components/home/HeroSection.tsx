@@ -46,8 +46,8 @@ function useHeroParallax(ref: React.RefObject<HTMLElement | null>) {
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
     const tick = () => {
       raf = 0;
-      px += (tx - px) * 0.12; py += (ty - py) * 0.12;
-      mx += (mtx - mx) * 0.16; my += (mty - my) * 0.16;
+      px += (tx - px) * 0.2; py += (ty - py) * 0.2;
+      mx += (mtx - mx) * 0.25; my += (mty - my) * 0.25;
       const sy = Math.min(1, Math.max(0, window.scrollY / (el.offsetHeight || 1)));
       el.style.setProperty('--px', px.toFixed(4));
       el.style.setProperty('--py', py.toFixed(4));

@@ -34,8 +34,8 @@ export const CustomCursor: React.FC = () => {
 
     const tick = () => {
       raf = 0;
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
+      rx += (mx - rx) * 0.3;
+      ry += (my - ry) * 0.3;
       ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
       if (Math.abs(mx - rx) > 0.15 || Math.abs(my - ry) > 0.15) raf = requestAnimationFrame(tick);
     };

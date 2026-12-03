@@ -269,8 +269,8 @@
 .group:hover .render-sheen::after, .tilt-card:hover .render-sheen::after { animation: sheen 1.3s ease forwards; }
 
 /* Hero parallax (vars set by useHeroParallax) */
-.hero-visual { transform: translate3d(calc(var(--px, 0) * -26px), calc(var(--py, 0) * -20px + var(--sy, 0) * -70px), 0) scale(calc(1 - var(--sy, 0) * 0.08)); opacity: calc(1 - var(--sy, 0) * 0.55); will-change: transform; }
-.hero-panel { transform: translate3d(calc(var(--px, 0) * var(--d, 20) * 1.6px), calc(var(--py, 0) * var(--d, 20) * 1.3px + var(--sy, 0) * var(--d, 20) * -2.2px), 0); }
+.hero-visual { transform: translate3d(calc(var(--px, 0) * -34px), calc(var(--py, 0) * -26px + var(--sy, 0) * -70px), 0) scale(calc(1 - var(--sy, 0) * 0.08)); opacity: calc(1 - var(--sy, 0) * 0.55); will-change: transform; }
+.hero-panel { transform: translate3d(calc(var(--px, 0) * var(--d, 20) * 2px), calc(var(--py, 0) * var(--d, 20) * 1.6px + var(--sy, 0) * var(--d, 20) * -2.2px), 0); }
 /* Ambient light and grid drift against the mouse; a soft spotlight follows it. */
 .hero-glow-a { transform: translate3d(calc(var(--px, 0) * -70px), calc(var(--py, 0) * -50px), 0); will-change: transform; }
 .hero-glow-b { transform: translate3d(calc(var(--px, 0) * 60px), calc(var(--py, 0) * 45px), 0); will-change: transform; }
@@ -281,15 +281,10 @@
 /* Home page backdrop: still fallback star field + fade-in for the 3D layer */
 .home-starfield {
   background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(243, 238, 228, 0.35), transparent 60%),
-    radial-gradient(1px 1px at 72% 12%, rgba(255, 122, 46, 0.45), transparent 60%),
-    radial-gradient(1.5px 1.5px at 38% 64%, rgba(243, 238, 228, 0.25), transparent 60%),
-    radial-gradient(1px 1px at 86% 58%, rgba(91, 140, 255, 0.45), transparent 60%),
-    radial-gradient(1px 1px at 22% 86%, rgba(255, 122, 46, 0.35), transparent 60%),
-    radial-gradient(1px 1px at 58% 36%, rgba(243, 238, 228, 0.3), transparent 60%),
-    radial-gradient(900px 600px at 85% 10%, rgba(61, 123, 255, 0.07), transparent 70%),
-    radial-gradient(800px 600px at 10% 90%, rgba(255, 107, 31, 0.06), transparent 70%);
-  background-size: 420px 420px, 380px 380px, 520px 520px, 460px 460px, 400px 400px, 300px 300px, 100% 100%, 100% 100%;
+    radial-gradient(760px 520px at 82% 18%, rgba(255, 107, 31, 0.16), transparent 70%),
+    radial-gradient(900px 620px at 12% 22%, rgba(61, 123, 255, 0.14), transparent 70%),
+    radial-gradient(820px 560px at 30% 88%, rgba(20, 178, 158, 0.10), transparent 70%),
+    radial-gradient(640px 460px at 92% 82%, rgba(158, 77, 255, 0.10), transparent 70%);
 }
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 .animate-backdrop-in { animation: backdrop-in 2.4s ease both; }
@@ -390,3 +385,18 @@ html.has-custom-cursor [contenteditable="true"] { cursor: text !important; }
 .custom-cursor[data-state="link"] .cc-dot-shape { transform: scale(0.5); background: #ff6b1f; }
 .custom-cursor[data-down="true"] .cc-ring-shape { transform: scale(0.8); }
 .custom-cursor[data-state="link"][data-down="true"] .cc-ring-shape { transform: scale(1.35); }
+
+/* Section progress rail (home page, large screens — see components/ui/SectionRail.tsx) */
+.section-rail { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 40; }
+.section-rail ol { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.rail-item { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 8px; height: 22px; padding: 0 0 0 12px; background: none; border: 0; color: rgba(243, 238, 228, 0.55); font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.18em; }
+.rail-tick { display: block; width: 14px; height: 1px; background: rgba(243, 238, 228, 0.32); transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease; }
+.rail-num, .rail-name { opacity: 0; transform: translateX(6px); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); white-space: nowrap; pointer-events: none; }
+.rail-name { position: absolute; right: 44px; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: rgba(5, 7, 12, 0.82); color: var(--color-ivory); }
+.rail-item.is-active .rail-tick { width: 26px; background: #ff6b1f; }
+.rail-item.is-active .rail-num { opacity: 1; transform: none; color: var(--color-ivory); }
+.rail-item:hover .rail-tick, .rail-item:focus-visible .rail-tick { background: rgba(243, 238, 228, 0.8); }
+.rail-item.is-active:hover .rail-tick { background: #ff6b1f; }
+.rail-item:hover .rail-name, .rail-item:focus-visible .rail-name { opacity: 1; transform: none; }
+.rail-item:hover .rail-num, .rail-item:focus-visible .rail-num { opacity: 0; }
+.rail-item:focus-visible { outline: 1px solid rgba(255, 107, 31, 0.7); outline-offset: 2px; border-radius: 4px; }

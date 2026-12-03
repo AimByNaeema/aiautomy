@@ -264,7 +264,7 @@ const CtaGlobe: React.FC = () => {
 };
 
 export const FinalCta: React.FC<{ title?: React.ReactNode; text?: string }> = ({ title, text }) => (
-  <section aria-labelledby="final-cta-title" className="py-20 md:py-28">
+  <section id="start" aria-labelledby="final-cta-title" className="py-20 md:py-28">
     <div className="container-x">
       <Reveal>
         <div className="relative overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-br from-[var(--color-midnight)] via-[#0a0f1e] to-[var(--color-ink)] px-6 pt-16 pb-48 md:px-16 md:pt-24 md:pb-72 text-center">
