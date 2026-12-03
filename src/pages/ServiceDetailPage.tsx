@@ -7,11 +7,24 @@ import { usePageMetadata } from '../hooks/usePageMetadata';
 import { useJsonLd } from '../hooks/useJsonLd';
 import { PageHero } from '../components/ui/PageHero';
 import { Reveal, SectionHeading } from '../components/ui/Reveal';
-import { ServiceShowcase } from '../components/ui/ServiceShowcase';
+import { PageVideo } from '../components/ui/PageVideo';
 import { ServiceCard } from '../components/home/ServicesGrid';
 import { StatusBadge } from '../components/home/PortfolioShowcase';
 import { FinalCta, PROCESS } from '../components/home/HomeSections';
 import { SITE } from '../data/site';
+
+const SERVICE_SHOWCASE_LABEL: Record<string, string> = {
+  'web-3d-development': 'A team planning a website with sticky notes on a glass wall',
+  'ai-agents': 'Someone using a futuristic assistant interface at home',
+  'business-automation': 'A forklift moving stock through a warehouse',
+  'ai-marketing': 'A marketer reviewing social media on a laptop',
+  'ai-video': 'Colour grading footage in video editing software',
+  'ai-seo': 'Browsing websites on a tablet with a stylus',
+  'lead-generation': 'Overhead view of two people closing a deal at a desk',
+  'ecommerce-ai': 'A shopper ordering groceries on a holographic screen',
+  'data-intelligence': 'Reports and charts beside a laptop and phone',
+  'custom-engineering': 'Engineers working in a server room',
+};
 
 const SERVICE_PAGE_VIDEO_LABEL: Record<string, string> = {
   'web-3d-development': 'A designer creating a website layout on a drawing tablet',
@@ -84,7 +97,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
       <section aria-label={`${service.title} showcase`} className="pb-24">
         <div className="container-x">
           <Reveal>
-            <ServiceShowcase service={service} />
+            <PageVideo name={`showcase-${service.slug}`} label={SERVICE_SHOWCASE_LABEL[service.slug] ?? `${service.title} in practice`} />
           </Reveal>
         </div>
       </section>

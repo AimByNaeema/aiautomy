@@ -6,7 +6,22 @@ import { PageHero } from '../components/ui/PageHero';
 import { Reveal } from '../components/ui/Reveal';
 import { FinalCta } from '../components/home/HomeSections';
 import { INDUSTRIES, type Industry } from '../data/site';
-import { RenderImage, type RenderKey } from '../components/ui/RenderImage';
+import { CardVideo } from '../components/ui/CardVideo';
+
+/** One looping clip per industry card (Mixkit Stock Video Free License). */
+const INDUSTRY_VIDEO_LABEL: Record<string, string> = {
+  'ecommerce-retail': 'A shopper browsing clothes in a boutique',
+  'real-estate': 'A couple viewing an apartment with an agent',
+  'restaurants-hospitality': 'A barista pouring an espresso',
+  'healthcare-admin': 'A clinician filling in patient records',
+  'professional-services': 'A consultant meeting a client at a laptop',
+  'marketing-advertising': 'A fashion photo shoot for an advertising campaign',
+  'education': 'A teacher helping a student with a maths chart',
+  'saas-technology': 'Someone scrolling an app on a smartphone',
+  'finance-operations': 'Working out expenses with a calculator and coins',
+  'startups': 'A startup team planning around a table',
+  'local-businesses': 'Shoes and clothing on display in a local shop',
+};
 import { useTilt, TiltLayers } from '../components/ui/TiltCard';
 import { getServiceBySlug, serviceHref } from '../data/services';
 
@@ -15,13 +30,14 @@ const IndustryCard: React.FC<{ ind: Industry; index: number }> = ({ ind, index }
   return (
     <article {...tilt} className="tilt-card group relative h-full overflow-hidden rounded-[28px] surface p-7 md:p-9 flex flex-col hover:border-white/20">
       <TiltLayers />
-      <RenderImage
-        name={ind.slug as RenderKey}
-        variant="render"
-        alt={`3D illustration for ${ind.name}`}
-        className="relative z-[2] -mx-7 -mt-7 md:-mx-9 md:-mt-9 mb-7 aspect-[16/8]"
-        sizes="(min-width: 768px) 50vw, 100vw"
-      />
+      <div className="relative z-[2] -mx-7 -mt-7 md:-mx-9 md:-mt-9 mb-7 aspect-[16/8] overflow-hidden">
+        <CardVideo
+          src={`/videos/industry-${ind.slug}.mp4`}
+          poster={`/videos/industry-${ind.slug}.webp`}
+          label={INDUSTRY_VIDEO_LABEL[ind.slug] ?? `${ind.name} at work`}
+          className="absolute inset-0 h-full w-full"
+        />
+      </div>
       <div className="relative z-[2] flex items-baseline justify-between gap-4">
         <h2 className="font-display text-3xl text-[var(--color-ivory)]">{ind.name}</h2>
         <span className="font-mono text-xs text-orange-300">{String(index + 1).padStart(2, '0')}</span>

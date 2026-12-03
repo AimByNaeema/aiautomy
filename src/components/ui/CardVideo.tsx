@@ -17,7 +17,7 @@ type Props = {
  * the poster frame and never download the video.
  */
 /** Bump when clips are re-encoded so browsers drop cached copies. */
-const VIDEO_VERSION = '4';
+const VIDEO_VERSION = '5';
 const bust = (u: string) => `${u}${u.includes('?') ? '&' : '?'}v=${VIDEO_VERSION}`;
 
 export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' }) => {
@@ -31,6 +31,13 @@ export const CardVideo: React.FC<Props> = ({ src, poster, label, className = '' 
     if (reduce || saveData || typeof IntersectionObserver === 'undefined') return;
 
     v.muted = true;
+    // Same <video> element reused for a different clip (e.g. moving between
+    // service pages): drop the old source so the new one is loaded.
+    if (v.getAttribute('src') && v.getAttribute('src') !== bust(src)) {
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
+    }
     let visible = false;
     const play = () => {
       if (!visible || document.hidden) return;
