@@ -73,3 +73,36 @@ for row in "${DEMO_CLIPS[@]}"; do
     -vf "${lift}scale=480:600:force_original_aspect_ratio=increase:flags=lanczos,crop=480:600:(iw-480)*$xc:(ih-600)/2" -quality 78 "$OUT/$name.webp"
   printf '%-20s %5s KB  (%ss)\n' "$name" "$(( $(stat -c %s "$OUT/$name.mp4") / 1024 ))" "$d"
 done
+
+# One montage for the services explorer: eight short cuts, none of which is
+# used anywhere else on the home page. Columns: id, start(s), extra filter.
+MONTAGE=(
+  "914   2  eq=gamma=1.05"
+  "22987 3  null"
+  "42283 2  null"
+  "34477 3  null"
+  "42137 2  null"
+  "29991 3  eq=gamma=1.3:brightness=0.03"
+  "22961 8  eq=gamma=1.3:brightness=0.03"
+  "46635 2  eq=gamma=1.25:brightness=0.02"
+)
+SEG=2.4; XF=0.5
+inputs=(); filters=""; i=0
+for row in "${MONTAGE[@]}"; do
+  read -r id start extra <<<"$row"
+  raw="$SRC/$id-720.mp4"
+  [ -s "$raw" ] || curl -fsSL -o "$raw" "https://assets.mixkit.co/videos/$id/$id-720.mp4"
+  inputs+=(-ss "$start" -t "$SEG" -i "$raw")
+  filters+="[$i:v]$extra,scale=960:600:force_original_aspect_ratio=increase:flags=lanczos,crop=960:600,setsar=1,fps=30,format=yuv420p[v$i];"
+  i=$((i+1))
+done
+prev="v0"; off=0
+for ((k=1; k<i; k++)); do
+  off=$(awk -v o="$off" -v s="$SEG" -v x="$XF" 'BEGIN{print o+s-x}')
+  filters+="[$prev][v$k]xfade=transition=fade:duration=$XF:offset=$off[x$k];"
+  prev="x$k"
+done
+ffmpeg -y -loglevel error "${inputs[@]}" -filter_complex "${filters}[$prev]null[out]" -map "[out]" \
+  -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart -an "$OUT/explorer-montage.mp4"
+ffmpeg -y -loglevel error -ss 0.8 -i "$OUT/explorer-montage.mp4" -frames:v 1 -quality 78 "$OUT/explorer-montage.webp"
+printf '%-20s %5s KB\n' explorer-montage "$(( $(stat -c %s "$OUT/explorer-montage.mp4") / 1024 ))"

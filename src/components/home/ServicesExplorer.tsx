@@ -4,16 +4,13 @@ import { ArrowRight, Check, Play } from 'lucide-react';
 import { SERVICES, SERVICE_GROUPS, serviceHref } from '../../data/services';
 import { Reveal, SectionHeading } from '../ui/Reveal';
 import { CardVideo } from '../ui/CardVideo';
-import { SERVICE_VIDEO } from './ServicesGrid';
 
-const R = 150; // node orbit radius in the 400x400 diagram
 const CYCLE_MS = 6500;
 
 export const ServicesExplorer: React.FC = () => {
   const [activeSlug, setActiveSlug] = useState(SERVICES[1].slug);
   const active = SERVICES.find((s) => s.slug === activeSlug) ?? SERVICES[0];
   const activeIndex = SERVICES.indexOf(active);
-  const clip = SERVICE_VIDEO[active.slug];
 
   // Gentle auto-tour through the services while the section is on screen.
   // Stops for good once the visitor picks a service; skipped for reduced motion.
@@ -37,11 +34,6 @@ export const ServicesExplorer: React.FC = () => {
   }, [touring, activeIndex]);
 
   const pick = (slug: string) => { setTouched(true); setActiveSlug(slug); };
-
-  const nodePos = (i: number) => {
-    const a = (i / SERVICES.length) * Math.PI * 2 - Math.PI / 2;
-    return { x: 200 + Math.cos(a) * R, y: 200 + Math.sin(a) * R, a };
-  };
 
   return (
     <section ref={sectionRef} id="explorer" aria-labelledby="explorer-title" className="relative py-24 md:py-32 border-y border-white/[0.06] bg-gradient-to-b from-[var(--color-midnight)]/40 via-transparent to-transparent">
@@ -91,135 +83,60 @@ export const ServicesExplorer: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* One balanced stage: diagram + detail */}
+        {/* One balanced stage: a single studio montage + the selected service */}
         <Reveal delay={80}>
           <div
-            className="relative mt-8 overflow-hidden rounded-[32px] border border-white/[0.08] bg-gradient-to-br from-[var(--color-graphite)]/70 via-[var(--color-ink)]/80 to-[var(--color-midnight)]/70 backdrop-blur-sm"
+            className="relative mt-8 overflow-hidden rounded-[32px] border border-white/[0.08] bg-gradient-to-br from-[var(--color-graphite)]/70 via-[var(--color-ink)]/80 to-[var(--color-midnight)]/70 p-3 md:p-4"
             onMouseEnter={() => setHovering(true)}
             onMouseLeave={() => setHovering(false)}
           >
             <div aria-hidden className="pointer-events-none absolute -left-32 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,107,31,0.14),transparent_65%)] animate-aurora" />
-            <div className="relative grid lg:grid-cols-12 items-center">
-              {/* System diagram */}
-              <div className="hidden md:block lg:col-span-5 p-8 lg:p-10">
-                <div className="relative aspect-square max-w-[440px] mx-auto">
-                  <svg viewBox="0 0 400 400" className="w-full h-full" aria-hidden>
-                    <defs>
-                      <radialGradient id="ex-core" cx="40%" cy="35%" r="70%">
-                        <stop offset="0%" stopColor="#4a3020" />
-                        <stop offset="55%" stopColor="#1a1410" />
-                        <stop offset="100%" stopColor="#05070c" />
-                      </radialGradient>
-                      <radialGradient id="ex-halo">
-                        <stop offset="0%" stopColor="rgba(255,107,31,0.35)" />
-                        <stop offset="100%" stopColor="rgba(255,107,31,0)" />
-                      </radialGradient>
-                    </defs>
-                    <circle cx="200" cy="200" r="120" fill="url(#ex-halo)" />
-                    <g className="origin-center animate-[spin_60s_linear_infinite] motion-reduce:animate-none" style={{ transformOrigin: '200px 200px' }}>
-                      <circle cx="200" cy="200" r={R + 22} fill="none" stroke="rgba(255,138,61,0.18)" strokeDasharray="1 9" strokeLinecap="round" strokeWidth="2" />
-                    </g>
-                    <circle cx="200" cy="200" r={R} fill="none" stroke="rgba(243,238,228,0.10)" />
-                    <circle cx="200" cy="200" r={R - 50} fill="none" stroke="rgba(61,123,255,0.16)" strokeDasharray="2 6" />
-                    {SERVICES.map((s, i) => {
-                      const p = nodePos(i);
-                      const on = i === activeIndex;
-                      return (
-                        <line key={`l-${s.slug}`} x1="200" y1="200" x2={p.x} y2={p.y}
-                          stroke={on ? '#ff6b1f' : 'rgba(243,238,228,0.08)'} strokeWidth={on ? 2 : 1} className={on ? 'animate-dash' : ''} />
-                      );
-                    })}
-                    {/* pulse travelling to the active node */}
-                    {(() => {
-                      const p = nodePos(activeIndex);
-                      return (
-                        <circle key={active.slug} r="4" fill="#ffb27a" className="motion-reduce:hidden">
-                          <animate attributeName="cx" values={`200;${p.x}`} dur="1.6s" repeatCount="indefinite" />
-                          <animate attributeName="cy" values={`200;${p.y}`} dur="1.6s" repeatCount="indefinite" />
-                          <animate attributeName="opacity" values="1;0" dur="1.6s" repeatCount="indefinite" />
-                        </circle>
-                      );
-                    })()}
-                    <circle cx="200" cy="200" r="58" fill="url(#ex-core)" stroke="rgba(255,107,31,0.55)" />
-                    <circle cx="200" cy="200" r="58" fill="none" stroke="rgba(255,107,31,0.35)" className="motion-reduce:hidden">
-                      <animate attributeName="r" values="58;78" dur="2.4s" repeatCount="indefinite" />
-                      <animate attributeName="opacity" values="0.8;0" dur="2.4s" repeatCount="indefinite" />
-                    </circle>
-                  </svg>
-                  {/* core label */}
-                  <div key={active.slug} className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center animate-panel-in">
-                    <p className="font-mono text-[10px] tracking-[0.2em] text-orange-300">{active.number}</p>
-                    <p className="mt-0.5 max-w-[96px] text-[12px] font-semibold leading-tight text-white">{active.shortTitle}</p>
-                  </div>
-                  {SERVICES.map((s, i) => {
-                    const p = nodePos(i);
-                    const on = i === activeIndex;
-                    const right = Math.cos(p.a) > 0.15;
-                    const left = Math.cos(p.a) < -0.15;
-                    return (
-                      <button
-                        key={s.slug}
-                        type="button"
-                        onClick={() => pick(s.slug)}
-                        aria-label={`Select ${s.title}`}
-                        tabIndex={-1}
-                        className="group/node absolute -translate-x-1/2 -translate-y-1/2"
-                        style={{ left: `${(p.x / 400) * 100}%`, top: `${(p.y / 400) * 100}%` }}
-                      >
-                        <span className={`grid place-items-center rounded-full font-mono text-[11px] transition-all duration-300 ${
-                          on
-                            ? 'h-12 w-12 bg-orange-500 text-[#0b0d12] shadow-[0_0_34px_rgba(255,107,31,0.7)]'
-                            : 'h-10 w-10 bg-[var(--color-graphite)] border border-white/10 text-[var(--color-ivory-dim)] group-hover/node:border-orange-400/60 group-hover/node:text-white'
-                        }`}>
-                          {s.number}
-                        </span>
-                        <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[11px] text-white backdrop-blur transition-opacity duration-300 ${
-                          right ? 'left-full ml-2' : left ? 'right-full mr-2' : 'left-1/2 -translate-x-1/2 top-full mt-2 translate-y-0'
-                        } ${on ? 'opacity-0' : 'opacity-0 group-hover/node:opacity-100'}`}>
-                          {s.shortTitle}
-                        </span>
-                      </button>
-                    );
-                  })}
+            <div className="relative grid gap-4 lg:grid-cols-12 lg:items-stretch">
+              <div className="relative overflow-hidden rounded-[24px] ring-1 ring-white/10 lg:col-span-7 min-h-[240px]">
+                <CardVideo
+                  src="/videos/explorer-montage.mp4"
+                  poster="/videos/explorer-montage.webp"
+                  label="Montage of the studio at work: a busy office, support agents, social media content, a video shoot, ecommerce packing, engineering, a data presentation and code"
+                  className="absolute inset-0 h-full w-full"
+                />
+                <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                  <span className="rounded-full border border-white/15 bg-black/45 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/90 backdrop-blur-md">One studio · every discipline</span>
+                  {touring && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur-md">
+                      <Play className="h-3 w-3" /> Auto tour
+                    </span>
+                  )}
+                </div>
+                <div className="absolute inset-x-4 bottom-4 flex flex-wrap gap-2">
+                  {SERVICE_GROUPS.map((g) => (
+                    <span key={g.id} className={`rounded-full border px-3 py-1.5 text-xs backdrop-blur-md transition-colors duration-500 ${g.id === active.group ? 'border-orange-400/70 bg-orange-500/80 text-white' : 'border-white/15 bg-black/45 text-white/80'}`}>
+                      {g.label}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              {/* Detail panel */}
-              <div className="min-w-0 lg:col-span-7 p-4 md:p-6 lg:p-6 lg:pl-0" id="explorer-panel" role="tabpanel" aria-labelledby={`tab-${active.slug}`} aria-live="polite">
-                <div className="rounded-[26px] border border-white/[0.08] bg-[#0b0f18]/80 p-3 md:p-4 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]">
-                  {clip && (
-                    <div className="relative overflow-hidden rounded-[20px]">
-                      <CardVideo key={active.slug} {...clip} className="aspect-[16/7]" />
-                      <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur-md">
-                        {active.number} · {active.group}
-                      </span>
-                      {touring && (
-                        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur-md">
-                          <Play className="h-3 w-3" /> Auto tour
-                        </span>
-                      )}
-                    </div>
-                  )}
-                  <div key={active.slug} className="p-3 pt-5 md:p-4 md:pt-6 animate-panel-in">
-                    <h3 className="font-display text-3xl leading-tight text-[var(--color-ivory)]">{active.title}</h3>
-                    <p className="mt-1.5 serif-accent text-xl text-orange-200/90">{active.tagline}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--color-ivory-dim)] line-clamp-3">{active.intro}</p>
-                    <ul className="mt-5 grid sm:grid-cols-2 gap-x-4 gap-y-2">
-                      {active.capabilities.slice(0, 6).map((c) => (
-                        <li key={c} className="flex items-start gap-2 text-sm text-[var(--color-ivory)]">
-                          <Check className="w-4 h-4 mt-0.5 text-orange-400 shrink-0" />
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                      <Link to={`/contact?services=${active.slug}`} className="btn-primary !py-3">
-                        Discuss this service <ArrowRight className="w-4 h-4" />
-                      </Link>
-                      <Link to={serviceHref(active)} className="btn-ghost !py-3">
-                        Full details
-                      </Link>
-                    </div>
+              <div className="min-w-0 lg:col-span-5" id="explorer-panel" role="tabpanel" aria-labelledby={`tab-${active.slug}`} aria-live="polite">
+                <div key={active.slug} className="flex h-full flex-col rounded-[24px] border border-white/[0.08] bg-[#0b0f18]/85 p-6 md:p-7 animate-panel-in">
+                  <p className="font-mono text-xs text-orange-300">{active.number} · {active.group}</p>
+                  <h3 className="mt-2 font-display text-3xl leading-tight text-[var(--color-ivory)]">{active.title}</h3>
+                  <p className="mt-1.5 serif-accent text-xl text-orange-200/90">{active.tagline}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--color-ivory-dim)] line-clamp-4">{active.intro}</p>
+                  <ul className="mt-5 grid sm:grid-cols-2 gap-x-4 gap-y-2">
+                    {active.capabilities.slice(0, 6).map((c) => (
+                      <li key={c} className="flex items-start gap-2 text-sm text-[var(--color-ivory)]">
+                        <Check className="w-4 h-4 mt-0.5 text-orange-400 shrink-0" />
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex flex-col sm:flex-row gap-3 pt-7">
+                    <Link to={`/contact?services=${active.slug}`} className="btn-primary !py-3">
+                      Discuss this service <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link to={serviceHref(active)} className="btn-ghost !py-3">
+                      Full details
+                    </Link>
                   </div>
                 </div>
               </div>

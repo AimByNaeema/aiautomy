@@ -12,7 +12,7 @@ import { CardVideo } from '../ui/CardVideo';
  * (Mixkit Stock Video Free License; built by scripts/videos/build-card-videos.sh).
  */
 const v = (name: string, label: string) => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, label });
-export const SERVICE_VIDEO: Partial<Record<string, { src: string; poster: string; label: string }>> = {
+const SERVICE_VIDEO: Partial<Record<string, { src: string; poster: string; label: string }>> = {
   'web-3d-development': v('service-web', 'A web designer typing on a laptop at a bright wooden desk'),
   'ai-agents': v('service-ai-agents', 'A humanoid robot turning its head and moving its eyes'),
   'business-automation': v('service-automation', 'A robotic arm working on a bright factory line'),
