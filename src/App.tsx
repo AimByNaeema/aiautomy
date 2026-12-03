@@ -32,6 +32,9 @@ const AdminPage = lazyPage(() => import('./pages/AdminPage'), 'AdminPage');
 const UKPage = lazyPage(() => import('./pages/UKPage'), 'UKPage');
 const USPage = lazyPage(() => import('./pages/USPage'), 'USPage');
 const PKPage = lazyPage(() => import('./pages/PKPage'), 'PKPage');
+const AboutPage = lazyPage(() => import('./pages/AboutPage'), 'AboutPage');
+const BlogIndexPage = lazyPage(() => import('./pages/BlogPages'), 'BlogIndexPage');
+const BlogPostPage = lazyPage(() => import('./pages/BlogPages'), 'BlogPostPage');
 
 // Retired pages from the earlier SaaS-style site (/platform, /features,
 // /resources, /get-started, /login). They described a product and figures
@@ -62,6 +65,9 @@ const ROUTE_PAGES: [RegExp, PreloadablePage][] = [
   [/^\/uk\/?$/, UKPage],
   [/^\/us\/?$/, USPage],
   [/^\/pk\/?$/, PKPage],
+  [/^\/about\/?$/, AboutPage],
+  [/^\/blog\/?$/, BlogIndexPage],
+  [/^\/blog\/[^/]+\/?$/, BlogPostPage],
 ];
 
 /** Load the code for the page at `pathname` before the first render. */
@@ -116,6 +122,9 @@ export default function App() {
               <Route path="/process" element={<Navigate to="/how-it-works" replace />} />
               <Route path="/pricing" element={<PricingPage />} />
               <Route path="/faq" element={<FaqPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/blog" element={<BlogIndexPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />

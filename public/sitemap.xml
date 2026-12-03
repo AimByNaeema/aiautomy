@@ -103,6 +103,36 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.aiautomy.com/about</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aiautomy.com/blog</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aiautomy.com/blog/what-we-learned-building-a-social-media-ai-agent</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.aiautomy.com/blog/ai-agent-vs-chatbot</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.aiautomy.com/blog/how-much-does-an-ai-chatbot-cost</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.aiautomy.com/contact</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>

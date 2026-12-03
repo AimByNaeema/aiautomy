@@ -68,13 +68,15 @@ const StaticCore: React.FC = () => (
   </div>
 );
 
+// Each panel sits in its own vertical band (alternating left/right), so
+// neighbours never overlap however narrow the column gets.
 const PANELS = [
-  { label: 'AI Agents', detail: 'Support · Sales · Research', icon: Bot, pos: 'top-[8%] left-[2%]', delay: '0s', depth: 26 },
-  { label: 'Websites', detail: '3D · Web apps · Ecommerce', icon: Globe2, pos: 'top-[4%] right-[4%]', delay: '1.2s', depth: 14 },
-  { label: 'Automation', detail: 'Workflows · CRM · Docs', icon: Workflow, pos: 'top-[44%] -left-[2%]', delay: '2.1s', depth: 34 },
-  { label: 'Growth', detail: 'Leads · Sales systems', icon: TrendingUp, pos: 'top-[40%] right-[-1%]', delay: '0.6s', depth: 22 },
-  { label: 'Data', detail: 'Dashboards · KPIs', icon: Database, pos: 'bottom-[8%] left-[8%]', delay: '1.7s', depth: 18 },
-  { label: 'Marketing', detail: 'Video · SEO · Content', icon: Megaphone, pos: 'bottom-[4%] right-[10%]', delay: '2.6s', depth: 30 },
+  { label: 'AI Agents', detail: 'Support · Sales · Research', icon: Bot, pos: 'top-[2%] left-[4%]', delay: '0s', depth: 26 },
+  { label: 'Websites', detail: '3D · Web apps · Ecommerce', icon: Globe2, pos: 'top-[18%] right-[0%]', delay: '1.2s', depth: 14 },
+  { label: 'Automation', detail: 'Workflows · CRM · Docs', icon: Workflow, pos: 'top-[34%] left-[0%]', delay: '2.1s', depth: 34 },
+  { label: 'Growth', detail: 'Leads · Sales systems', icon: TrendingUp, pos: 'top-[50%] right-[2%]', delay: '0.6s', depth: 22 },
+  { label: 'Data', detail: 'Dashboards · KPIs', icon: Database, pos: 'top-[66%] left-[6%]', delay: '1.7s', depth: 18 },
+  { label: 'Marketing', detail: 'Video · SEO · Content', icon: Megaphone, pos: 'top-[82%] right-[6%]', delay: '2.6s', depth: 30 },
 ];
 
 export const HeroSection: React.FC = () => {

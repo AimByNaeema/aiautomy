@@ -32,6 +32,9 @@ CLIPS=(
   "service-ecommerce   42121  1   couple-buying-online-42121"
   "service-data        46750  1   ceo-giving-feed-back-to-his-team-46750"
   "service-custom      918    1   busy-office-space-918"
+  "home-digitalstudio  52235  1   a-middle-age-mother-helps-her-little-daughter-with-paper-52235"
+  "projects-digitalstudio 51381 0 a-hand-adds-eyes-to-a-santa-claus-illustration-on-51381"
+  "home-relay          4908   1   person-working-while-scrolling-on-social-networks-4908"
 )
 DUR=8
 # Extra lift for naturally dim footage, so every card reads bright.
@@ -132,6 +135,8 @@ done
 # page; none of them is used anywhere else on the site.
 # Columns: name, mixkit id, start(s), vertical crop position (0-1), filter.
 PAGE_CLIPS=(
+  "page-about               49927 1  0.40 null"
+  "page-blog                49912 1  0.40 eq=gamma=1.2:brightness=0.03"
   "page-services            33407 2  0.45 null"
   "page-web-3d-development  799   1  0.45 eq=contrast=1.12:gamma=0.88:saturation=1.1"
   "page-ai-agents           8811  1  0.30 null"

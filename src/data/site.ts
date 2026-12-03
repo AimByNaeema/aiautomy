@@ -12,6 +12,16 @@ export const SITE = {
   statement:
     'An AI and digital engineering studio building intelligent systems, premium websites and automation for businesses worldwide.',
   email: 'aiautomys@gmail.com',
+  /** Legal entity behind the AIAUTOMY trading name (public Companies House record). */
+  company: {
+    legalName: 'NAEEMASSTYLE LTD',
+    number: '16667411',
+    jurisdiction: 'England and Wales',
+    registerUrl: 'https://find-and-update.company-information.service.gov.uk/company/16667411',
+  },
+  founder: 'Naeema Tabassum',
+  /** Where the team works from. No office address is published. */
+  basedIn: 'Pakistan',
   /**
    * Only add social profiles here once the URL is confirmed. Empty entries
    * are not rendered anywhere on the site.

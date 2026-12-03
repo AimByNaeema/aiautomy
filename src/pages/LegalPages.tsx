@@ -28,7 +28,7 @@ export const PrivacyPage: React.FC = () => {
       <Prose>
         <div>
           <h2>Who we are</h2>
-          <p>This website is operated by AIAUTOMY. For any privacy question or request, contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          <p>This website is operated by AIAUTOMY, a trading name of {SITE.company.legalName}, a company registered in {SITE.company.jurisdiction} (company number {SITE.company.number}). {SITE.company.legalName} is the data controller for information collected through this website. For any privacy question or request, contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
         </div>
         <div>
           <h2>Information we collect</h2>
@@ -97,7 +97,7 @@ export const TermsPage: React.FC = () => {
         </div>
         <div>
           <h2>Intellectual property</h2>
-          <p>Unless stated otherwise, the content and design of this website belong to AIAUTOMY.</p>
+          <p>Unless stated otherwise, the content and design of this website belong to AIAUTOMY, a trading name of {SITE.company.legalName} (company number {SITE.company.number}, registered in {SITE.company.jurisdiction}).</p>
         </div>
         <div>
           <h2>Contact</h2>

@@ -117,11 +117,13 @@ export const Footer: React.FC = () => {
           <div>
             <p className={headCls}>Studio</p>
             <ul className="space-y-2.5">
+              <li><Link to="/about" className={linkCls}>About us</Link></li>
               <li><Link to="/projects" className={linkCls}>Projects</Link></li>
               <li><Link to="/how-it-works" className={linkCls}>Process</Link></li>
               <li><Link to="/how-it-works#security" className={linkCls}>Security &amp; oversight</Link></li>
               <li><Link to="/pricing" className={linkCls}>Pricing &amp; scoping</Link></li>
               <li><Link to="/faq" className={linkCls}>FAQ</Link></li>
+              <li><Link to="/blog" className={linkCls}>Blog</Link></li>
               <li><Link to="/contact" className="text-orange-300 hover:text-orange-200 font-semibold">Start a project</Link></li>
               {SITE.socials.map((s) => (
                 <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className={linkCls}>{s.label}</a></li>
@@ -136,7 +138,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-8 pt-6 border-t border-white/[0.06] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[var(--color-ivory-dim)]">
-          <p>© {new Date().getFullYear()} AIAUTOMY. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} AIAUTOMY, a trading name of {SITE.company.legalName} (company no. {SITE.company.number}, England and Wales). All rights reserved.</p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <li><Link to="/privacy" className={linkCls}>Privacy Policy</Link></li>
             <li><Link to="/terms" className={linkCls}>Terms</Link></li>

@@ -13,7 +13,7 @@ import { CardVideo } from '../ui/CardVideo';
 const PROJECT_IMAGE: Record<string, CardImageKey> = {
   'ecommerce-growth-ai': 'project-ecommerce-growth-ai',
   cafebot: 'project-cafebot',
-  'reel-lab': 'project-reel-lab',
+  'relay-social-agent': 'project-reel-lab',
   'orbit-3d-launch': 'project-orbit-3d-launch',
   'flowline-automation': 'project-flowline-automation',
   'pulse-dashboard': 'project-pulse-dashboard',
@@ -35,15 +35,18 @@ type CardClip = { src: string; poster: string; label: string };
 const clip = (name: string, label: string): CardClip => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, label });
 const CARD_VIDEO: Record<ProjectImageSet, Record<string, CardClip>> = {
   home: {
+    'digital-studio-by-naeema': clip('home-digitalstudio', 'A mother and daughter making paper crafts together at home'),
+    'relay-social-agent': clip('home-relay', 'A person at a laptop checking social media posts on a phone'),
     'ecommerce-growth-ai': clip('home-ecommerce', 'A woman browsing a product listing on her phone'),
     cafebot: clip('home-cafe', 'Two friends chatting over coffee at a café counter'),
     'orbit-3d-launch': clip('home-orbit', 'A woman picking up white headphones and listening to music'),
     'flowline-automation': clip('home-flowline', 'A support agent with a headset smiling as she helps a customer'),
   },
   projects: {
+    'digital-studio-by-naeema': clip('projects-digitalstudio', 'A hand decorating a hand-made Santa greeting card'),
     'ecommerce-growth-ai': clip('projects-ecommerce', 'A courier delivering a parcel from an online order'),
     cafebot: clip('projects-cafe', 'A barista preparing coffee at an espresso machine'),
-    'reel-lab': clip('projects-social', 'A creator recording a vlog on a phone gimbal in the street'),
+    'relay-social-agent': clip('projects-social', 'A creator recording a vlog on a phone gimbal in the street'),
     'orbit-3d-launch': clip('projects-orbit', 'A young man in headphones listening to music on his phone'),
     'flowline-automation': clip('projects-flowline', 'Two call-centre colleagues with headsets handling enquiries'),
     'pulse-dashboard': clip('projects-pulse', 'Colleagues reviewing charts and reports together at a desk'),
@@ -54,6 +57,7 @@ const projectRender = (item: PortfolioItem, set: ProjectImageSet = 'projects'): 
 
 const statusStyle: Record<PortfolioItem['status'], string> = {
   live: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+  in_use: 'bg-teal-500/15 text-teal-200 border-teal-400/30',
   in_development: 'bg-amber-500/15 text-amber-200 border-amber-400/30',
   prototype: 'bg-blue-500/15 text-blue-200 border-blue-400/30',
   concept: 'bg-white/[0.06] text-[var(--color-ivory-dim)] border-white/15',
@@ -165,7 +169,11 @@ export const ProjectModal: React.FC<{ item: PortfolioItem | null; onClose: () =>
         </div>
         <div className="mt-9 flex flex-col sm:flex-row gap-3">
           {item.link && (
-            <Link to={item.link.href} onClick={onClose} className="btn-ghost !py-3">{item.link.label} <ArrowUpRight className="w-4 h-4" /></Link>
+            item.link.href.startsWith('http') ? (
+              <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="btn-ghost !py-3">{item.link.label} <ArrowUpRight className="w-4 h-4" /><span className="sr-only"> (opens in a new tab)</span></a>
+            ) : (
+              <Link to={item.link.href} onClick={onClose} className="btn-ghost !py-3">{item.link.label} <ArrowUpRight className="w-4 h-4" /></Link>
+            )
           )}
           <Link to={`/contact?services=${item.services[0]}`} onClick={onClose} className="btn-primary !py-3">Build something similar <ArrowRight className="w-4 h-4" /></Link>
         </div>
@@ -216,7 +224,7 @@ export const PortfolioShowcase: React.FC<{ limit?: number }> = ({ limit = 4 }) =
           <SectionHeading
             eyebrow="Selected work"
             title={<span id="work-title">Projects, prototypes <span className="serif-accent text-orange-400">&amp; studio concepts.</span></span>}
-            intro="Every item is labelled honestly — what we are building now, and concepts that show what we can build for you."
+            intro="Every item is labelled honestly — our own live store and tools, what we are building now, and concepts that show what we can build for you."
           />
           <Reveal>
             <Link to="/projects" className="btn-ghost whitespace-nowrap">View all projects <ArrowRight className="w-4 h-4" /></Link>

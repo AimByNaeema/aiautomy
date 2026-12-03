@@ -1,8 +1,9 @@
 // ============================================================================
 // Portfolio — honest labelling matters here.
 //
+//   live           → shipped work that is running today (our own store)
+//   in_use         → our own tools running in our own business
 //   in_development → real AIAUTOMY projects currently being built
-//   live           → shipped work (add real client projects here when ready)
 //   concept        → studio concepts that demonstrate capabilities; NOT client work
 //
 // Never add clients, testimonials, metrics or results that are not real.
@@ -10,7 +11,7 @@
 
 import type { ServiceVisualKind } from './services';
 
-export type PortfolioStatus = 'live' | 'in_development' | 'prototype' | 'concept';
+export type PortfolioStatus = 'live' | 'in_use' | 'in_development' | 'prototype' | 'concept';
 
 export interface PortfolioItem {
   slug: string;
@@ -24,11 +25,13 @@ export interface PortfolioItem {
   tech: string[];
   services: string[];
   visual: ServiceVisualKind;
+  /** Internal route, or a full https:// URL that opens in a new tab. */
   link?: { label: string; href: string };
 }
 
 export const STATUS_LABEL: Record<PortfolioStatus, string> = {
   live: 'Live project',
+  in_use: 'In use',
   in_development: 'In development',
   prototype: 'Prototype',
   concept: 'Studio concept',
@@ -36,16 +39,46 @@ export const STATUS_LABEL: Record<PortfolioStatus, string> = {
 
 export const PORTFOLIO: PortfolioItem[] = [
   {
+    slug: 'digital-studio-by-naeema',
+    name: 'Digital Studio By Naeema',
+    status: 'live',
+    category: 'Ecommerce store · Our own business',
+    filter: 'ecommerce',
+    summary: 'Our own online store selling SVG, PNG, DXF and EPS design bundles and editable Canva invitations for makers.',
+    description:
+      'Digital Studio By Naeema is an online store we built and run ourselves, currently on Shopify. It sells digital design bundles for Cricut, Silhouette and sublimation makers, plus editable Canva invitation templates, with secure checkout and instant downloads. We handle the theme, product listings, collections, free-design downloads and on-page SEO — the same work we offer to clients.',
+    highlights: ['Live online store with instant digital downloads', 'Custom theme, collections and product listings', 'On-page SEO and free-design downloads'],
+    tech: ['Shopify', 'Liquid', 'Canva', 'On-page SEO'],
+    services: ['ecommerce-ai', 'web-3d-development', 'ai-seo'],
+    visual: 'ecommerce',
+    link: { label: 'Visit the store', href: 'https://digitalstudionaeema.com/' },
+  },
+  {
+    slug: 'relay-social-agent',
+    name: 'Relay — Social Media AI Agent',
+    status: 'in_use',
+    category: 'AI agent · Social media',
+    filter: 'ai',
+    summary: 'Our own social media agent that prepares and schedules posts, images and short videos for our store across major platforms.',
+    description:
+      'Relay is a social media AI agent we built for our own business. It prepares posts, product images and short template-based videos for Digital Studio By Naeema and publishes them on a schedule to Facebook, Instagram, Pinterest and YouTube Shorts, in each platform’s own format. It only posts products that are live in the store, adds a watermark to product images where we want one, and never repeats the same product post on a platform.',
+    highlights: ['Facebook, Instagram, Pinterest and YouTube Shorts', 'Posts only live products, never repeats one', 'Platform-specific formats and watermarks'],
+    tech: ['Node.js', 'PostgreSQL', 'LLM APIs', 'Social platform APIs'],
+    services: ['ai-agents', 'ai-marketing', 'ai-video'],
+    visual: 'video',
+    link: { label: 'Ask about a social media agent', href: '/contact?services=ai-agents' },
+  },
+  {
     slug: 'ecommerce-growth-ai',
     name: 'E-Commerce Growth AI',
     status: 'in_development',
-    category: 'Multi-agent system · Ecommerce',
+    category: 'AI agent · Ecommerce',
     filter: 'ecommerce',
-    summary: 'A multi-agent growth system for ecommerce research, listings, SEO, marketing planning and opportunity analysis.',
+    summary: 'An ecommerce growth agent for product research, SEO, listings and marketing planning across online marketplaces.',
     description:
-      'Our flagship in-house system, currently in development. Specialised agents cover market and product research, listing and SEO optimisation, marketing planning and advertising analysis — coordinated under strict human approval controls.',
-    highlights: ['Specialised agents coordinated by an orchestrator', 'Human approval before any action', 'Grounded in real store and market data'],
-    tech: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Multi-agent graph', 'Vector search'],
+      'Our in-house ecommerce agent, currently in development and being built first for our own store. One agent covers product and keyword research, listing and SEO optimisation and marketing planning, and connects to Shopify, Etsy, Amazon and eBay through separate platform adapters. Any change to a store needs human approval first.',
+    highlights: ['One agent with research, SEO and listing skills', 'Adapters for Shopify, Etsy, Amazon and eBay', 'Human approval before any store change'],
+    tech: ['Node.js', 'Express', 'LLM APIs', 'Platform adapters'],
     services: ['ecommerce-ai', 'ai-agents', 'data-intelligence'],
     visual: 'ecommerce',
     link: { label: 'Explore Ecommerce AI services', href: '/services/ecommerce-ai' },
@@ -106,19 +139,5 @@ export const PORTFOLIO: PortfolioItem[] = [
     tech: ['React', 'TypeScript', 'PostgreSQL', 'Charting'],
     services: ['data-intelligence', 'custom-engineering'],
     visual: 'data',
-  },
-  {
-    slug: 'reel-lab',
-    name: 'Reel Lab — AI Product Ads',
-    status: 'concept',
-    category: 'AI video · Social',
-    filter: 'creative',
-    summary: 'A short-form ad series pairing AI-generated scenes with motion graphics, voiceover and platform-specific cuts.',
-    description:
-      'A studio concept demonstrating an AI-assisted video pipeline: script, storyboard, generated scenes, motion design, voiceover and exports for Reels, TikTok and YouTube Shorts.',
-    highlights: ['Script to storyboard to final cut', 'Platform-specific aspect ratios', 'Consistent brand system'],
-    tech: ['AI video generation', 'Motion graphics', 'AI voiceover'],
-    services: ['ai-video', 'ai-marketing'],
-    visual: 'video',
   },
 ];

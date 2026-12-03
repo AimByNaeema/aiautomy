@@ -30,6 +30,7 @@ const NAV = [
   { name: 'Industries', href: '/industries' },
   { name: 'Projects', href: '/projects' },
   { name: 'Process', href: '/how-it-works' },
+  { name: 'About', href: '/about' },
   { name: 'Pricing', href: '/pricing' },
   { name: 'Contact', href: '/contact' },
 ];
