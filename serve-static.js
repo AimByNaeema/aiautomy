@@ -99,6 +99,11 @@ app.get('*', (req, res) => {
     return res.sendFile(pagePath);
   }
 
+  // Free chatbot demos for prospect stores: a real page (200), but never indexed.
+  if (/^\/demo\/[a-z0-9-]{1,60}$/.test(routePath)) {
+    return res.type('html').send(getNotFoundShell().replace(/<title>[\s\S]*?<\/title>/i, '<title>AI assistant demo | AIAUTOMY</title>'));
+  }
+
   if (SPA_ONLY_ROUTES.has(routePath)) {
     const shell = join(distDir, 'app-shell.html');
     return res.sendFile(existsSync(shell) ? shell : join(distDir, 'index.html'));

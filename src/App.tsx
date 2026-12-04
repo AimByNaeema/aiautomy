@@ -37,6 +37,7 @@ const PKPage = lazyPage(() => import('./pages/PKPage'), 'PKPage');
 const AboutPage = lazyPage(() => import('./pages/AboutPage'), 'AboutPage');
 const BlogIndexPage = lazyPage(() => import('./pages/BlogPages'), 'BlogIndexPage');
 const BlogPostPage = lazyPage(() => import('./pages/BlogPages'), 'BlogPostPage');
+const DemoPage = lazyPage(() => import('./pages/DemoPage'), 'DemoPage');
 
 // Retired pages from the earlier SaaS-style site (/platform, /features,
 // /resources, /get-started, /login). They described a product and figures
@@ -70,6 +71,7 @@ const ROUTE_PAGES: [RegExp, PreloadablePage][] = [
   [/^\/about\/?$/, AboutPage],
   [/^\/blog\/?$/, BlogIndexPage],
   [/^\/blog\/[^/]+\/?$/, BlogPostPage],
+  [/^\/demo\/[^/]+\/?$/, DemoPage],
 ];
 
 /** Load the code for the page at `pathname` before the first render. */
@@ -137,6 +139,7 @@ export default function App() {
               <Route path="/us" element={<USPage />} />
               <Route path="/pk" element={<PKPage />} />
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="/demo/:slug" element={<DemoPage />} />
               <Route path="/platform" element={<Navigate to={RETIRED_REDIRECTS['/platform']} replace />} />
               <Route path="/features" element={<Navigate to={RETIRED_REDIRECTS['/features']} replace />} />
               <Route path="/resources" element={<Navigate to={RETIRED_REDIRECTS['/resources']} replace />} />

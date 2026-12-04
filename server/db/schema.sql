@@ -228,3 +228,23 @@ CREATE TABLE IF NOT EXISTS page_views (
   visitor_hash TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_page_views_viewed_at ON page_views(viewed_at DESC);
+
+-- ----------------------------------------------------------------------------
+-- 11. store_demos — free AI chatbot demos for prospect stores
+-- An admin enters a store's public URL; the server reads that store's public
+-- pages (products, policies, FAQ) once and keeps the text here. The public
+-- page /demo/<slug> then chats from this text only. Read-only against the
+-- store: nothing is ever sent to the store or its owner from here.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS store_demos (
+  slug TEXT PRIMARY KEY,
+  store_name TEXT NOT NULL,
+  store_url TEXT NOT NULL,
+  knowledge TEXT NOT NULL,
+  sources JSONB NOT NULL DEFAULT '[]'::jsonb,
+  suggested_questions JSONB NOT NULL DEFAULT '[]'::jsonb,
+  is_active BOOLEAN NOT NULL DEFAULT true,
+  created_by TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

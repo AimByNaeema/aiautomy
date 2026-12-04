@@ -23,11 +23,13 @@ import {
   FileText,
   User,
   DollarSign,
-  Tag
+  Tag,
+  Store
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { AgentControlCenter } from '../components/AgentControlCenter';
+import { StoreDemosPanel } from '../components/StoreDemosPanel';
 import {
   ProjectLead,
   LeadStatus,
@@ -85,7 +87,7 @@ export const AdminPage: React.FC = () => {
   const isAuthenticated = Boolean(currentSession) && ADMIN_EMAILS.includes(currentSession?.email ?? '');
 
   // Tabs: 'leads' | 'projects' | 'services' | 'categories' | 'subscribers' | 'database'
-  const [activeTab, setActiveTab] = useState<'leads' | 'projects' | 'services' | 'categories' | 'subscribers' | 'agent' | 'database'>('leads');
+  const [activeTab, setActiveTab] = useState<'leads' | 'projects' | 'services' | 'categories' | 'subscribers' | 'agent' | 'demos' | 'database'>('leads');
 
   // Leads state
   const [leads, setLeads] = useState<ProjectLead[]>([]);
@@ -445,6 +447,18 @@ export const AdminPage: React.FC = () => {
           >
             <Bot className="w-3.5 h-3.5" />
             <span>AI Agent</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('demos')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+              activeTab === 'demos'
+                ? 'bg-orange-500 text-white shadow-md shadow-orange-500/20'
+                : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800'
+            }`}
+          >
+            <Store className="w-3.5 h-3.5" />
+            <span>Store demos</span>
           </button>
 
           <button
@@ -851,6 +865,9 @@ export const AdminPage: React.FC = () => {
         {activeTab === 'agent' && (
           <AgentControlCenter leads={leads} services={services} showToast={showToast} />
         )}
+
+        {/* STORE DEMOS: free chatbot demos for prospect stores */}
+        {activeTab === 'demos' && <StoreDemosPanel showToast={showToast} />}
 
         {/* ========================================================================= */}
         {/* TAB 6: DATABASE & SETUP GUIDE */}

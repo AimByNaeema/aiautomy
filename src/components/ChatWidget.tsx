@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import type React from 'react';
+import { useLocation } from 'react-router-dom';
 import { fetchPublishedServices, API_BASE_URL } from '../lib/api';
 import { logChatMessages } from '../lib/agent';
 import { ServiceRecord } from '../types';
@@ -49,6 +50,7 @@ export default function ChatWidget() {
   const [services, setServices] = useState<ServiceRecord[]>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const sessionIdRef = useRef<string>(makeSessionId());
+  const { pathname } = useLocation();
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
@@ -106,6 +108,9 @@ export default function ChatWidget() {
       sendMessage();
     }
   }
+
+  // A store demo page has its own chat; two chat boxes would confuse the visitor.
+  if (pathname.startsWith('/demo/')) return null;
 
   return (
     <div style={{ position: 'fixed', bottom: 20, right: 20, zIndex: 9999 }}>
