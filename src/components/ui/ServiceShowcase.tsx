@@ -59,7 +59,7 @@ const AutomationShowcase: React.FC = () => {
     <ol className="md:hidden space-y-2" aria-label="Automation flow">
       {['Website form · Inbox · Store orders', 'AI layer classifies, extracts and routes', 'CRM and database updated', 'Team approves anything customer-facing'].map((t, i) => (
         <li key={t} className={`flex items-center gap-3 rounded-2xl px-4 py-3 ${i === 1 ? 'bg-orange-500 text-[#0b0d12]' : 'glass text-[var(--color-ivory)]'}`}>
-          <span className="font-mono text-xs">{String(i + 1).padStart(2, '0')}</span><span className="text-sm font-semibold">{t}</span>
+          <span className="text-sm font-semibold">{t}</span>
         </li>
       ))}
     </ol>

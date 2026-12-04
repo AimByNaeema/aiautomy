@@ -42,7 +42,7 @@ const CHAT_DEMOS: Record<string, { intro: string; scripts: Script[] }> = {
     scripts: [
       { prompt: 'What does AIAUTOMY build?', reply: 'AI agents, premium and 3D websites, business automation, AI marketing and video, AI SEO, lead generation systems, ecommerce solutions, dashboards and custom software.' },
       { prompt: 'How does a project start?', reply: 'Every project starts with discovery: we learn your goals, then define scope and architecture before design and engineering. You review and approve before anything launches.' },
-      { prompt: 'How much does a website cost?', reply: 'Business websites start from $1,800 and custom AI agents from $2,400. Larger or bespoke projects are quoted based on scope — the inquiry form is the fastest way to get an estimate.' },
+      { prompt: 'How much does a website cost?', reply: 'Business websites start from $499 and custom AI agents from $699. Larger or bespoke projects are quoted based on scope — the inquiry form is the fastest way to get an estimate.' },
     ],
   },
 };

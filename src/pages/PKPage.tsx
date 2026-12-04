@@ -62,19 +62,19 @@ export const PKPage: React.FC = () => {
   const howItWorks = [
     {
       id: 'discovery',
-      title: '1. Free Discovery Consultation',
+      title: 'Free Discovery Consultation',
       icon: CalendarCheck,
       text: 'Tell us about your business and where you lose time. We map what to automate first — and what to leave alone.',
     },
     {
       id: 'approval',
-      title: '2. Human Approval Built In',
+      title: 'Human Approval Built In',
       icon: ClipboardCheck,
       text: 'AI agents work within guardrails you define. Anything high-impact waits for a human sign-off before it happens.',
     },
     {
       id: 'ownership',
-      title: '3. You Own the Code & Data',
+      title: 'You Own the Code & Data',
       icon: Lock,
       text: 'Your business data stays private, and you own the code we build for you — no vendor lock-in, no rented black box.',
     },

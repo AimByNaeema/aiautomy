@@ -54,7 +54,6 @@ const chip = (on: boolean) =>
 const Step: React.FC<{ n: number; title: string; hint?: string; children: React.ReactNode }> = ({ n, title, hint, children }) => (
   <fieldset className="border-0 p-0">
     <legend className="mb-4 flex items-baseline gap-3">
-      <span className="font-mono text-xs text-orange-300">0{n}</span>
       <span className="font-display text-xl text-[var(--color-ivory)]">{title}</span>
       {hint && <span className="text-xs text-[var(--color-ivory-dim)]">{hint}</span>}
     </legend>
@@ -183,7 +182,7 @@ export const ProjectPlanner: React.FC = () => {
                               <li key={s}>
                                 <Link to={serviceHref(svc)} className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 transition-colors hover:border-orange-400/50 hover:bg-white/[0.07]">
                                   <span className="flex items-center gap-3">
-                                    <span className="font-mono text-[11px] text-orange-300">{String(i + 1).padStart(2, '0')}</span>
+                                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400/80" />
                                     <span className="text-sm text-[var(--color-ivory)]">{svc.title}</span>
                                   </span>
                                   <ArrowUpRight className="h-4 w-4 text-[var(--color-ivory-dim)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-300" />

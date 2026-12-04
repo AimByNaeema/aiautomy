@@ -15,6 +15,7 @@ import {
 } from '../components/home/HomeSections';
 
 import { CustomCursor } from '../components/ui/CustomCursor';
+import { OfferBanner } from '../components/ui/OfferBanner';
 import { SectionRail, type RailSection } from '../components/ui/SectionRail';
 
 const HOME_SECTIONS: RailSection[] = [
@@ -43,6 +44,7 @@ export const HomePage: React.FC = () => {
       <SectionRail sections={HOME_SECTIONS} />
       <div className="relative z-[1]" data-travel-root>
       <HeroSection />
+      <OfferBanner />
       <DisciplineStrip />
       <ServicesGrid headingOnly />
       <ServicesExplorer />

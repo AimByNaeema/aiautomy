@@ -138,7 +138,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
                         className="group flex items-start gap-3 rounded-2xl p-3 hover:bg-white/[0.04] focus:bg-white/[0.05]"
                         onFocus={() => setMegaOpen(true)}
                       >
-                        <span className="font-mono text-[11px] text-orange-400 pt-0.5">{s.number}</span>
                         <span>
                           <span className="block text-sm font-semibold text-[var(--color-ivory)] group-hover:text-white">{s.title}</span>
                           <span className="block text-xs text-[var(--color-ivory-dim)] mt-0.5 line-clamp-1">{s.tagline}</span>
@@ -203,7 +202,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   }`}
                 >
                   <span>
-                    <span className="font-mono text-[11px] text-[var(--color-ivory-dim)] mr-3 align-middle">{String(i + 1).padStart(2, '0')}</span>
                     {item.name}
                   </span>
                   <ArrowUpRight className="w-5 h-5 text-[var(--color-ivory-dim)]" />

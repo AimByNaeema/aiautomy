@@ -72,7 +72,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
   return (
     <div>
       <PageHero
-        eyebrow={`Service ${service.number} · ${service.group}`}
+        eyebrow={service.group}
         crumbs={[{ label: 'Services', href: '/services' }, { label: service.shortTitle }]}
         title={service.title}
         intro={service.intro}
@@ -111,7 +111,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
           <ul className="lg:col-span-8 grid sm:grid-cols-2 border-t border-l border-white/[0.06]">
             {service.capabilities.map((c, i) => (
               <Reveal as="li" key={c} delay={(i % 2) * 60} className="flex items-center gap-4 border-r border-b border-white/[0.06] px-5 py-5 hover:bg-white/[0.02] transition-colors">
-                <span className="font-mono text-[11px] text-orange-300/80 w-6">{String(i + 1).padStart(2, '0')}</span>
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400/80" />
                 <span className="text-[var(--color-ivory)]">{c}</span>
               </Reveal>
             ))}
@@ -147,8 +147,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
           <ol className="grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
             {PROCESS.map((p, i) => (
               <Reveal as="li" key={p.n} delay={i * 50} className="rounded-[22px] surface p-5">
-                <span className="font-mono text-xs text-orange-300">{p.n}</span>
-                <h3 className="mt-3 font-display text-xl text-[var(--color-ivory)]">{p.title}</h3>
+                <h3 className="font-display text-xl text-[var(--color-ivory)]">{p.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--color-ivory-dim)]">{p.text}</p>
               </Reveal>
             ))}

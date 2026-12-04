@@ -7,7 +7,7 @@ export interface RailSection {
 
 /**
  * Fixed progress rail on the right edge: one tick per section. The section in
- * view gets a longer orange tick and its number; hovering a tick shows the
+ * view gets a longer orange tick; hovering a tick shows the
  * section name, and clicking flies there (see travel below). Large screens only.
  */
 export const SectionRail: React.FC<{ sections: RailSection[] }> = ({ sections }) => {
@@ -105,7 +105,6 @@ export const SectionRail: React.FC<{ sections: RailSection[] }> = ({ sections })
                 aria-current={on ? 'true' : undefined}
                 className={`rail-item${on ? ' is-active' : ''}`}
               >
-                <span className="rail-num" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
                 <span className="rail-name" aria-hidden>{s.label}</span>
                 <span className="rail-tick" aria-hidden />
               </button>

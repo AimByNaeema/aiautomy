@@ -86,7 +86,7 @@ export const ProcessSection: React.FC<{ headingAs?: 'h1' | 'h2' }> = ({ headingA
           {PROCESS.map((p, i) => (
             <Reveal as="li" key={p.n} delay={i * 60} className="relative pl-20 md:pl-24 pb-10 last:pb-0">
               <span className={`absolute left-0 top-0 grid place-items-center h-14 w-14 md:h-16 md:w-16 rounded-2xl font-mono text-sm border ${i === 4 ? 'bg-orange-500 text-[#0b0d12] border-orange-400' : 'bg-[var(--color-graphite)] text-orange-300 border-white/10'}`}>
-                {p.n}
+                <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-current" />
               </span>
               <div className="rounded-[24px] surface p-6 md:p-7 transition-colors hover:border-white/15">
                 <h3 className="font-display text-2xl md:text-3xl text-[var(--color-ivory)]">{p.title}</h3>

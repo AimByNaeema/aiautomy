@@ -8,7 +8,8 @@ import * as THREE from 'three';
  * seconds, flying in from the distance with a fading tail. The background colour stays the site's dark ink.
  *
  * The mouse moves the "camera": near lights shift more than far ones, which
- * gives the 3D depth. Scrolling drifts the lights, and jumping between
+ * gives the 3D depth. Scrolling flies the camera forward through the white
+ * lights (they pass by and come back from the distance), and jumping between
  * sections from the side rail makes them rush past (forward or back). Rendered at reduced resolution (it is all
  * soft light, so nothing is lost) and paused while the tab is hidden.
  */
@@ -48,6 +49,11 @@ const FRAGMENT = /* glsl */ `
     float s = (core + halo) * pulse + streak * (0.25 + 1.4 * tw) + halo * 2.2 * tw;
     return vec3(1.0, 0.97, 0.92) * s / pos.z;
   }
+
+  // Scroll journey: as the page scrolls, the white lights travel toward the
+  // viewer and pass by, then come back from the distance (wrapping depth).
+  float travelZ(float z0) { return 0.75 + mod(z0 - 0.75 - uScroll * 0.8, 2.6); }
+  float travelFade(float z) { return smoothstep(0.75, 0.95, z) * smoothstep(3.35, 2.9, z); }
 
   // A shooting star: every few seconds one light flies corner to corner
   // across the page, from far away toward the viewer, with a fading tail.
@@ -93,10 +99,19 @@ const FRAGMENT = /* glsl */ `
     col += glow(uv, vec3(0.5 + 0.18 * sin(t * 0.13), 0.0 + 0.12 * cos(t * 0.17) + sin(s * 0.8) * 0.1, 1.1), vec3(0.25, 0.45, 1.0) * 0.06, 0.35);
     col += glow(uv, vec3(-0.35 + 0.2 * sin(t * 0.07), 0.35 + 0.1 * cos(t * 0.09), 2.4), vec3(0.3, 0.5, 1.0) * 0.06, 0.8);
 
-    // White lights at different depths
-    col += flare(uv, vec3(0.42 + 0.05 * sin(t * 0.2), 0.36 + 0.04 * cos(t * 0.23) + sin(s * 0.6) * 0.08, 1.0), 0.0);
-    col += flare(uv, vec3(-0.9 + 0.06 * cos(t * 0.15), 0.42, 1.9), 2.1) * 0.6;
-    col += flare(uv, vec3(0.95, -0.42 + 0.05 * sin(t * 0.18), 1.5), 4.3) * 0.5;
+    // White lights at different depths; scrolling flies you through them
+    float z1 = travelZ(1.0), z2 = travelZ(1.9), z3 = travelZ(1.5);
+    col += flare(uv, vec3(0.42 + 0.05 * sin(t * 0.2), 0.36 + 0.04 * cos(t * 0.23), z1), 0.0) * travelFade(z1);
+    col += flare(uv, vec3(-0.9 + 0.06 * cos(t * 0.15), 0.42, z2), 2.1) * 0.6 * travelFade(z2);
+    col += flare(uv, vec3(0.95, -0.42 + 0.05 * sin(t * 0.18), z3), 4.3) * 0.5 * travelFade(z3);
+
+    // A few small blue-white lights that pass by while scrolling
+    for (int i = 0; i < 5; i++) {
+      float fi = float(i);
+      float zi = travelZ(0.9 + fi * 0.52);
+      vec2 xy = vec2(sin(fi * 2.4 + 0.7) * 0.85, cos(fi * 1.7 + 0.3) * 0.45);
+      col += glow(uv, vec3(xy, zi), vec3(0.6, 0.75, 1.0) * 0.22 * travelFade(zi), 0.05);
+    }
 
     col += comet(uv);
 

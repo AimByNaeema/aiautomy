@@ -86,8 +86,8 @@ export const COUNTRIES = [
 // Pricing & engagement models
 //
 // `price` is shown verbatim. Only use a figure that is confirmed for the
-// business. The three "Starting from" figures below are carried over from
-// the previously published /pricing page.
+// business. The three "Starting from" figures below were set by the owner on
+// 4 Dec 2026 (lowered to win first clients).
 // ---------------------------------------------------------------------------
 
 export interface PricingModel {
@@ -108,7 +108,7 @@ export const PRICING_MODELS: PricingModel[] = [
     id: 'starter',
     name: 'Starter Projects',
     label: 'Launch',
-    price: 'From $1,800',
+    price: 'From $499',
     priceNote: 'Business websites · typically 2–3 weeks',
     description: 'A focused, fast, professionally designed website or landing page that explains your offer and captures enquiries.',
     includes: ['Custom responsive design', 'SEO-ready structure & metadata', 'Inquiry form with lead capture', 'Deployment, domain & SSL setup', '14 days post-launch support'],
@@ -119,7 +119,7 @@ export const PRICING_MODELS: PricingModel[] = [
     id: 'business',
     name: 'Business Solutions',
     label: 'Most requested',
-    price: 'From $2,400',
+    price: 'From $699',
     priceNote: 'Custom AI agent · typically 2–4 weeks',
     description: 'A custom AI assistant grounded in your business knowledge, with human approval controls and an admin view.',
     includes: ['Knowledge setup from your documents', 'Tone & behaviour calibration', 'Human approval gates', 'Website or tool integration', 'Testing & launch support'],
@@ -131,7 +131,7 @@ export const PRICING_MODELS: PricingModel[] = [
     id: 'advanced',
     name: 'Advanced AI Systems',
     label: 'Scale',
-    price: 'From $3,800',
+    price: 'From $1,299',
     priceNote: 'Website + AI + automation · typically 4–6 weeks',
     description: 'A connected system — premium website, AI agent and automated workflows working together.',
     includes: ['Premium website or web app', 'AI agent integration', 'Workflow & CRM automation', 'Admin dashboard', 'Priority launch support'],
@@ -170,6 +170,24 @@ export const PRICING_MODELS: PricingModel[] = [
     cta: 'Ask about maintenance',
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Current offer — set by the owner on 4 Dec 2026. Shown on the home and
+// pricing pages until `endsAt`, then hidden automatically.
+// ---------------------------------------------------------------------------
+
+export const OFFER = {
+  id: 'free-ai-demo',
+  eyebrow: 'Limited offer',
+  title: 'Free AI chatbot demo',
+  text: 'Tell us about your business and we will build a short demo of an AI chatbot for it, free, so you can see it working before you decide to buy.',
+  endsLabel: 'Offer ends 31 January 2027',
+  endsAt: '2027-01-31T23:59:59+05:00',
+  cta: 'Claim your free demo',
+  href: `/contact?services=ai-agents&brief=${encodeURIComponent('I would like the free AI chatbot demo for my business. ')}`,
+};
+
+export const offerIsLive = (now: Date = new Date()) => now.getTime() <= new Date(OFFER.endsAt).getTime();
 
 // ---------------------------------------------------------------------------
 // Industries — these are solution examples, not claims of past deployments.

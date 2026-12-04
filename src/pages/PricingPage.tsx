@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ClipboardList, MessagesSquare, FileCheck2 } from 'lucide-react';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { PageHero } from '../components/ui/PageHero';
+import { OfferBanner } from '../components/ui/OfferBanner';
 import { Reveal, SectionHeading } from '../components/ui/Reveal';
 import { PricingModels, FaqSection, FinalCta } from '../components/home/HomeSections';
 
@@ -24,6 +25,7 @@ export const PricingPage: React.FC = () => {
       >
         <Link to="/contact" className="btn-primary">Get a scoped estimate <ArrowRight className="w-4 h-4" /></Link>
       </PageHero>
+      <OfferBanner />
       <PricingModels />
       <section aria-labelledby="scoping-title" className="py-24 border-t border-white/[0.06]">
         <div className="container-x">
@@ -36,8 +38,7 @@ export const PricingPage: React.FC = () => {
             ].map(({ icon: Icon, t, d }, i) => (
               <Reveal key={t} delay={i * 80} className="rounded-[24px] surface p-7">
                 <Icon className="w-6 h-6 text-orange-400" />
-                <p className="mt-6 font-mono text-xs text-orange-300">0{i + 1}</p>
-                <h3 className="mt-2 font-display text-2xl text-[var(--color-ivory)]">{t}</h3>
+                <h3 className="mt-6 font-display text-2xl text-[var(--color-ivory)]">{t}</h3>
                 <p className="mt-2 text-sm text-[var(--color-ivory-dim)] leading-relaxed">{d}</p>
               </Reveal>
             ))}
