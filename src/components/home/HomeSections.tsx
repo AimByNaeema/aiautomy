@@ -45,7 +45,7 @@ export const IndustriesSection: React.FC = () => (
           <CardVideo
             src="/videos/industries-montage.mp4"
             poster="/videos/industries-montage.webp"
-            label="Montage of businesses we design for: a clothing store, a property viewing, a busy restaurant, a clinic, a classroom, a contract signing and a grocery shop"
+            label="Montage of businesses we design for: a clothing store, a team reviewing a sales dashboard, a busy restaurant, a clinic, a classroom, a contract signing and a grocery shop"
             className="absolute inset-0 h-full w-full"
           />
         </div>
@@ -150,7 +150,7 @@ export const PricingModels: React.FC<{ headingAs?: 'h1' | 'h2'; compact?: boolea
           eyebrow="Pricing & engagement"
           align="center"
           title={<span id="pricing-title">Clear starting points. <span className="serif-accent text-orange-400">Honest scoping.</span></span>}
-          intro="Published figures are starting points for typical projects. Everything else is quoted after we understand your scope — no surprises."
+          intro="Launch pricing: these published figures are starting points for typical projects. Everything else is quoted after we understand your scope — no surprises."
           className="mb-14"
         />
         <div className={`grid md:grid-cols-2 ${compact ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-4`}>
@@ -163,6 +163,9 @@ export const PricingModels: React.FC<{ headingAs?: 'h1' | 'h2'; compact?: boolea
                 </div>
                 <h3 className="mt-4 font-display text-2xl text-[var(--color-ivory)]">{m.name}</h3>
                 <p className="mt-5 font-display text-4xl text-[var(--color-ivory)]">{m.price}</p>
+                {m.price.startsWith('From') && (
+                  <p className="mt-2 inline-flex w-fit rounded-full border border-orange-400/30 bg-orange-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-orange-300">Launch price</p>
+                )}
                 <p className="mt-1 text-xs text-[var(--color-ivory-dim)] flex items-center gap-1.5"><Clock3 className="w-3.5 h-3.5" />{m.priceNote}</p>
                 <p className="mt-5 text-sm text-[var(--color-ivory-dim)] leading-relaxed">{m.description}</p>
                 <ul className="mt-6 space-y-2.5 mb-8">

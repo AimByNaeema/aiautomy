@@ -203,7 +203,7 @@ export const ProjectPlanner: React.FC = () => {
                         )}
                       </div>
                       <div className="flex flex-col rounded-2xl border border-orange-400/25 bg-gradient-to-b from-orange-500/[0.10] to-transparent p-5">
-                        <p className="text-xs font-mono uppercase tracking-wider text-[var(--color-ivory-dim)]">Starting point</p>
+                        <p className="text-xs font-mono uppercase tracking-wider text-[var(--color-ivory-dim)]">{plan.model?.price.startsWith('From') ? 'Launch price · starting point' : 'Starting point'}</p>
                         {plan.model ? (
                           <>
                             <p className="mt-2 font-display text-4xl text-white">{plan.model.price}</p>

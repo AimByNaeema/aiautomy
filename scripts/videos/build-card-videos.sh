@@ -24,7 +24,7 @@ CLIPS=(
   "projects-pulse      4809   2   business-people-at-work-meeting-4809"
   "service-web         4938   0   hands-of-a-girl-working-on-a-computer-4938"
   "service-ai-agents   20961  0   robot-with-moving-eyes-20961"
-  "service-automation  47257  2   robot-working-in-a-production-line-47257"
+  "service-automation  4844   1   woman-working-on-her-laptop-in-an-office-4844"
   "service-marketing   46680  1   brainstorming-over-the-meeting-table-46680"
   "service-video       34470  2   young-man-preparing-a-film-set-34470"
   "service-seo         42664  0   professional-woman-working-in-an-office-42664"
@@ -117,7 +117,7 @@ build_montage explorer-montage "${MONTAGE[@]}"
 # Industries section: one montage across sectors (none used elsewhere on home).
 build_montage industries-montage \
   "15901 1 null" \
-  "13126 3 null" \
+  "46675 1 null" \
   "4043  3 eq=gamma=1.3:brightness=0.03" \
   "17469 4 null" \
   "48166 2 null" \
@@ -140,7 +140,7 @@ PAGE_CLIPS=(
   "page-services            33407 2  0.45 null"
   "page-web-3d-development  799   1  0.45 eq=contrast=1.12:gamma=0.88:saturation=1.1"
   "page-ai-agents           8811  1  0.30 null"
-  "page-business-automation 47266 2  0.50 eq=gamma=1.25:brightness=0.03"
+  "page-business-automation 5506  1  0.50 null"
   "page-ai-marketing        48713 1  0.45 eq=gamma=1.1"
   "page-ai-video            5870  1  0.50 null"
   "page-ai-seo              4713  2  0.50 eq=gamma=1.1"
@@ -164,7 +164,7 @@ PAGE_CLIPS=(
   "page-pk                  9776  2  0.50 null"
   "showcase-web-3d-development  13231 2  0.40 eq=gamma=1.3:brightness=0.03"
   "showcase-ai-agents           8797  2  0.45 null"
-  "showcase-business-automation 45848 2  0.40 eq=gamma=1.25:brightness=0.03"
+  "showcase-business-automation 41642 1  0.45 eq=gamma=1.15:brightness=0.02"
   "showcase-ai-marketing        4916  2  0.45 eq=gamma=1.25:brightness=0.03"
   "showcase-ai-video            50610 0  0.50 eq=gamma=1.3:brightness=0.03"
   "showcase-ai-seo              41204 2  0.50 null"

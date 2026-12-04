@@ -41,9 +41,11 @@ export default function ChatWidget() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Defaults to Gemini: this deployment is configured with GEMINI_API_KEY
-  // (visitors can still switch to Claude if ANTHROPIC_API_KEY is later added).
-  const [provider, setProvider] = useState<Provider>('gemini');
+  // The provider is chosen by the business, not the visitor: this deployment
+  // is configured with GEMINI_API_KEY. The old Claude/Gemini switch was
+  // removed from the header because it looked technical to clients; to use
+  // Claude instead, change this one value once ANTHROPIC_API_KEY is set.
+  const provider: Provider = 'gemini';
   const [services, setServices] = useState<ServiceRecord[]>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const sessionIdRef = useRef<string>(makeSessionId());
@@ -139,43 +141,6 @@ export default function ChatWidget() {
               <div style={{ color: '#9aa3b2', fontSize: 12 }}>AI Assistant</div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              {/* Claude / Gemini switch */}
-              <div
-                role="tablist"
-                aria-label="AI provider"
-                style={{
-                  display: 'flex',
-                  background: 'rgba(255,255,255,0.06)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  borderRadius: 999,
-                  padding: 2,
-                  gap: 2,
-                }}
-              >
-                {(['claude', 'gemini'] as Provider[]).map((p) => (
-                  <button
-                    key={p}
-                    role="tab"
-                    aria-selected={provider === p}
-                    onClick={() => setProvider(p)}
-                    title={p === 'claude' ? 'Anthropic Claude' : 'Google Gemini'}
-                    style={{
-                      border: 'none',
-                      borderRadius: 999,
-                      padding: '4px 10px',
-                      fontSize: 11,
-                      fontWeight: 600,
-                      textTransform: 'capitalize',
-                      cursor: 'pointer',
-                      background: provider === p ? '#F97316' : 'transparent',
-                      color: provider === p ? '#0B132B' : '#9aa3b2',
-                      transition: 'all 0.15s ease',
-                    }}
-                  >
-                    {p}
-                  </button>
-                ))}
-              </div>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close chat"

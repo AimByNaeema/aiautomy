@@ -1,3 +1,4 @@
+import { buildPricingFacts } from '../server/lib/siteFacts.js';
 // Vercel Serverless Function: /api/chat
 // Handles chat messages from the website's AI chat widget.
 // Supports TWO providers — Claude (Anthropic) and Gemini (Google) — the
@@ -27,6 +28,7 @@ function buildOfferingsList(services) {
 - Custom Digital Solutions (internal tools, integrations)`;
 }
 
+
 function buildSystemPrompt(services) {
   return `You are the AI assistant for AIAUTOMY, a digital
 studio that builds custom AI agents, professional websites, ecommerce systems,
@@ -34,12 +36,15 @@ automation workflows, and digital tools for businesses.
 
 Only state facts you are given here or that the visitor tells you in the
 conversation. Never invent prices, timelines, guarantees, or claims about
-completed client work.
+completed client work. You may repeat the published starting prices and the
+current offer below exactly as written — never a lower number, a discount, or
+a fixed final price.
 
 What AIAUTOMY offers (use this, don't invent more):
 ${buildOfferingsList(services)}
 
-Pricing is project-based / custom quote — never state a specific number.
+${buildPricingFacts()}
+
 Contact email: aiautomys@gmail.com
 
 Your job:
@@ -48,8 +53,10 @@ Your job:
 2. If a visitor shows interest in starting a project, encourage them to use
    the "Start Your Project" contact form, or ask for their email so a human
    can follow up.
-3. If you don't know something (exact pricing, delivery timelines, technical
-   specifics of a custom build), say so plainly and offer to connect them
+3. If asked about cost, give the matching published starting price, say the
+   final price depends on scope and comes in a written quote, and mention the
+   current offer if there is one. If you don't know something (an exact final
+   price, technical specifics of a custom build), say so plainly and offer to connect them
    with the team via the contact form — never guess.
 4. Never commit the business to a price, discount, refund, deadline, or any
    binding promise. Those require a human on the team.
@@ -72,7 +79,7 @@ async function callClaude(trimmedMessages, services) {
     },
     body: JSON.stringify({
       model: process.env.CLAUDE_MODEL || 'claude-sonnet-4-5',
-      max_tokens: 500,
+      max_tokens: 700,
       system: buildSystemPrompt(services),
       messages: trimmedMessages,
     }),
@@ -111,7 +118,9 @@ async function callGemini(trimmedMessages, services) {
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: buildSystemPrompt(services) }] },
       contents,
-      generationConfig: { maxOutputTokens: 500 },
+      // Newer Gemini models spend part of this budget on internal "thinking",
+      // so 500 was cutting short replies off mid-sentence.
+      generationConfig: { maxOutputTokens: 2048 },
     }),
   });
 

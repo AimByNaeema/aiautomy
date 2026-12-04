@@ -132,7 +132,7 @@ export const HeroSection: React.FC = () => {
             <span className="serif-accent text-orange-400"><Words text="needs next." start={5} /></span>
           </h1>
           <p className="mt-7 max-w-xl text-lg md:text-xl leading-relaxed text-[var(--color-ivory-dim)]">
-            We engineer intelligent AI solutions, premium websites, automation systems and digital experiences that help businesses operate smarter and grow faster.
+            For Shopify and Etsy store owners: AI chatbots that answer your shoppers 24/7 and product SEO that helps your listings get found. We also build premium websites and automation for any business.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-3">
             <Link to="/contact" className="btn-primary" id="hero-cta-start">
@@ -144,7 +144,7 @@ export const HeroSection: React.FC = () => {
           </div>
           <dl className="mt-12 grid grid-cols-3 max-w-lg gap-6 border-t hairline pt-6">
             {[
-              ['10', 'Service disciplines'],
+              ['Stores', 'Shopify & Etsy focus'],
               ['Worldwide', 'Remote-first delivery'],
               ['Human', 'Oversight on every AI system'],
             ].map(([v, l]) => (

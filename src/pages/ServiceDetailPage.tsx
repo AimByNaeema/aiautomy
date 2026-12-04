@@ -17,7 +17,7 @@ import { SITE } from '../data/site';
 const SERVICE_SHOWCASE_LABEL: Record<string, string> = {
   'web-3d-development': 'A team planning a website with sticky notes on a glass wall',
   'ai-agents': 'Someone using a futuristic assistant interface at home',
-  'business-automation': 'A forklift moving stock through a warehouse',
+  'business-automation': 'A developer building software on two screens of code',
   'ai-marketing': 'A marketer reviewing social media on a laptop',
   'ai-video': 'Colour grading footage in video editing software',
   'ai-seo': 'Browsing websites on a tablet with a stylus',
@@ -30,7 +30,7 @@ const SERVICE_SHOWCASE_LABEL: Record<string, string> = {
 const SERVICE_PAGE_VIDEO_LABEL: Record<string, string> = {
   'web-3d-development': 'A designer creating a website layout on a drawing tablet',
   'ai-agents': 'A humanoid robot greeting visitors',
-  'business-automation': 'An automated machine assembling circuit boards',
+  'business-automation': 'A team walking into a meeting room with a live dashboard on screen',
   'ai-marketing': 'A marketing team planning a campaign together',
   'ai-video': 'A video editor cutting footage on a desktop computer',
   'ai-seo': 'Someone researching websites on a laptop',

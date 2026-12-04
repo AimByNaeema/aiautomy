@@ -180,9 +180,9 @@ export const ContactPage: React.FC = () => {
               <Clock3 className="w-5 h-5 text-orange-400" />
               <p className="mt-4 font-semibold text-[var(--color-ivory)]">What happens next</p>
               <ol className="mt-3 space-y-2 text-sm text-[var(--color-ivory-dim)]">
-                <li className="flex gap-2"><span className="font-mono text-orange-300">01</span>We review your request</li>
-                <li className="flex gap-2"><span className="font-mono text-orange-300">02</span>We reply with questions or a call invite</li>
-                <li className="flex gap-2"><span className="font-mono text-orange-300">03</span>You receive a written proposal</li>
+                <li className="flex items-center gap-2"><span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400/80" />We review your request</li>
+                <li className="flex items-center gap-2"><span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400/80" />We reply with questions or a call invite</li>
+                <li className="flex items-center gap-2"><span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400/80" />You receive a written proposal</li>
               </ol>
             </div>
             <p className="flex items-start gap-2 text-xs text-[var(--color-ivory-dim)] px-2"><Lock className="w-3.5 h-3.5 mt-0.5 shrink-0" />Your details are sent securely and used only to respond to your inquiry. See our <Link to="/privacy" className="underline underline-offset-2 hover:text-white">Privacy Policy</Link>.</p>

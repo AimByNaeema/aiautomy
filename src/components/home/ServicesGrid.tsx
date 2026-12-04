@@ -15,7 +15,7 @@ const v = (name: string, label: string) => ({ src: `/videos/${name}.mp4`, poster
 const SERVICE_VIDEO: Partial<Record<string, { src: string; poster: string; label: string }>> = {
   'web-3d-development': v('service-web', 'A web designer typing on a laptop at a bright wooden desk'),
   'ai-agents': v('service-ai-agents', 'A humanoid robot turning its head and moving its eyes'),
-  'business-automation': v('service-automation', 'A robotic arm working on a bright factory line'),
+  'business-automation': v('service-automation', 'A woman smiling as she finishes her work on a laptop in an office'),
   'ai-marketing': v('service-marketing', 'A team brainstorming a campaign around a meeting table'),
   'ai-video': v('service-video', 'A creator setting up a camera and lights for a video shoot'),
   'ai-seo': v('service-seo', 'A marketer reviewing website analytics on a laptop'),
@@ -39,7 +39,7 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
       <Link
         to={serviceHref(service)}
         {...tilt}
-        className={`tilt-card group relative flex h-full flex-col overflow-hidden rounded-[28px] surface bg-gradient-to-b ${tintBg[service.tint]} to-transparent p-6 md:p-7 hover:border-white/20 hover:shadow-[0_40px_80px_-40px_rgba(255,107,31,0.45)]`}
+        className={`tilt-card group relative flex h-full flex-col overflow-hidden rounded-[28px] surface bg-gradient-to-b ${tintBg[service.tint]} to-transparent ${headingOnly ? 'p-3 sm:p-6' : 'p-6'} md:p-7 hover:border-white/20 hover:shadow-[0_40px_80px_-40px_rgba(255,107,31,0.45)]`}
         aria-label={`${service.title} — view service details`}
       >
         <TiltLayers />
@@ -51,7 +51,7 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
 {imageVariant === 'photo' && SERVICE_VIDEO[service.slug] ? (
         <CardVideo
           {...SERVICE_VIDEO[service.slug]!}
-          className={`relative z-[2] ${headingOnly ? 'mb-5' : 'my-5'} rounded-2xl border border-white/[0.06] ${large ? 'aspect-[16/8]' : 'aspect-[16/10]'}`}
+          className={`relative z-[2] ${headingOnly ? 'mb-3 sm:mb-5' : 'my-5'} rounded-2xl border border-white/[0.06] ${large ? 'aspect-[16/8]' : 'aspect-[16/10]'}`}
         />
       ) : imageVariant !== 'none' && (
         <RenderImage
@@ -62,7 +62,7 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
           sizes={large ? '(min-width: 1024px) 45vw, (min-width: 768px) 90vw, 100vw' : '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw'}
         />
         )}
-        <h3 className="relative z-[2] font-display text-2xl leading-tight text-[var(--color-ivory)]">{service.title}</h3>
+        <h3 className={`relative z-[2] font-display ${headingOnly ? 'text-[15px] sm:text-2xl' : 'text-2xl'} leading-tight text-[var(--color-ivory)]`}>{service.title}</h3>
         {!headingOnly && (<>
         <p className="relative z-[2] mt-3 text-sm leading-relaxed text-[var(--color-ivory-dim)]">{service.summary}</p>
         <ul className="relative z-[2] mt-5 flex flex-wrap gap-1.5" aria-label="Key capabilities">
@@ -100,7 +100,7 @@ export const ServicesGrid: React.FC<{ showHeading?: boolean; imageVariant?: 'pho
           </Reveal>
         </div>
       )}
-      <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-5">
+      <div className={`grid ${headingOnly ? 'grid-cols-2 gap-3 sm:gap-4' : 'gap-4'} md:grid-cols-2 lg:grid-cols-6 md:gap-5`}>
         {SERVICES.map((s, i) => (
           <ServiceCard key={s.slug} service={s} large={i < 2 || i >= 8} index={i} imageVariant={imageVariant} headingOnly={headingOnly} />
         ))}
