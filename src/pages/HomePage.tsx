@@ -14,7 +14,6 @@ import {
   FinalCta,
 } from '../components/home/HomeSections';
 
-import { CustomCursor } from '../components/ui/CustomCursor';
 import { OfferBanner } from '../components/ui/OfferBanner';
 import { SectionRail, type RailSection } from '../components/ui/SectionRail';
 
@@ -40,7 +39,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      <CustomCursor />
       <SectionRail sections={HOME_SECTIONS} />
       <div className="relative z-[1]" data-travel-root>
       <HeroSection />

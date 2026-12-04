@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const INTERACTIVE = 'a, button, [role="button"], summary, label, select, [data-cursor="link"]';
 const TEXT = 'input, textarea, [contenteditable="true"]';
@@ -8,6 +9,7 @@ const TEXT = 'input, textarea, [contenteditable="true"]';
  * ring that follows it with a soft delay. Over links and buttons the ring
  * grows and turns orange; over text fields the normal text cursor returns.
  *
+ * Used on every public page (mounted once in App; off in the admin console).
  * Mouse and trackpad only. Touch screens and visitors who prefer reduced
  * motion keep the normal cursor. Positions are written straight to the DOM
  * (no React re-renders), and the animation frame stops once the ring has
@@ -15,10 +17,11 @@ const TEXT = 'input, textarea, [contenteditable="true"]';
  */
 export const CustomCursor: React.FC = () => {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const admin = useLocation().pathname.startsWith('/admin');
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || admin) return;
     const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!mouse || reduced) return;
@@ -77,9 +80,11 @@ export const CustomCursor: React.FC = () => {
       window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', onUp);
       html.classList.remove('has-custom-cursor');
+      root.dataset.visible = 'false';
     };
-  }, []);
+  }, [admin]);
 
+  if (admin) return null;
   return (
     <div ref={rootRef} aria-hidden className="custom-cursor" data-visible="false">
       <span className="cc-ring"><span className="cc-ring-shape" /></span>

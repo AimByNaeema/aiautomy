@@ -361,7 +361,7 @@
 ::-webkit-scrollbar-thumb { background: #1f2738; border-radius: 6px; border: 2px solid #05070c; }
 ::-webkit-scrollbar-thumb:hover { background: #2c364b; }
 
-/* Custom cursor (home page, mouse only — see components/ui/CustomCursor.tsx) */
+/* Custom cursor (all public pages, mouse only — see components/ui/CustomCursor.tsx) */
 html.has-custom-cursor,
 html.has-custom-cursor * { cursor: none !important; }
 html.has-custom-cursor input,
