@@ -43,6 +43,24 @@ async function main() {
         console.log(`[migrate] Seeded initial password for ${result.rowCount} admin account(s).`);
       }
     }
+
+    // One-off admin password reset, used only when an admin has lost their
+    // password. Set ADMIN_RESET_EMAIL + ADMIN_RESET_PASSWORD_HASH (bcrypt)
+    // as Railway variables, deploy once, then delete both variables so later
+    // deploys never overwrite a password again.
+    const resetEmail = (process.env.ADMIN_RESET_EMAIL || '').trim().toLowerCase();
+    const resetHash = process.env.ADMIN_RESET_PASSWORD_HASH;
+    if (resetEmail && resetHash) {
+      const result = await pool.query(
+        `UPDATE admins SET password_hash = $1 WHERE email = $2 RETURNING email`,
+        [resetHash, resetEmail]
+      );
+      console.log(
+        result.rowCount > 0
+          ? '[migrate] Admin password reset applied. Remove ADMIN_RESET_* variables now.'
+          : '[migrate] ADMIN_RESET_EMAIL did not match an admin; nothing reset.'
+      );
+    }
   } catch (err) {
     console.error('[migrate] Failed to apply schema:', err);
     process.exit(1);
