@@ -57,7 +57,7 @@ export const AboutPage: React.FC = () => {
         intro={`AIAUTOMY is an AI and digital studio founded by ${SITE.founder}. We build AI agents, websites, automation and growth systems for businesses — and we run the same kind of tools in our own business first.`}
       />
 
-      <section aria-labelledby="story-title" className="py-24 border-t border-white/[0.06]">
+      <section aria-labelledby="story-title" className="py-14 md:py-20 border-t border-white/[0.06]">
         <div className="container-x grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
             <SectionHeading eyebrow="Our story" title={<span id="story-title">Built by someone who <span className="serif-accent text-orange-400">runs online businesses.</span></span>} />
@@ -76,7 +76,7 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <section aria-labelledby="facts-title" className="py-24 border-t border-white/[0.06]">
+      <section aria-labelledby="facts-title" className="py-14 md:py-20 border-t border-white/[0.06]">
         <div className="container-x">
           <SectionHeading eyebrow="Company details" title={<span id="facts-title">Who you are <span className="serif-accent text-orange-400">working with.</span></span>} className="mb-12" />
           <div className="grid sm:grid-cols-2 gap-4">
@@ -105,7 +105,7 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <section aria-labelledby="values-title" className="py-24 border-t border-white/[0.06]">
+      <section aria-labelledby="values-title" className="py-14 md:py-20 border-t border-white/[0.06]">
         <div className="container-x">
           <SectionHeading eyebrow="How we work" title={<span id="values-title">What you can <span className="serif-accent text-orange-400">expect from us.</span></span>} className="mb-12" />
           <div className="grid md:grid-cols-3 gap-4">

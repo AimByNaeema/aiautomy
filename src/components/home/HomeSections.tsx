@@ -28,7 +28,7 @@ export const DisciplineStrip: React.FC = () => {
 
 /* ------------------------------------------------------------------ */
 export const IndustriesSection: React.FC = () => (
-  <section id="industries" aria-labelledby="industries-title" className="py-24 md:py-32 border-t border-white/[0.06]">
+  <section id="industries" aria-labelledby="industries-title" className="py-14 md:py-20 border-t border-white/[0.06]">
     <div className="container-x">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
         <SectionHeading
@@ -65,7 +65,7 @@ export const PROCESS = [
 ];
 
 export const ProcessSection: React.FC<{ headingAs?: 'h1' | 'h2' }> = ({ headingAs = 'h2' }) => (
-  <section id="process" aria-labelledby="process-title" className="relative py-24 md:py-32 border-t border-white/[0.06] overflow-hidden">
+  <section id="process" aria-labelledby="process-title" className="relative py-14 md:py-20 border-t border-white/[0.06] overflow-hidden">
     <div className="container-x">
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
@@ -116,7 +116,7 @@ const WHY = [
 ];
 
 export const WhySection: React.FC = () => (
-  <section id="why" aria-labelledby="why-title" className="py-24 md:py-32 border-t border-white/[0.06]">
+  <section id="why" aria-labelledby="why-title" className="py-14 md:py-20 border-t border-white/[0.06]">
     <div className="container-x">
       <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
         <div className="lg:col-span-7">
@@ -143,7 +143,7 @@ export const WhySection: React.FC = () => (
 export const PricingModels: React.FC<{ headingAs?: 'h1' | 'h2'; compact?: boolean }> = ({ headingAs = 'h2', compact = false }) => {
   const models = compact ? PRICING_MODELS.slice(0, 4) : PRICING_MODELS;
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="py-24 md:py-32 border-t border-white/[0.06]">
+    <section id="pricing" aria-labelledby="pricing-title" className="py-14 md:py-20 border-t border-white/[0.06]">
       <div className="container-x">
         <SectionHeading
           as={headingAs}
@@ -206,7 +206,7 @@ export const FAQS = [
 export const FaqSection: React.FC<{ hideHeading?: boolean }> = ({ hideHeading = false }) => {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" aria-labelledby={hideHeading ? undefined : 'faq-title'} aria-label={hideHeading ? 'Frequently asked questions' : undefined} className={`${hideHeading ? 'pt-12 pb-24 md:pb-32' : 'py-24 md:py-32'} border-t border-white/[0.06]`}>
+    <section id="faq" aria-labelledby={hideHeading ? undefined : 'faq-title'} aria-label={hideHeading ? 'Frequently asked questions' : undefined} className={`${hideHeading ? 'pt-12 pb-24 md:pb-32' : 'py-14 md:py-20'} border-t border-white/[0.06]`}>
       <div className="container-x grid lg:grid-cols-12 gap-10">
         <div className={hideHeading ? 'hidden' : 'lg:col-span-4'}>
           <SectionHeading eyebrow="FAQ" title={<span id="faq-title">Questions, <span className="serif-accent text-orange-400">answered.</span></span>} intro={<>Something else on your mind? Email <a className="text-orange-300 underline underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</>} />
@@ -267,7 +267,7 @@ const CtaGlobe: React.FC = () => {
 };
 
 export const FinalCta: React.FC<{ title?: React.ReactNode; text?: string }> = ({ title, text }) => (
-  <section id="start" aria-labelledby="final-cta-title" className="py-20 md:py-28">
+  <section id="start" aria-labelledby="final-cta-title" className="py-14 md:py-20">
     <div className="container-x">
       <Reveal>
         <div className="relative overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-br from-[var(--color-midnight)] via-[#0a0f1e] to-[var(--color-ink)] px-6 pt-16 pb-48 md:px-16 md:pt-24 md:pb-72 text-center">

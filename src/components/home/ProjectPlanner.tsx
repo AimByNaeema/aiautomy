@@ -107,7 +107,7 @@ export const ProjectPlanner: React.FC = () => {
   const showJump = plan.ready && inSection && !resultVisible;
 
   return (
-    <section ref={sectionRef} id="planner" aria-labelledby="planner-title" className="relative py-24 md:py-32">
+    <section ref={sectionRef} id="planner" aria-labelledby="planner-title" className="relative py-14 md:py-20">
       <div className="container-x relative">
         <SectionHeading
           eyebrow="Project planner"

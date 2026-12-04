@@ -23,7 +23,7 @@ export const HowItWorksPage: React.FC = () => {
       />
       <ProcessSection />
 
-      <section id="human-approval" aria-labelledby="approval-title" className="py-24 border-t border-white/[0.06] scroll-mt-24">
+      <section id="human-approval" aria-labelledby="approval-title" className="py-14 md:py-20 border-t border-white/[0.06] scroll-mt-24">
         <div className="container-x grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
             <SectionHeading eyebrow="Human approval" title={<span id="approval-title">AI that knows when to <span className="serif-accent text-orange-400">ask.</span></span>} intro="We define which actions an AI system may take on its own and which always need a person. Refunds, outbound messages, bookings above a threshold or anything sensitive can be routed for approval." />
@@ -46,7 +46,7 @@ export const HowItWorksPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="security" aria-labelledby="security-title" className="py-24 border-t border-white/[0.06] scroll-mt-24">
+      <section id="security" aria-labelledby="security-title" className="py-14 md:py-20 border-t border-white/[0.06] scroll-mt-24">
         <div className="container-x">
           <SectionHeading eyebrow="Security & data" title={<span id="security-title">Secure by <span className="serif-accent text-orange-400">default.</span></span>} className="mb-12" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

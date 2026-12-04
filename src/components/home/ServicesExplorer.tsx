@@ -4,7 +4,7 @@ import { CardVideo } from '../ui/CardVideo';
 
 /** Full-width studio montage: every discipline in one looping film. */
 export const ServicesExplorer: React.FC = () => (
-  <section id="explorer" aria-labelledby="explorer-title" className="relative py-24 md:py-32 border-y border-white/[0.06] bg-gradient-to-b from-[var(--color-midnight)]/40 via-transparent to-transparent">
+  <section id="explorer" aria-labelledby="explorer-title" className="relative py-14 md:py-20 border-y border-white/[0.06] bg-gradient-to-b from-[var(--color-midnight)]/40 via-transparent to-transparent">
     <div className="container-x">
       <SectionHeading
         eyebrow="Inside the studio"

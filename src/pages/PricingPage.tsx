@@ -27,7 +27,7 @@ export const PricingPage: React.FC = () => {
       </PageHero>
       <OfferBanner />
       <PricingModels />
-      <section aria-labelledby="scoping-title" className="py-24 border-t border-white/[0.06]">
+      <section aria-labelledby="scoping-title" className="py-14 md:py-20 border-t border-white/[0.06]">
         <div className="container-x">
           <SectionHeading eyebrow="How scoping works" title={<span id="scoping-title">From enquiry to <span className="serif-accent text-orange-400">clear proposal.</span></span>} className="mb-12" />
           <div className="grid md:grid-cols-3 gap-4">

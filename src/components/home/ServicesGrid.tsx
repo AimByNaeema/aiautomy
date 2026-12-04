@@ -81,7 +81,7 @@ export const ServiceCard: React.FC<{ service: Service; large?: boolean; index?: 
 };
 
 export const ServicesGrid: React.FC<{ showHeading?: boolean; imageVariant?: 'photo' | 'render'; headingOnly?: boolean }> = ({ showHeading = true, imageVariant = 'photo', headingOnly = false }) => (
-  <section id="capabilities" aria-labelledby="capabilities-title" className="relative py-24 md:py-32">
+  <section id="capabilities" aria-labelledby="capabilities-title" className="relative py-14 md:py-20">
     <div className="container-x">
       {showHeading && (
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">

@@ -308,7 +308,7 @@ export const AiDemoSection: React.FC = () => {
   const current = DEMOS.find((d) => d.id === active)!;
 
   return (
-    <section id="ai-demos" aria-labelledby="demos-title" className="relative py-24 md:py-32 overflow-hidden">
+    <section id="ai-demos" aria-labelledby="demos-title" className="relative py-14 md:py-20 overflow-hidden">
       <div aria-hidden className="absolute right-[-15%] top-1/3 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(61,123,255,0.12),transparent_65%)]" />
       <div className="container-x relative">
         <SectionHeading

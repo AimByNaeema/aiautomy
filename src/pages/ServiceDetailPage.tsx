@@ -103,7 +103,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
         </div>
       </section>
 
-      <section id="capabilities-list" aria-labelledby="cap-title" className="py-24 border-t border-white/[0.06]">
+      <section id="capabilities-list" aria-labelledby="cap-title" className="py-14 md:py-20 border-t border-white/[0.06]">
         <div className="container-x grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <SectionHeading eyebrow="Capabilities" title={<span id="cap-title">What’s <span className="serif-accent text-orange-400">included.</span></span>} intro="Pick one capability or combine several — every engagement is scoped to what you need." />
@@ -119,7 +119,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
         </div>
       </section>
 
-      <section aria-labelledby="outcomes-title" className="py-24 border-t border-white/[0.06]">
+      <section aria-labelledby="outcomes-title" className="py-14 md:py-20 border-t border-white/[0.06]">
         <div className="container-x grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <SectionHeading eyebrow="What you get" title={<span id="outcomes-title">Designed for <span className="serif-accent text-orange-400">outcomes.</span></span>} />
@@ -141,7 +141,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
         </div>
       </section>
 
-      <section aria-labelledby="svc-process-title" className="py-24 border-t border-white/[0.06]">
+      <section aria-labelledby="svc-process-title" className="py-14 md:py-20 border-t border-white/[0.06]">
         <div className="container-x">
           <SectionHeading eyebrow="How it runs" title={<span id="svc-process-title">Our six-stage <span className="serif-accent text-orange-400">process.</span></span>} className="mb-12" />
           <ol className="grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
@@ -157,7 +157,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
       </section>
 
       {projects.length > 0 && (
-        <section aria-labelledby="svc-work-title" className="py-24 border-t border-white/[0.06]">
+        <section aria-labelledby="svc-work-title" className="py-14 md:py-20 border-t border-white/[0.06]">
           <div className="container-x">
             <SectionHeading eyebrow="Related work" title={<span id="svc-work-title">Projects &amp; <span className="serif-accent text-orange-400">concepts.</span></span>} className="mb-10" />
             <div className="grid md:grid-cols-2 gap-4">
@@ -179,7 +179,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
       )}
 
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="py-24 border-t border-white/[0.06]">
+        <section aria-labelledby="related-title" className="py-14 md:py-20 border-t border-white/[0.06]">
           <div className="container-x">
             <SectionHeading eyebrow="Pairs well with" title={<span id="related-title">Related <span className="serif-accent text-orange-400">services.</span></span>} className="mb-10" />
             <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-4">

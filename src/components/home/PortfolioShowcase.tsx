@@ -223,7 +223,7 @@ export const ProjectCard: React.FC<{ item: PortfolioItem; onOpen: (i: PortfolioI
 export const PortfolioShowcase: React.FC<{ limit?: number; minimal?: boolean }> = ({ limit = 4, minimal = false }) => {
   const [open, setOpen] = useState<PortfolioItem | null>(null);
   return (
-    <section id="work" aria-labelledby="work-title" className="py-24 md:py-32">
+    <section id="work" aria-labelledby="work-title" className="py-14 md:py-20">
       <div className="container-x">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
           <SectionHeading
