@@ -35,21 +35,33 @@ function hostOf(url: string) {
 }
 
 /** Turns bare links in an answer into clickable links; everything else stays plain text. */
+// Turns the assistant's reply into text plus safe links. Handles Markdown links
+// "[name](https://…)" (the link text may itself contain one level of [brackets]),
+// bare https URLs, and drops Markdown bold/italic markers. Only http(s) links are made.
+const LINK_RE = /\[((?:[^[\]]|\[[^[\]]*\])+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)]+)/g;
+const LINK_CLASS = 'underline underline-offset-2 text-orange-300 hover:text-orange-200';
+
 function Linkified({ text }: { text: string }) {
-  const parts = text.split(/(https?:\/\/[^\s)]+)/g);
-  return (
-    <>
-      {parts.map((p, i) =>
-        /^https?:\/\//.test(p) ? (
-          <a key={i} href={p} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 text-orange-300 hover:text-orange-200 break-all">
-            {p.replace(/^https?:\/\/(www\.)?/, '')}
-          </a>
-        ) : (
-          <React.Fragment key={i}>{p}</React.Fragment>
-        )
-      )}
-    </>
-  );
+  const clean = text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/(^|\s)\*(\S[^*]*?)\*(?=\s|[.,!?]|$)/g, '$1$2');
+  const out: React.ReactNode[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  LINK_RE.lastIndex = 0;
+  while ((m = LINK_RE.exec(clean)) !== null) {
+    if (m.index > last) out.push(<React.Fragment key={`t${last}`}>{clean.slice(last, m.index)}</React.Fragment>);
+    // A bare URL at the end of a sentence keeps its full stop as text, not as part of the link.
+    const bare = m[3] ? m[3].replace(/[.,!?:;]+$/, '') : '';
+    const href = m[2] || bare;
+    const label = m[1] ? m[1].trim() : href.replace(/^https?:\/\/(www\.)?/, '');
+    out.push(
+      <a key={m.index} href={href} target="_blank" rel="noopener noreferrer nofollow" className={m[1] ? LINK_CLASS : `${LINK_CLASS} break-all`}>
+        {label}
+      </a>
+    );
+    last = m.index + (m[1] ? m[0].length : bare.length);
+  }
+  if (last < clean.length) out.push(<React.Fragment key={`t${last}`}>{clean.slice(last)}</React.Fragment>);
+  return <>{out}</>;
 }
 
 export const DemoPage: React.FC = () => {
