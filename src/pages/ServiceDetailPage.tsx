@@ -11,8 +11,8 @@ import { Reveal, SectionHeading } from '../components/ui/Reveal';
 import { PageVideo } from '../components/ui/PageVideo';
 import { ServiceCard } from '../components/home/ServicesGrid';
 import { StatusBadge } from '../components/home/PortfolioShowcase';
-import { FinalCta, PROCESS } from '../components/home/HomeSections';
-import { SITE } from '../data/site';
+import { FaqSection, FinalCta, PROCESS } from '../components/home/HomeSections';
+import { SITE, offerIsLive } from '../data/site';
 
 const SERVICE_SHOWCASE_LABEL: Record<string, string> = {
   'web-3d-development': 'A team planning a website with sticky notes on a glass wall',
@@ -46,13 +46,18 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
 
   usePageMetadata({
     title: service ? `${service.seoTitle ?? service.title} | AIAUTOMY` : 'Services | AIAUTOMY',
-    description: service ? `${service.summary} ${service.tagline}` : 'AIAUTOMY services.',
+    description: service ? service.seoDescription ?? `${service.summary} ${service.tagline}` : 'AIAUTOMY services.',
   });
+
+  // Service FAQs: offer-only answers drop out automatically once the offer ends.
+  const faqs = (service?.faqs ?? []).filter((f) => !f.offerOnly || offerIsLive());
 
   useJsonLd(
     service
       ? {
           '@context': 'https://schema.org',
+          '@graph': [
+          {
           '@type': 'Service',
           name: service.title,
           description: service.intro,
@@ -60,6 +65,14 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
           areaServed: SITE.areaServed.map((name) => ({ '@type': 'Country', name })),
           provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
           url: `${SITE.url}${serviceHref(service)}`,
+          },
+          ...(faqs.length
+            ? [{
+                '@type': 'FAQPage',
+                mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+              }]
+            : []),
+          ],
         }
       : null
   );
@@ -188,6 +201,8 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
           </div>
         </section>
       )}
+
+      {faqs.length > 0 && <FaqSection items={faqs} />}
 
       <FinalCta title={<>Ready to talk about <span className="serif-accent text-orange-400">{service.shortTitle}?</span></>} />
     </div>

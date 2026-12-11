@@ -203,7 +203,7 @@ export const FAQS = [
   { q: 'What happens after launch?', a: 'We offer post-launch support, ongoing maintenance and monthly retainers for continuous improvement, content, SEO or new features.' },
 ];
 
-export const FaqSection: React.FC<{ hideHeading?: boolean }> = ({ hideHeading = false }) => {
+export const FaqSection: React.FC<{ hideHeading?: boolean; items?: { q: string; a: string }[] }> = ({ hideHeading = false, items = FAQS }) => {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" aria-labelledby={hideHeading ? undefined : 'faq-title'} aria-label={hideHeading ? 'Frequently asked questions' : undefined} className={`${hideHeading ? 'pt-12 pb-24 md:pb-32' : 'py-14 md:py-20'} border-t border-white/[0.06]`}>
@@ -213,7 +213,7 @@ export const FaqSection: React.FC<{ hideHeading?: boolean }> = ({ hideHeading = 
         </div>
         <Reveal className={hideHeading ? 'lg:col-span-10 lg:col-start-2' : 'lg:col-span-8'}>
           <ul className="border-t border-white/[0.08]">
-            {FAQS.map((f, i) => {
+            {items.map((f, i) => {
               const isOpen = open === i;
               return (
                 <li key={f.q} className="border-b border-white/[0.08]">

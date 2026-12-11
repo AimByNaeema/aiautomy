@@ -28,9 +28,9 @@ const HOME_SECTIONS: RailSection[] = [
 
 export const HomePage: React.FC = () => {
   usePageMetadata({
-    title: 'AIAUTOMY — AI Automation Agency & 3D Web Studio | UK, USA & Pakistan',
+    title: 'AIAUTOMY | AI Chatbots & Shopify Growth for Online Stores',
     description:
-      'AIAUTOMY builds AI agents and chatbots, premium 3D websites, business automation, AI marketing, video and SEO for businesses in the UK, USA, Pakistan, Canada, Australia and worldwide.',
+      'AIAUTOMY builds AI chatbots, AI agents and Shopify and Etsy growth systems for online stores in the US, UK, Canada and Australia. Remote, worldwide.',
   });
 
   // Kept short on purpose: the services explorer and industries montage live on

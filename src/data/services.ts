@@ -33,6 +33,10 @@ export interface Service {
   shortTitle: string;
   /** Search-focused <title> text (brand suffix is added automatically). */
   seoTitle?: string;
+  /** Search-focused meta description. Falls back to summary + tagline. */
+  seoDescription?: string;
+  /** Optional service-specific FAQ, shown on the page and as FAQPage data. */
+  faqs?: { q: string; a: string; offerOnly?: boolean }[];
   group: ServiceGroup;
   tagline: string;
   summary: string;
@@ -286,7 +290,9 @@ export const SERVICES: Service[] = [
   {
     number: '08',
     slug: 'ecommerce-ai',
-    seoTitle: 'Shopify Development & Ecommerce AI Solutions',
+    seoTitle: 'AI Chatbot & Shopify Growth for Ecommerce Stores',
+    seoDescription:
+      'Shopify and Etsy sellers: get an AI chatbot, faster product listings and store fixes that turn visitors into buyers. Free chatbot demo until 31 Jan 2027.',
     title: 'Ecommerce AI Solutions',
     shortTitle: 'Ecommerce',
     group: 'Grow',
@@ -316,6 +322,29 @@ export const SERVICES: Service[] = [
     visual: 'ecommerce',
     tint: 'orange',
     leadInterest: 'ecommerce_solution',
+    faqs: [
+      {
+        q: 'Can I try an AI chatbot for my store before paying?',
+        a: 'Yes. Until 31 January 2027 we build a short demo of an AI chatbot for your store, free, so you can see it answer real shopper questions before you decide to buy.',
+        offerOnly: true,
+      },
+      {
+        q: 'Do you work with both Shopify and Etsy stores?',
+        a: 'Yes. On Shopify a chat widget can sit on your product pages and answer from your catalogue and policies. Etsy does not allow your own chat widget, so for Etsy we set up an assistant that drafts replies from your listings and policies for you to check and send.',
+      },
+      {
+        q: 'Do you work with stores outside the UK?',
+        a: 'Yes. We work remotely with online stores worldwide, including the US, UK, Canada, Australia and the UAE.',
+      },
+      {
+        q: 'Do I own what you build?',
+        a: 'Yes. Agreed code, content and assets are yours once the project is complete.',
+      },
+      {
+        q: 'How fast do you reply to an enquiry?',
+        a: 'We usually reply within one business day with clear next steps.',
+      },
+    ],
   },
   {
     number: '09',
