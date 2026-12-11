@@ -7,8 +7,9 @@
 // owner changes a price or an offer.
 
 export const PUBLISHED_PRICES = [
+  { name: 'Starter AI Chatbot (simple website FAQ chatbot with lead capture)', price: 'From $149', note: 'typically 3–5 days' },
   { name: 'Starter Projects (business website or landing page)', price: 'From $499', note: 'typically 2–3 weeks' },
-  { name: 'Business Solutions (custom AI agent / AI chatbot)', price: 'From $699', note: 'typically 2–4 weeks' },
+  { name: 'Business Solutions (custom AI agent with business knowledge, tool or store integrations and approval controls)', price: 'From $699', note: 'typically 2–4 weeks' },
   { name: 'Advanced AI Systems (website + AI agent + automation)', price: 'From $1,299', note: 'typically 4–6 weeks' },
   { name: 'Custom enterprise projects, monthly retainers, ongoing maintenance', price: 'Custom quote', note: 'based on scope' },
 ];

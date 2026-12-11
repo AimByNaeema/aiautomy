@@ -87,7 +87,8 @@ export const COUNTRIES = [
 //
 // `price` is shown verbatim. Only use a figure that is confirmed for the
 // business. The three "Starting from" figures below were set by the owner on
-// 4 Dec 2026 (lowered to win first clients).
+// 4 Dec 2026 (lowered to win first clients). The Starter AI Chatbot ($149)
+// was added by the owner on 11 Dec 2026 as an entry-level option.
 // ---------------------------------------------------------------------------
 
 export interface PricingModel {
@@ -104,6 +105,17 @@ export interface PricingModel {
 }
 
 export const PRICING_MODELS: PricingModel[] = [
+  {
+    id: 'chatbot-starter',
+    name: 'Starter AI Chatbot',
+    label: 'Quick start',
+    price: 'From $149',
+    priceNote: 'Website FAQ chatbot · typically 3–5 days',
+    description: 'A simple AI chatbot for your website that answers common customer questions 24/7 and collects enquiries — a low-cost way to start.',
+    includes: ['Chat widget on your website', 'Trained on your FAQs & key pages', 'Lead capture to your email', 'Your brand colours & greeting', '7 days post-launch support'],
+    cta: 'Start with a chatbot',
+    service: 'ai-agents',
+  },
   {
     id: 'starter',
     name: 'Starter Projects',
