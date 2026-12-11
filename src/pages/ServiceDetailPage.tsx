@@ -87,7 +87,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
       <PageHero
         eyebrow={service.group}
         crumbs={[{ label: 'Services', href: '/services' }, { label: service.shortTitle }]}
-        title={service.title}
+        title={service.heroTitle ?? service.title}
         intro={service.intro}
         video={{ name: `page-${service.slug}`, label: SERVICE_PAGE_VIDEO_LABEL[service.slug] ?? `${service.title} in action` }}
         aside={
