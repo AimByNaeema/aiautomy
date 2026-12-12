@@ -6,10 +6,7 @@ import { SITE } from '../data/site';
 
 export const Logo: React.FC<{ compact?: boolean }> = ({ compact }) => (
   <span className="flex items-center gap-2.5">
-    <span className="relative grid place-items-center h-9 w-9 rounded-xl bg-gradient-to-br from-[#2a3246] to-[#0b0f18] border border-white/10 overflow-hidden">
-      <span className="absolute h-3.5 w-3.5 rounded-full bg-orange-500 shadow-[0_0_18px_rgba(255,107,31,0.9)]" />
-      <span className="absolute inset-[5px] rounded-full border border-orange-400/40" />
-    </span>
+    <img src="/aiautomy-icon.svg" alt="" width={36} height={36} className="h-9 w-9 rounded-xl shrink-0" />
     <span className="leading-none">
       <span className="font-display text-[1.15rem] font-semibold tracking-tight text-[var(--color-ivory)]">
         AI<span className="text-orange-400">AUTOMY</span>
