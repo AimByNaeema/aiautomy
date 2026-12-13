@@ -108,9 +108,12 @@ async function callGemini(trimmedMessages, services) {
   // need deep reasoning. Gemini 3+ models default to MEDIUM/HIGH thinking,
   // which made visitors wait ~30s; LOW keeps answers quick. If a model ever
   // rejects the setting, retry once without it so the chat never breaks.
+  // Each attempt gets its own time limit: an overloaded model can also just
+  // hang, and visitors shouldn't wait for it. A timeout counts as a 503.
   const send = (modelName, withThinking) =>
     fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`, {
       method: 'POST',
+      signal: AbortSignal.timeout(12000),
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: buildSystemPrompt(services) }] },
@@ -125,23 +128,32 @@ async function callGemini(trimmedMessages, services) {
 
   const callModel = async (modelName) => {
     const supportsThinkingLevel = /^gemini-(3|4)/.test(modelName);
-    let res = await send(modelName, supportsThinkingLevel);
+    let res;
+    try {
+      res = await send(modelName, supportsThinkingLevel);
+    } catch (err) {
+      console.warn(`Gemini ${modelName} did not answer in time:`, err?.name || err);
+      return { ok: false, status: 503, text: async () => 'timeout' };
+    }
     if (!res.ok && supportsThinkingLevel && res.status === 400) {
       console.warn(`Gemini ${modelName} rejected thinkingLevel=low, retrying without it:`, await res.text());
-      res = await send(modelName, false);
+      try {
+        res = await send(modelName, false);
+      } catch (err) {
+        return { ok: false, status: 503, text: async () => 'timeout' };
+      }
     }
     return res;
   };
 
   // Google sometimes answers 503 ("model is experiencing high demand") or 429.
-  // Rather than show visitors an error, wait briefly and retry, then fall back
-  // to other Flash models. GEMINI_FALLBACK_MODELS (comma-separated) overrides
+  // Rather than show visitors an error, fall back to other Flash models. GEMINI_FALLBACK_MODELS (comma-separated) overrides
   // the default fallbacks.
   const fallbacks = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-3.5-flash,gemini-3.1-flash-lite')
     .split(',')
     .map((m) => m.trim())
     .filter((m) => m && m !== model);
-  const attempts = [model, model, ...fallbacks];
+  const attempts = [model, ...fallbacks];
   const transient = (status) => status === 503 || status === 429 || status === 500;
 
   let response;
@@ -150,10 +162,9 @@ async function callGemini(trimmedMessages, services) {
     if (response.ok) break;
     const isLast = i === attempts.length - 1;
     // A fallback model that doesn't exist (404) just moves us on to the next one.
-    const retryable = transient(response.status) || (i >= 2 && response.status === 404);
+    const retryable = transient(response.status) || (i >= 1 && response.status === 404);
     if (!retryable || isLast) break;
     console.warn(`Gemini ${attempts[i]} returned ${response.status}; trying ${attempts[i + 1]}`);
-    if (i === 0) await new Promise((r) => setTimeout(r, 800));
   }
 
   if (!response.ok) {
