@@ -104,15 +104,12 @@ async function callGemini(trimmedMessages, services) {
     parts: [{ text: m.content }],
   }));
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
   // Chat replies are short and grounded in the published facts, so they don't
   // need deep reasoning. Gemini 3+ models default to MEDIUM/HIGH thinking,
   // which made visitors wait ~30s; LOW keeps answers quick. If a model ever
   // rejects the setting, retry once without it so the chat never breaks.
-  const supportsThinkingLevel = /^gemini-(3|4)/.test(model);
-  const send = (withThinking) =>
-    fetch(url, {
+  const send = (modelName, withThinking) =>
+    fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
@@ -126,10 +123,37 @@ async function callGemini(trimmedMessages, services) {
       }),
     });
 
-  let response = await send(supportsThinkingLevel);
-  if (!response.ok && supportsThinkingLevel && response.status === 400) {
-    console.warn('Gemini rejected thinkingLevel=low, retrying without it:', await response.text());
-    response = await send(false);
+  const callModel = async (modelName) => {
+    const supportsThinkingLevel = /^gemini-(3|4)/.test(modelName);
+    let res = await send(modelName, supportsThinkingLevel);
+    if (!res.ok && supportsThinkingLevel && res.status === 400) {
+      console.warn(`Gemini ${modelName} rejected thinkingLevel=low, retrying without it:`, await res.text());
+      res = await send(modelName, false);
+    }
+    return res;
+  };
+
+  // Google sometimes answers 503 ("model is experiencing high demand") or 429.
+  // Rather than show visitors an error, wait briefly and retry, then fall back
+  // to other Flash models. GEMINI_FALLBACK_MODELS (comma-separated) overrides
+  // the default fallbacks.
+  const fallbacks = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-3.5-flash,gemini-3.1-flash-lite')
+    .split(',')
+    .map((m) => m.trim())
+    .filter((m) => m && m !== model);
+  const attempts = [model, model, ...fallbacks];
+  const transient = (status) => status === 503 || status === 429 || status === 500;
+
+  let response;
+  for (let i = 0; i < attempts.length; i++) {
+    response = await callModel(attempts[i]);
+    if (response.ok) break;
+    const isLast = i === attempts.length - 1;
+    // A fallback model that doesn't exist (404) just moves us on to the next one.
+    const retryable = transient(response.status) || (i >= 2 && response.status === 404);
+    if (!retryable || isLast) break;
+    console.warn(`Gemini ${attempts[i]} returned ${response.status}; trying ${attempts[i + 1]}`);
+    if (i === 0) await new Promise((r) => setTimeout(r, 800));
   }
 
   if (!response.ok) {
