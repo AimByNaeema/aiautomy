@@ -106,17 +106,31 @@ async function callGemini(trimmedMessages, services) {
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: buildSystemPrompt(services) }] },
-      contents,
-      // Newer Gemini models spend part of this budget on internal "thinking",
-      // so 500 was cutting short replies off mid-sentence.
-      generationConfig: { maxOutputTokens: 2048 },
-    }),
-  });
+  // Chat replies are short and grounded in the published facts, so they don't
+  // need deep reasoning. Gemini 3+ models default to MEDIUM/HIGH thinking,
+  // which made visitors wait ~30s; LOW keeps answers quick. If a model ever
+  // rejects the setting, retry once without it so the chat never breaks.
+  const supportsThinkingLevel = /^gemini-(3|4)/.test(model);
+  const send = (withThinking) =>
+    fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: buildSystemPrompt(services) }] },
+        contents,
+        // Newer Gemini models spend part of this budget on internal "thinking",
+        // so 500 was cutting short replies off mid-sentence.
+        generationConfig: withThinking
+          ? { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: 'low' } }
+          : { maxOutputTokens: 2048 },
+      }),
+    });
+
+  let response = await send(supportsThinkingLevel);
+  if (!response.ok && supportsThinkingLevel && response.status === 400) {
+    console.warn('Gemini rejected thinkingLevel=low, retrying without it:', await response.text());
+    response = await send(false);
+  }
 
   if (!response.ok) {
     const errText = await response.text();
