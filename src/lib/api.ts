@@ -380,6 +380,19 @@ export async function submitProjectLead(
     if (!res.ok || !data.success) {
       return { success: false, error: data?.error || 'Failed to submit. Please try again.' };
     }
+    // Google Ads conversion: "Submit lead form" (fires only on a saved lead).
+    try {
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          send_to: 'AW-18634342470/u1vwCPX4l8wdEMaAxrVF',
+          value: 1.0,
+          currency: 'PKR',
+        });
+      }
+    } catch {
+      // Tracking must never block a lead.
+    }
     return { success: true, data: data.data as ProjectLead };
   } catch (err) {
     console.warn('[api] submitProjectLead failed:', err);
