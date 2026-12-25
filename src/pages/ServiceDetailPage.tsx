@@ -103,7 +103,7 @@ export const ServiceDetailPage: React.FC<{ slug?: string }> = ({ slug: slugProp 
         }
       >
         <div className="flex flex-col sm:flex-row gap-3">
-          <Link to={`/contact?services=${service.slug}`} className="btn-primary">Start a {service.shortTitle} project <ArrowRight className="w-4 h-4" /></Link>
+          <Link to={`/contact?services=${service.slug}`} className="btn-primary">Start {/^[aeiou]/i.test(service.shortTitle) ? 'an' : 'a'} {service.shortTitle} project <ArrowRight className="w-4 h-4" /></Link>
           <a href="#capabilities-list" className="btn-ghost">See capabilities</a>
         </div>
       </PageHero>

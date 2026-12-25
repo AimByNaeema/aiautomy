@@ -99,6 +99,8 @@ export const SERVICES: Service[] = [
     number: '02',
     slug: 'ai-agents',
     seoTitle: 'Custom AI Agent & AI Chatbot Development for Business',
+    seoDescription:
+      'Custom AI agents for support, sales, research and operations — grounded in your approved knowledge and supervised by your team.',
     title: 'AI Agents & Intelligent Assistants',
     shortTitle: 'AI Agents',
     group: 'Automate',
