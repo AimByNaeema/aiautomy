@@ -15,7 +15,7 @@ export const HowItWorksPage: React.FC = () => {
   return (
     <>
       <PageHero
-        video={{ name: 'page-how-it-works', label: 'A small team brainstorming a project around a desk' }}
+        video={{ name: 'page-how-it-works', label: 'Three moments from an AIAUTOMY promo reel: slow replies, an AI agent replying in seconds, and less busywork' }}
         eyebrow="Process"
         crumbs={[{ label: 'Process' }]}
         title={<>Structured delivery. <span className="serif-accent text-orange-400">No surprises.</span></>}

@@ -84,7 +84,7 @@ export const UKPage: React.FC = () => {
     <div className="pt-24 pb-20 text-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'United Kingdom' }]} />
-        <PageVideo name="page-uk" label="Big Ben and the Houses of Parliament in London on a sunny day" caption="Working with businesses across the UK" className="mt-2 mb-12" />
+        <PageVideo name="page-uk" label="Big Ben and the Houses of Parliament in London on a sunny day" caption="Based in Pakistan, UK-registered company · available to businesses across the UK" className="mt-2 mb-12" />
         {/* Header */}
         <div className="pt-4 pb-14 text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs">

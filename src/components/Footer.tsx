@@ -138,7 +138,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-8 pt-6 border-t border-white/[0.06] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[var(--color-ivory-dim)]">
-          <p>© {new Date().getFullYear()} AIAUTOMY, a trading name of {SITE.company.legalName} (company no. {SITE.company.number}, England and Wales). All rights reserved.</p>
+          <p>© {new Date().getFullYear()} AIAUTOMY, a trading name of {SITE.company.legalName} (company no. {SITE.company.number}, England and Wales). Registered office: {SITE.company.registeredOffice}. Team based in {SITE.basedIn}. All rights reserved.</p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <li><Link to="/privacy" className={linkCls}>Privacy Policy</Link></li>
             <li><Link to="/terms" className={linkCls}>Terms</Link></li>

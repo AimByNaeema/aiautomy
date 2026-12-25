@@ -10,19 +10,21 @@ import { CardVideo } from '../ui/CardVideo';
 /**
  * Home-page service cards that show a short looping clip instead of a photo
  * (Mixkit Stock Video Free License; built by scripts/videos/build-card-videos.sh).
+ * Marketing, leads, data and custom cards use AIAUTOMY's own reels instead of
+ * stock team scenes (scripts/videos/build-own-reel-clips.sh).
  */
 const v = (name: string, label: string) => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, label });
 const SERVICE_VIDEO: Partial<Record<string, { src: string; poster: string; label: string }>> = {
   'web-3d-development': v('service-web', 'A web designer typing on a laptop at a bright wooden desk'),
   'ai-agents': v('service-ai-agents', 'A humanoid robot turning its head and moving its eyes'),
   'business-automation': v('service-automation', 'A woman smiling as she finishes her work on a laptop in an office'),
-  'ai-marketing': v('service-marketing', 'A team brainstorming a campaign around a meeting table'),
+  'ai-marketing': v('service-marketing', 'An AIAUTOMY promo reel listing three jobs an AI agent can take over'),
   'ai-video': v('service-video', 'A creator setting up a camera and lights for a video shoot'),
   'ai-seo': v('service-seo', 'A marketer reviewing website analytics on a laptop'),
-  'lead-generation': v('service-leads', 'A sales team meeting around a table in a bright office'),
+  'lead-generation': v('service-leads', 'An AIAUTOMY demo reel: an AI assistant replying to a property enquiry at night'),
   'ecommerce-ai': v('service-ecommerce', 'A couple choosing a product to buy online on a laptop'),
-  'data-intelligence': v('service-data', 'A manager presenting charts on a screen to his team'),
-  'custom-engineering': v('service-custom', 'A busy, bright tech office with people working at their desks'),
+  'data-intelligence': v('service-data', 'A hand scrolling through sales charts on a tablet beside a cup of coffee'),
+  'custom-engineering': v('service-custom', 'An AIAUTOMY promo reel: an AI agent replying to a customer in seconds'),
 };
 
 const tintBg: Record<Service['tint'], string> = {

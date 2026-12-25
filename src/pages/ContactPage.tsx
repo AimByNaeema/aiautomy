@@ -174,7 +174,7 @@ export const ContactPage: React.FC = () => {
             <div className="rounded-[24px] surface p-6">
               <Globe2 className="w-5 h-5 text-orange-400" />
               <p className="mt-4 font-semibold text-[var(--color-ivory)]">International by default</p>
-              <p className="mt-1.5 text-sm text-[var(--color-ivory-dim)] leading-relaxed">We work remotely with businesses worldwide and schedule calls at times that suit your time zone. Most communication happens in writing, so nothing gets lost.</p>
+              <p className="mt-1.5 text-sm text-[var(--color-ivory-dim)] leading-relaxed">We are based in {SITE.basedIn} and AIAUTOMY is a trading name of {SITE.company.legalName}, a company registered in {SITE.company.jurisdiction}. We work remotely with businesses worldwide and schedule calls at times that suit your time zone. Most communication happens in writing, so nothing gets lost.</p>
             </div>
             <div className="rounded-[24px] surface p-6">
               <Clock3 className="w-5 h-5 text-orange-400" />

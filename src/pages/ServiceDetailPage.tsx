@@ -30,8 +30,8 @@ const SERVICE_SHOWCASE_LABEL: Record<string, string> = {
 const SERVICE_PAGE_VIDEO_LABEL: Record<string, string> = {
   'web-3d-development': 'A designer creating a website layout on a drawing tablet',
   'ai-agents': 'A humanoid robot greeting visitors',
-  'business-automation': 'A team walking into a meeting room with a live dashboard on screen',
-  'ai-marketing': 'A marketing team planning a campaign together',
+  'business-automation': 'Three moments from an AIAUTOMY demo reel: café orders piling up, an order board tracking each one, and customers told automatically',
+  'ai-marketing': 'Three moments from an AIAUTOMY promo reel about handing repetitive jobs to AI',
   'ai-video': 'A video editor cutting footage on a desktop computer',
   'ai-seo': 'Someone researching websites on a laptop',
   'lead-generation': 'Two business people shaking hands on a deal',

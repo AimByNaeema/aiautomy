@@ -18,9 +18,11 @@ export const SITE = {
     number: '16667411',
     jurisdiction: 'England and Wales',
     registerUrl: 'https://find-and-update.company-information.service.gov.uk/company/16667411',
+    /** Registered office as shown on Companies House (not where the team works). */
+    registeredOffice: 'Office 14057, 182-184 High Street North, East Ham, London, E6 2JA, United Kingdom',
   },
   founder: 'Naeema Tabassum',
-  /** Where the team works from. No office address is published. */
+  /** Where the team works from (remotely). */
   basedIn: 'Pakistan',
   /**
    * Only add social profiles here once the URL is confirmed. Empty entries

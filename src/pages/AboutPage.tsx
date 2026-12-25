@@ -67,7 +67,7 @@ export const AboutPage: React.FC = () => {
               {SITE.founder} started AIAUTOMY around two years ago to help businesses use AI, automation and better websites in a practical way — without hype and without losing control of their customers or data.
             </p>
             <p>
-              Before offering a system to clients, we use it ourselves. We run our own online store, <strong className="text-[var(--color-ivory)]">Digital Studio By Naeema</strong>, and built <strong className="text-[var(--color-ivory)]">Relay</strong>, the social media AI agent that posts for it. Our ecommerce growth agent and CafeBot are in development. You can see each one, honestly labelled, on our <Link to="/projects" className="text-orange-300 underline underline-offset-4 hover:text-orange-200">projects page</Link>.
+              Before offering a system to clients, we use it ourselves. We built and ran our own online store, <strong className="text-[var(--color-ivory)]">Digital Studio By Naeema</strong> (closed in December 2026), and built <strong className="text-[var(--color-ivory)]">Relay</strong>, the social media AI agent that posted for it and now prepares video drafts for our own accounts. Our ecommerce growth agent and CafeBot are in development. You can see each one, honestly labelled, on our <Link to="/projects" className="text-orange-300 underline underline-offset-4 hover:text-orange-200">projects page</Link>.
             </p>
             <p>
               We are a remote-first studio based in {SITE.basedIn}, working with businesses across time zones. Most communication happens in writing, calls are scheduled at times that suit you, and nothing goes live until you have reviewed and approved it.

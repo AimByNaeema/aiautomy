@@ -18,7 +18,7 @@ export const ServicesExplorer: React.FC = () => (
           <CardVideo
             src="/videos/explorer-montage.mp4"
             poster="/videos/explorer-montage.webp"
-            label="Montage of the studio at work: a busy office, support agents, content planning, a video shoot, ecommerce packing, engineering, a data presentation and code"
+            label="Montage of the kinds of work our systems support: an office, support agents, content planning, a video shoot, ecommerce packing, engineering, a data presentation and code"
             className="absolute inset-0 h-full w-full"
           />
         </div>

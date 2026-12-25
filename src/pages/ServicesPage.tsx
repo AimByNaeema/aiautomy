@@ -26,7 +26,7 @@ export const ServicesPage: React.FC = () => {
   return (
     <>
       <PageHero
-        video={{ name: 'page-services', label: 'A team gathered around a laptop working on a project together' }}
+        video={{ name: 'page-services', label: 'The AIAUTOMY website open on a laptop, showing an AI agent answering in seconds' }}
         eyebrow="Services ecosystem"
         crumbs={[{ label: 'Services' }]}
         title={<>Everything your business needs to <span className="serif-accent text-orange-400">build, automate and grow.</span></>}

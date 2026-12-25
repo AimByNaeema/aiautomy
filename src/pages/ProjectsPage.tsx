@@ -37,7 +37,7 @@ export const ProjectsPage: React.FC = () => {
   return (
     <>
       <PageHero
-        video={{ name: 'page-projects', label: 'Colleagues working on laptops and tablets in a bright office' }}
+        video={{ name: 'page-projects', label: 'Three moments from an AIAUTOMY demo reel for a clinic: a call on hold, the AI assistant booking a patient, and every call answered' }}
         eyebrow="Projects"
         crumbs={[{ label: 'Projects' }]}
         title={<>Real work, <span className="serif-accent text-orange-400">honestly labelled.</span></>}

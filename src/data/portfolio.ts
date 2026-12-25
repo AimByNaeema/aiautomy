@@ -1,7 +1,8 @@
 // ============================================================================
 // Portfolio — honest labelling matters here.
 //
-//   live           → shipped work that is running today (our own store)
+//   live           → shipped work that is running today
+//   past           → our own finished work that is no longer running
 //   in_use         → our own tools running in our own business
 //   in_development → real AIAUTOMY projects currently being built
 //   concept        → studio concepts that demonstrate capabilities; NOT client work
@@ -11,7 +12,7 @@
 
 import type { ServiceVisualKind } from './services';
 
-export type PortfolioStatus = 'live' | 'in_use' | 'in_development' | 'prototype' | 'concept';
+export type PortfolioStatus = 'live' | 'past' | 'in_use' | 'in_development' | 'prototype' | 'concept';
 
 export interface PortfolioItem {
   slug: string;
@@ -31,6 +32,7 @@ export interface PortfolioItem {
 
 export const STATUS_LABEL: Record<PortfolioStatus, string> = {
   live: 'Live project',
+  past: 'Past project',
   in_use: 'In use',
   in_development: 'In development',
   prototype: 'Prototype',
@@ -41,17 +43,17 @@ export const PORTFOLIO: PortfolioItem[] = [
   {
     slug: 'digital-studio-by-naeema',
     name: 'Digital Studio By Naeema',
-    status: 'live',
-    category: 'Ecommerce store · Our own business',
+    status: 'past',
+    category: 'Ecommerce store · Our own business (closed)',
     filter: 'ecommerce',
-    summary: 'Our own online store selling SVG, PNG, DXF and EPS design bundles and editable Canva invitations for makers.',
+    summary: 'Our former online store, which sold SVG, PNG, DXF and EPS design bundles and editable Canva invitations for makers. Closed in December 2026.',
     description:
-      'Digital Studio By Naeema is an online store we built and run ourselves, currently on Shopify. It sells digital design bundles for Cricut, Silhouette and sublimation makers, plus editable Canva invitation templates, with secure checkout and instant downloads. We handle the theme, product listings, collections, free-design downloads and on-page SEO — the same work we offer to clients.',
-    highlights: ['Live online store with instant digital downloads', 'Custom theme, collections and product listings', 'On-page SEO and free-design downloads'],
+      'Digital Studio By Naeema was an online store we built and ran ourselves on Shopify. It sold digital design bundles for Cricut, Silhouette and sublimation makers, plus editable Canva invitation templates, with secure checkout and instant downloads. We handled the theme, product listings, collections, free-design downloads and on-page SEO — the same work we offer to clients. We closed the store in December 2026 to focus on AIAUTOMY.',
+    highlights: ['Our own Shopify store with instant digital downloads', 'Custom theme, collections and product listings', 'On-page SEO and free-design downloads'],
     tech: ['Shopify', 'Liquid', 'Canva', 'On-page SEO'],
     services: ['ecommerce-ai', 'web-3d-development', 'ai-seo'],
     visual: 'ecommerce',
-    link: { label: 'Visit the store', href: 'https://digitalstudionaeema.com/' },
+    link: { label: 'Ask about a store like this', href: '/contact?services=ecommerce-ai' },
   },
   {
     slug: 'relay-social-agent',
@@ -59,10 +61,10 @@ export const PORTFOLIO: PortfolioItem[] = [
     status: 'in_use',
     category: 'AI agent · Social media',
     filter: 'ai',
-    summary: 'Our own social media agent that prepares and schedules posts, images and short videos for our store across major platforms.',
+    summary: 'Our own social media agent. It ran the posts for our former store and now prepares short video drafts for our own social accounts.',
     description:
-      'Relay is a social media AI agent we built for our own business. It prepares posts, product images and short template-based videos for Digital Studio By Naeema and publishes them on a schedule to Facebook, Instagram, Pinterest and YouTube Shorts, in each platform’s own format. It only posts products that are live in the store, adds a watermark to product images where we want one, and never repeats the same product post on a platform.',
-    highlights: ['Facebook, Instagram, Pinterest and YouTube Shorts', 'Posts only live products, never repeats one', 'Platform-specific formats and watermarks'],
+      'Relay is a social media AI agent we built for our own business. It prepared posts, product images and short template-based videos for Digital Studio By Naeema, our former store, and published them on a schedule to Facebook, Instagram, Pinterest and YouTube Shorts, in each platform’s own format. It only posted products that were live in the store, added a watermark to product images where we wanted one, and never repeated the same product post on a platform. Today it prepares short video drafts for AIAUTOMY’s own social accounts, which we review before anything is posted.',
+    highlights: ['Facebook, Instagram, Pinterest and YouTube Shorts', 'Drafts reviewed before anything is posted', 'Platform-specific formats and watermarks'],
     tech: ['Node.js', 'PostgreSQL', 'LLM APIs', 'Social platform APIs'],
     services: ['ai-agents', 'ai-marketing', 'ai-video'],
     visual: 'video',

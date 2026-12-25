@@ -178,7 +178,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 6,
     topic: 'Ecommerce AI',
     body: [
-      { type: 'p', text: 'We run our own Shopify store, Digital Studio By Naeema, and our own Etsy shops, so we answer the same shopper questions you do: Is this a digital download? Which file formats are included? Can I use it for my business? When will my order arrive? An AI chatbot can take many of these off your plate — but only if it is set up around your real products and policies.' },
+      { type: 'p', text: 'We ran our own Shopify store, Digital Studio By Naeema, and our own Etsy shops, so we have answered the same shopper questions you do: Is this a digital download? Which file formats are included? Can I use it for my business? When will my order arrive? An AI chatbot can take many of these off your plate — but only if it is set up around your real products and policies.' },
       { type: 'h2', text: 'Questions a store chatbot handles well' },
       { type: 'list', items: [
         'Product questions: sizes, materials, colours, what is included, file formats for digital products.',
@@ -283,12 +283,12 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'what-we-learned-building-a-social-media-ai-agent',
     title: 'What we learned building Relay, our own social media AI agent',
     description:
-      'Lessons from building and running Relay, the AI agent that posts for our own online store on Facebook, Instagram, Pinterest and YouTube Shorts.',
+      'Lessons from building and running Relay, the AI agent that posted for our own online store on Facebook, Instagram, Pinterest and YouTube Shorts.',
     datePublished: '2026-12-03',
     readMinutes: 6,
     topic: 'AI agents',
     body: [
-      { type: 'p', text: 'Relay is a social media AI agent we built for our own business. It prepares posts, product images and short videos for our online store, Digital Studio By Naeema, and publishes them on a schedule to Facebook, Instagram, Pinterest and YouTube Shorts. We built it for ourselves first, so every lesson below comes from running it on a real store — not from a demo.' },
+      { type: 'p', text: 'Relay is a social media AI agent we built for our own business. It prepared posts, product images and short videos for our online store, Digital Studio By Naeema, and published them on a schedule to Facebook, Instagram, Pinterest and YouTube Shorts. We built it for ourselves first, so every lesson below comes from running it on a real store — not from a demo. (We closed that store in December 2026; Relay now prepares video drafts for our own AIAUTOMY accounts.)' },
       { type: 'h2', text: '1. Write the rules before you write the prompts' },
       { type: 'p', text: 'The most useful part of Relay is not the AI model. It is the short list of rules it is never allowed to break. Ours started small and grew as we watched it work:' },
       { type: 'list', items: [

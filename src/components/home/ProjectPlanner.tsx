@@ -124,7 +124,7 @@ export const ProjectPlanner: React.FC = () => {
                 <CardVideo
                   src="/videos/planner-team.mp4"
                   poster="/videos/planner-team.webp"
-                  label="A team mapping out a project with sticky notes on a glass board"
+                  label="An AIAUTOMY demo reel: a café order board tracking every order"
                   className="absolute inset-0 h-full w-full"
                 />
               </div>

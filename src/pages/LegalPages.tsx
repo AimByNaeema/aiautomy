@@ -8,7 +8,7 @@ import { SITE } from '../data/site';
 // (what the code collects). They are a plain-language starting point, not
 // legal advice — please review them, ideally with a qualified adviser, and
 // update the "Last updated" date whenever you change them.
-const LAST_UPDATED = '30 November 2026';
+const LAST_UPDATED = '25 December 2026';
 
 const Prose: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <section className="pb-28">
@@ -28,7 +28,7 @@ export const PrivacyPage: React.FC = () => {
       <Prose>
         <div>
           <h2>Who we are</h2>
-          <p>This website is operated by AIAUTOMY, a trading name of {SITE.company.legalName}, a company registered in {SITE.company.jurisdiction} (company number {SITE.company.number}). {SITE.company.legalName} is the data controller for information collected through this website. For any privacy question or request, contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          <p>This website is operated by AIAUTOMY, a trading name of {SITE.company.legalName}, a company registered in {SITE.company.jurisdiction} (company number {SITE.company.number}), registered office {SITE.company.registeredOffice}. {SITE.company.legalName} is the data controller for information collected through this website. For any privacy question or request, contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
         </div>
         <div>
           <h2>Information we collect</h2>
@@ -97,7 +97,11 @@ export const TermsPage: React.FC = () => {
         </div>
         <div>
           <h2>Intellectual property</h2>
-          <p>Unless stated otherwise, the content and design of this website belong to AIAUTOMY, a trading name of {SITE.company.legalName} (company number {SITE.company.number}, registered in {SITE.company.jurisdiction}).</p>
+          <p>Unless stated otherwise, the content and design of this website belong to AIAUTOMY, a trading name of {SITE.company.legalName} (company number {SITE.company.number}, registered in {SITE.company.jurisdiction}; registered office {SITE.company.registeredOffice}).</p>
+        </div>
+        <div>
+          <h2>Governing law</h2>
+          <p>These terms are governed by the laws of England and Wales.</p>
         </div>
         <div>
           <h2>Contact</h2>

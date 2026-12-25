@@ -43,14 +43,14 @@ export const CARD_PHOTOS: Record<string, CardPhoto> = {
   'project-cafebot': { id: '1554118811-1e0d58224f24', alt: 'Interior of a busy coffee shop' },
   'project-reel-lab': { id: '1612544409025-e1f6a56c1152', alt: 'Film crew at work on a studio soundstage' },
   'project-orbit-3d-launch': { id: '1599669454699-248893623440', alt: 'Black wireless headphones on a dark surface, styled for a product launch' },
-  'project-flowline-automation': { id: '1766066014237-00645c74e9c6', alt: 'Support agent with a headset handling incoming enquiries' },
+  'project-flowline-automation': { id: '1553775282-20af80779df7', alt: 'Support headset resting beside a laptop' },
   'project-pulse-dashboard': { id: '1551288049-bebda4e38f71', alt: 'Performance analytics graphs on a laptop screen' },
 
   // Home page "Selected work" (different photos from the /projects page)
   'home-ecommerce-growth-ai': { id: '1507146153580-69a1fe6d8aa1', alt: 'Service robot helping a young shopper in a store' },
   'home-cafebot': { id: '1545418314-7ce0b9b53901', alt: 'Chalkboard coffee menu above the counter of a cafe' },
   'home-orbit-3d-launch': { id: '1520170350707-b2da59970118', alt: 'Premium black headphones in dramatic product lighting' },
-  'home-flowline-automation': { id: '1553775282-20af80779df7', alt: 'Support headset resting beside a laptop' },
+  'home-flowline-automation': { id: '1766066014237-00645c74e9c6', alt: 'Support agent with a headset handling incoming enquiries' },
 };
 
 /** 16:10 crop from Unsplash's CDN at the requested width. */

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Clips that used to show stock team or office scenes are now made from
+# AIAUTOMY's own reels by scripts/videos/build-own-reel-clips.sh.
 # Builds the short looping card clips in public/videos/ from Mixkit stock
 # footage (Mixkit Stock Video Free License: commercial use, no attribution
 # required — https://mixkit.co/license/#videoFree).
@@ -17,21 +19,12 @@ CLIPS=(
   "projects-ecommerce  42130  0   delivering-a-package-to-a-woman-at-home-42130"
   "projects-cafe       41856  0   skilled-employee-working-in-a-coffee-shop-41856"
   "projects-social     34468  1   recording-a-blog-girl-walking-down-the-street-34468"
-  "home-orbit          51134  0   woman-takes-her-headphones-to-listen-to-music-51134"
-  "home-flowline       9159   0   woman-helping-customer-in-call-center-smiles-9159"
-  "projects-orbit      4842   0   young-man-snaps-his-fingers-listening-to-music-4842"
-  "projects-flowline   4603   0   a-pair-of-employees-working-in-a-call-center-4603"
-  "projects-pulse      4809   2   business-people-at-work-meeting-4809"
   "service-web         4938   0   hands-of-a-girl-working-on-a-computer-4938"
   "service-ai-agents   20961  0   robot-with-moving-eyes-20961"
   "service-automation  4844   1   woman-working-on-her-laptop-in-an-office-4844"
-  "service-marketing   46680  1   brainstorming-over-the-meeting-table-46680"
   "service-video       34470  2   young-man-preparing-a-film-set-34470"
   "service-seo         42664  0   professional-woman-working-in-an-office-42664"
-  "service-leads       4547   3   people-having-a-work-meeting-around-a-table-4547"
   "service-ecommerce   42121  1   couple-buying-online-42121"
-  "service-data        46750  1   ceo-giving-feed-back-to-his-team-46750"
-  "service-custom      918    1   busy-office-space-918"
   "home-digitalstudio  52235  1   a-middle-age-mother-helps-her-little-daughter-with-paper-52235"
   "projects-digitalstudio 51381 0 a-hand-adds-eyes-to-a-santa-claus-illustration-on-51381"
   "home-relay          4908   1   person-working-while-scrolling-on-social-networks-4908"
@@ -60,7 +53,6 @@ DEMO_CLIPS=(
   "demo-assistant  4872   1  0.50"
   "demo-ecommerce  42133  1  0.50"
   "demo-website    1730   1  0.45"
-  "planner-team    21225  1  0.50"
 )
 for row in "${DEMO_CLIPS[@]}"; do
   read -r name id start xc <<<"$row"
@@ -127,7 +119,7 @@ build_montage industries-montage \
 ffmpeg -y -loglevel error -i "$OUT/industries-montage.mp4" -c:v libx264 -preset slow -crf 32 -pix_fmt yuv420p -movflags +faststart -an /tmp/im.mp4 && mv /tmp/im.mp4 "$OUT/industries-montage.mp4"
 
 # The two busiest scenes are re-encoded at CRF 31 to keep them under ~650 KB.
-for n in service-automation service-custom; do
+for n in service-automation; do
   ffmpeg -y -loglevel error -i "$OUT/$n.mp4" -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -movflags +faststart -an "/tmp/$n.mp4" && mv "/tmp/$n.mp4" "$OUT/$n.mp4"
 done
 
@@ -137,11 +129,8 @@ done
 PAGE_CLIPS=(
   "page-about               49927 1  0.40 null"
   "page-blog                49912 1  0.40 eq=gamma=1.2:brightness=0.03"
-  "page-services            33407 2  0.45 null"
   "page-web-3d-development  799   1  0.45 eq=contrast=1.12:gamma=0.88:saturation=1.1"
   "page-ai-agents           8811  1  0.30 null"
-  "page-business-automation 5506  1  0.50 null"
-  "page-ai-marketing        48713 1  0.45 eq=gamma=1.1"
   "page-ai-video            5870  1  0.50 null"
   "page-ai-seo              4713  2  0.50 eq=gamma=1.1"
   "page-lead-generation     15773 2  0.50 null"
@@ -149,8 +138,6 @@ PAGE_CLIPS=(
   "page-data-intelligence   38490 3  0.50 null"
   "page-custom-engineering  42620 1  0.45 eq=gamma=1.1"
   "page-industries          8872  1  0.15 null"
-  "page-projects            42617 2  0.45 eq=gamma=1.1"
-  "page-how-it-works        48715 1  0.45 eq=gamma=1.15"
   "page-pricing             47416 0  0.55 null"
   "page-contact             49287 2  0.35 null"
   "page-faq                 42652 1  0.50 null"
