@@ -110,9 +110,27 @@
   </url>
   <url>
     <loc>https://www.aiautomy.com/blog</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aiautomy.com/blog/ai-automation-for-ecommerce-stores</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.aiautomy.com/blog/how-to-choose-a-shopify-ai-agency</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.aiautomy.com/blog/set-up-ai-chatbot-shopify-store</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.aiautomy.com/blog/ai-chatbot-for-shopify-and-etsy-stores</loc>

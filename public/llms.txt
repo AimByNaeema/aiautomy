@@ -1,15 +1,33 @@
 # AI Automy
 
-> AI Automy (also written AIAUTOMY) is a remote AI agency run by Naeema Tabassum, trading through NAEEMASSTYLE LTD (England and Wales). It builds AI chatbots, AI agents, websites and growth systems for online stores and small businesses worldwide.
+> AI Automy (also written AIAUTOMY) is a remote AI agency run by Naeema Tabassum, trading through NAEEMASSTYLE LTD (England and Wales, company no. 16667411). It builds AI chatbots, AI agents, websites and growth systems for online stores and small businesses worldwide, with a focus on Shopify and Etsy store owners in the UK, US, Canada, Australia and the UAE. Contact: aiautomys@gmail.com or https://www.aiautomy.com/contact.
 
 ## Main pages
-- [Ecommerce AI for Shopify and Etsy stores](https://www.aiautomy.com/services/ecommerce-ai)
-- [AI agents and chatbots](https://www.aiautomy.com/ai-agents)
-- [Pricing](https://www.aiautomy.com/pricing)
-- [FAQ](https://www.aiautomy.com/faq)
-- [Contact](https://www.aiautomy.com/contact)
+- [Ecommerce AI for Shopify and Etsy stores](https://www.aiautomy.com/services/ecommerce-ai): Shopify builds, marketplace growth and AI-assisted research, listing and conversion optimisation for online sellers.
+- [AI agents and chatbots](https://www.aiautomy.com/ai-agents): custom AI agents and chatbots for support, sales, research and operations, grounded in approved knowledge and supervised by the client's team.
+- [Pricing](https://www.aiautomy.com/pricing): published starting prices for chatbots, AI agents and combined website and automation projects.
+- [How it works](https://www.aiautomy.com/how-it-works): the six-stage process, with client review and approval before anything goes live.
+- [FAQ](https://www.aiautomy.com/faq): common questions about working with AI Automy.
+- [About](https://www.aiautomy.com/about): who runs AI Automy and the rules it works by.
+- [Contact](https://www.aiautomy.com/contact): start a project or ask for a free AI chatbot demo (offer runs until 31 January 2027).
+
+## Services
+- [AI Web & 3D Development](https://www.aiautomy.com/web-development): premium business websites, interactive 3D experiences and web applications designed to convert visitors into enquiries.
+- [AI Business Automation](https://www.aiautomy.com/services/business-automation): workflow, CRM and document automation that connects apps, data and people so routine work runs reliably.
+- [AI Marketing & Growth](https://www.aiautomy.com/services/ai-marketing): marketing strategy, AI-assisted campaigns and creative development grounded in real audience research.
+- [AI Video & Creative Production](https://www.aiautomy.com/services/ai-video): AI-assisted product ads, reels, explainers, avatars and voiceovers produced for each platform.
+- [AI SEO & Search Visibility](https://www.aiautomy.com/services/ai-seo): technical, on-page and content SEO that improves how search engines understand and present a business.
+- [AI Lead Generation & Sales Systems](https://www.aiautomy.com/services/lead-generation): prospect research, qualification and follow-up workflows.
+- [AI Data & Business Intelligence](https://www.aiautomy.com/services/data-intelligence): dashboards, reporting and analysis that show how a business is performing.
+- [Custom AI & Digital Engineering](https://www.aiautomy.com/services/custom-engineering): custom software, internal tools, AI-powered applications and SaaS products.
 
 ## Guides
-- [Does your Shopify or Etsy store need an AI chatbot?](https://www.aiautomy.com/blog/ai-chatbot-for-shopify-and-etsy-stores)
-- [How much does an AI chatbot cost?](https://www.aiautomy.com/blog/how-much-does-an-ai-chatbot-cost)
-- [Shopify product page SEO checklist](https://www.aiautomy.com/blog/shopify-product-page-seo-checklist)
+- [AI automation for ecommerce: 8 store tasks you can hand to AI, and 4 to keep](https://www.aiautomy.com/blog/ai-automation-for-ecommerce-stores): which Shopify and Etsy store tasks AI automation can take on and which should stay with the owner.
+- [How to choose a Shopify AI agency: 10 questions to ask before you hire](https://www.aiautomy.com/blog/how-to-choose-a-shopify-ai-agency): questions on ownership, data, approvals, costs and support to ask before hiring.
+- [How to set up an AI chatbot on your Shopify store](https://www.aiautomy.com/blog/set-up-ai-chatbot-shopify-store): a step-by-step plan to prepare, train, set rules for and test a store chatbot.
+- [Does your Shopify or Etsy store need an AI chatbot?](https://www.aiautomy.com/blog/ai-chatbot-for-shopify-and-etsy-stores): what a store chatbot can and cannot do, and how Shopify and Etsy differ.
+- [Etsy SEO for sellers](https://www.aiautomy.com/blog/etsy-seo-titles-tags-attributes): titles, tags and attributes that help Etsy listings get found.
+- [Shopify product page SEO checklist](https://www.aiautomy.com/blog/shopify-product-page-seo-checklist): where to edit titles, meta descriptions, URLs and alt text in Shopify.
+- [AI agent vs chatbot](https://www.aiautomy.com/blog/ai-agent-vs-chatbot): the difference between a chatbot and an AI agent, and which a small business needs.
+- [How much does an AI chatbot cost?](https://www.aiautomy.com/blog/how-much-does-an-ai-chatbot-cost): what drives the cost of a custom chatbot or agent, and published starting prices.
+- [What we learned building Relay, our social media AI agent](https://www.aiautomy.com/blog/what-we-learned-building-a-social-media-ai-agent): lessons from building and running an AI agent that drafts social posts.
