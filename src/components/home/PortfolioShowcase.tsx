@@ -227,7 +227,7 @@ export const PortfolioShowcase: React.FC<{ limit?: number; minimal?: boolean }> 
           <SectionHeading
             eyebrow="Selected work"
             title={<span id="work-title">Projects, prototypes <span className="serif-accent text-orange-400">&amp; studio concepts.</span></span>}
-            intro="Every item is labelled honestly — our own live store and tools, what we are building now, and concepts that show what we can build for you."
+            intro="Every item is labelled honestly — our own past store and tools, what we are building now, and concepts that show what we can build for you."
           />
           <Reveal>
             <Link to="/projects" className="btn-ghost whitespace-nowrap">View all projects <ArrowRight className="w-4 h-4" /></Link>

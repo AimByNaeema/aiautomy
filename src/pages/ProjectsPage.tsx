@@ -41,7 +41,7 @@ export const ProjectsPage: React.FC = () => {
         eyebrow="Projects"
         crumbs={[{ label: 'Projects' }]}
         title={<>Real work, <span className="serif-accent text-orange-400">honestly labelled.</span></>}
-        intro="Our own live store and the AI tools we run in our business, projects we are building now, and studio concepts that show what we can build. We never present concepts as client work."
+        intro="Our own past store and the AI tools we run in our business, projects we are building now, and studio concepts that show what we can build. We never present concepts as client work."
       >
         <ul className="flex flex-wrap gap-3 text-xs text-[var(--color-ivory-dim)]">
           {(['in_development', 'concept'] as const).map((s) => (
