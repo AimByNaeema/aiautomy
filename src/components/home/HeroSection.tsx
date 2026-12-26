@@ -147,7 +147,7 @@ export const HeroSection: React.FC = () => {
           </div>
           <dl className="mt-12 grid grid-cols-3 max-w-lg gap-6 border-t hairline pt-6">
             {[
-              ['Stores', 'Shopify & Etsy focus'],
+              ['24/7', 'AI agents & automation'],
               ['Worldwide', 'Remote-first delivery'],
               ['Human', 'Oversight on every AI system'],
             ].map(([v, l]) => (
