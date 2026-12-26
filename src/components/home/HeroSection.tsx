@@ -126,16 +126,16 @@ export const HeroSection: React.FC = () => {
           <h1
             id="hero-title"
             className="word-rise font-display font-semibold text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[0.98] text-[var(--color-ivory)]"
-            aria-label="AI chatbots, agents and websites for online stores"
+            aria-label="AI agents and automation that never miss a lead"
           >
-            <Words text="AI chatbots, agents and websites for" />
-            <span className="serif-accent text-orange-400"><Words text="online stores" start={6} /></span>
+            <Words text="AI agents and automation that" />
+            <span className="serif-accent text-orange-400"><Words text="never miss a lead" start={5} /></span>
           </h1>
           <p className="mt-5 font-display text-2xl md:text-3xl leading-tight text-[var(--color-ivory)]">
             We build what your business <span className="serif-accent text-orange-400">needs next.</span>
           </p>
           <p className="mt-5 max-w-xl text-lg md:text-xl leading-relaxed text-[var(--color-ivory-dim)]">
-            For Shopify and Etsy store owners: AI chatbots that answer your shoppers 24/7 and product SEO that helps your listings get found. We also build premium websites and automation for any business.
+            We build AI agents that answer enquiries 24/7, qualify leads, book appointments and connect your tools, so your team spends time on customers, not admin.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-3">
             <Link to="/contact" className="btn-primary" id="hero-cta-start">
