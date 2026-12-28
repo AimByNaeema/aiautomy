@@ -34,6 +34,7 @@ export const SITE = {
     { label: 'TikTok', href: 'https://www.tiktok.com/@aiautomy' },
     { label: 'YouTube', href: 'https://www.youtube.com/@aiautomy' },
     { label: 'Pinterest', href: 'https://www.pinterest.com/aiautomy/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/aiautomy/' },
   ] as { label: string; href: string }[],
   /** Priority markets, used in structured data (areaServed). */
   areaServed: ['United Kingdom', 'United States', 'Pakistan', 'Canada', 'Australia', 'United Arab Emirates'],

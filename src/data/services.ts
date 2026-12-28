@@ -294,11 +294,11 @@ export const SERVICES: Service[] = [
   {
     number: '08',
     slug: 'ecommerce-ai',
-    seoTitle: 'AI Chatbot & Shopify Growth for Ecommerce Stores',
+    seoTitle: 'AI Agents & Automation for Online Stores',
     seoDescription:
-      'Shopify and Etsy sellers: get an AI chatbot, faster product listings and store fixes that turn visitors into buyers. Free chatbot demo until 31 Jan 2027.',
+      'AI agents and automation for online stores: an AI chatbot, faster product listings and less manual store work. Free chatbot demo until 31 Jan 2027.',
     title: 'Ecommerce AI Solutions',
-    heroTitle: 'AI chatbots and growth systems for Shopify and Etsy stores',
+    heroTitle: 'AI agents and automation for online stores',
     shortTitle: 'Ecommerce',
     group: 'Grow',
     tagline: 'Smarter stores, from listing to checkout.',
