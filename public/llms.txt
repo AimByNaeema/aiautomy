@@ -3,7 +3,7 @@
 > AI Automy (also written AIAUTOMY) is a remote AI agency run by Naeema Tabassum, trading through NAEEMASSTYLE LTD (England and Wales, company no. 16667411). It builds AI agents, AI chatbots and business automation for small businesses and online stores worldwide, plus websites and growth systems, with a focus on clients in the UK, US, Canada, Australia and the UAE. Contact: aiautomys@gmail.com or https://www.aiautomy.com/contact.
 
 ## Main pages
-- [Ecommerce AI for Shopify and Etsy stores](https://www.aiautomy.com/services/ecommerce-ai): Shopify builds, marketplace growth and AI-assisted research, listing and conversion optimisation for online sellers.
+- [AI Agents & Automation for Online Stores](https://www.aiautomy.com/services/ecommerce-ai): Shopify builds, marketplace growth and AI-assisted research, listing and conversion optimisation for online sellers.
 - [AI agents and chatbots](https://www.aiautomy.com/ai-agents): custom AI agents and chatbots for support, sales, research and operations, grounded in approved knowledge and supervised by the client's team.
 - [Pricing](https://www.aiautomy.com/pricing): published starting prices for chatbots, AI agents and combined website and automation projects.
 - [How it works](https://www.aiautomy.com/how-it-works): the six-stage process, with client review and approval before anything goes live.
