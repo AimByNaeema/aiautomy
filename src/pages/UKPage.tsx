@@ -2,11 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Globe,
-  Coffee,
-  ShoppingBag,
   CalendarCheck,
   ClipboardCheck,
-  Lock,
   ArrowRight,
   CheckCircle2,
   Sparkles,
@@ -18,89 +15,70 @@ import { PageVideo } from '../components/ui/PageVideo';
 
 export const UKPage: React.FC = () => {
   usePageMetadata({
-    title: 'AI Automation Agency UK — AI Agents, Websites & SEO for Small Businesses | AIAUTOMY',
+    title: "AI Automation Agency UK | AI Agents for Small Business | AIAUTOMY",
     description:
-      'Custom AI agents, websites, ecommerce and SEO for small businesses in the UK. Human-approved automation, private data, full code ownership. Book a free discovery consultation.',
+      "UK AI automation agency building AI agents that answer enquiries 24/7, qualify leads and book appointments for small businesses. Book a free demo.",
     alternates: REGIONAL_ALTERNATES,
   });
 
   const ukVerticals = [
     {
-      id: 'cafes',
-      title: 'UK Cafes & Restaurants',
-      icon: Coffee,
-      badge: 'Hospitality',
-      summary:
-        'An AI agent built for hospitality: handles enquiries, supports reservations, and shares allergen guidance based on the information you provide.',
-      benefits: [
-        'Instant answers to opening hours, menu, and booking enquiries',
-        'Reservation support that fits your existing workflow',
-        'Allergen guidance grounded in information you approve',
-        'Frees staff to focus on the customers in the room',
-      ],
-      serviceLink: '/contact?service=custom_ai_agent',
-      ctaText: 'Discuss a Cafe Agent',
+      id: "agents",
+      title: "What our AI agents do for UK businesses",
+      icon: MessageCircle,
+      badge: "AI Agents",
+      summary: "",
+      benefits: ["AI receptionist: answers website and chat enquiries 24/7, even after hours.", "Lead qualification: asks the right questions and sends you only serious leads.", "Appointment booking: books, moves and reminds customers about appointments.", "Follow-ups: sends polite follow-ups so no lead is forgotten."],
+      serviceLink: "/contact?service=custom_ai_agent",
+      ctaText: "Discuss an AI Agent",
     },
     {
-      id: 'ecommerce',
-      title: 'UK Ecommerce & Services',
-      icon: ShoppingBag,
-      badge: 'Websites & SEO',
-      summary:
-        'SEO-friendly websites and ecommerce support — whether you sell on Shopify, Etsy, Amazon, eBay, or your own website.',
-      benefits: [
-        'Fast, mobile-first websites built for search visibility',
-        'Product Q&A and store support powered by your catalog data',
-        'SEO foundations: clean structure, metadata, and sitemaps',
-        'Connected lead capture and order enquiry handling',
-      ],
-      serviceLink: '/contact?service=ecommerce_solution',
-      ctaText: 'Discuss Ecommerce Support',
+      id: "automation",
+      title: "Business automation that saves hours every week",
+      icon: Sparkles,
+      badge: "Automation",
+      summary: "We connect your email, forms, spreadsheets and CRM so repeat jobs run on their own: quotes, reminders, reports and data entry.",
+      benefits: [] as string[],
+      serviceLink: "/contact?service=ai_automation",
+      ctaText: "Discuss Automation",
     },
   ];
 
+  const whyUs = ["Free discovery call and demo before you spend anything.", "Human approval built in for high-impact actions.", "You own the code and your data stays private.", "We usually reply within one business day."];
+
   const howItWorks = [
-    {
-      id: 'discovery',
-      title: 'Free Discovery Consultation',
-      icon: CalendarCheck,
-      text: 'Tell us about your business and where you lose time. We map what to automate first — and what to leave alone.',
-    },
-    {
-      id: 'approval',
-      title: 'Human Approval Built In',
-      icon: ClipboardCheck,
-      text: 'AI agents work within guardrails you define. Anything high-impact waits for a human sign-off before it happens.',
-    },
-    {
-      id: 'ownership',
-      title: 'You Own the Code & Data',
-      icon: Lock,
-      text: 'Your business data stays private, and you own the code we build for you — no vendor lock-in, no rented black box.',
-    },
+    { id: "discovery", title: "1. Free discovery call", icon: CalendarCheck, text: "We find where time and leads are lost." },
+    { id: "build", title: "2. Build and test", icon: ClipboardCheck, text: "We build your agent and you test it before launch." },
+    { id: "launch", title: "3. Launch and support", icon: CheckCircle2, text: "We go live and keep improving it." },
+  ];
+
+  const faqs = [
+    { q: "How much does an AI agent cost?", a: "It depends on what it needs to do. See our Pricing page or ask for a free quote." },
+    { q: "Do you work with UK businesses remotely?", a: "Yes. We're a UK-registered company and we work online with businesses across the UK." },
+    { q: "Who owns the agent?", a: "You do. The code and the data are yours." },
   ];
 
   return (
     <div className="pt-24 pb-20 text-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: 'United Kingdom' }]} />
-        <PageVideo name="page-uk" label="Big Ben and the Houses of Parliament in London on a sunny day" caption="Based in Pakistan, UK-registered company · available to businesses across the UK" className="mt-2 mb-12" />
+        <PageVideo name="page-uk" label="Big Ben and the Houses of Parliament in London on a sunny day" caption="UK-registered company (NAEEMASSTYLE LTD), team based in Pakistan, working with UK businesses remotely" className="mt-2 mb-12" />
         {/* Header */}
         <div className="pt-4 pb-14 text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs">
             <Globe className="w-4 h-4 text-orange-400" />
             <span className="font-mono text-orange-400 uppercase tracking-wider">United Kingdom</span>
             <span className="text-slate-600">|</span>
-            <span>AI Agents · Websites · SEO</span>
+            <span>AI Agents · Business Automation</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            AI Agents, Websites & SEO for <span className="text-orange-500">UK Small Businesses.</span>
+            AI Automation Agency for <span className="text-orange-500">UK Small Businesses</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            Custom AI agents, SEO-friendly websites, and ecommerce support for small businesses across the UK — with human approval built in, your data kept private, and full ownership of the code we build.
+            {"We build AI agents and business automation that answer your customers day and night, qualify leads and book appointments, so your team can focus on the work that pays. Every agent follows your rules, and anything important waits for human approval."}
           </p>
         </div>
-        {/* UK verticals */}
+        {/* What we do */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
           {ukVerticals.map((sol) => {
             const IconComp = sol.icon;
@@ -119,17 +97,19 @@ export const UKPage: React.FC = () => {
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white">{sol.title}</h3>
-                    <p className="text-xs text-slate-300 mt-2 leading-relaxed">{sol.summary}</p>
+                    <h2 className="text-lg font-bold text-white">{sol.title}</h2>
+                    {sol.summary && <p className="text-xs text-slate-300 mt-2 leading-relaxed">{sol.summary}</p>}
                   </div>
-                  <div className="pt-2 border-t border-slate-800/80 space-y-2">
-                    {(sol.benefits || []).map((ben, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2 text-xs text-slate-400">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{ben}</span>
-                      </div>
-                    ))}
-                  </div>
+                  {sol.benefits.length > 0 && (
+                    <div className="pt-2 border-t border-slate-800/80 space-y-2">
+                      {sol.benefits.map((ben, bIdx) => (
+                        <div key={bIdx} className="flex items-start gap-2 text-xs text-slate-400">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>{ben}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className="pt-3 border-t border-slate-800">
                   <Link
@@ -144,14 +124,31 @@ export const UKPage: React.FC = () => {
             );
           })}
         </div>
+        {/* Who we work with */}
+        <div className="mt-14 p-8 rounded-2xl bg-slate-900 border border-slate-800 text-left space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="text-2xl font-bold text-white">Who we work with in the UK</h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{"Clinics and dental practices, property and letting agents, cafes and restaurants, accountants and other professional services, and local trades."}</p>
+          </div>
+        </div>
+        {/* Why us */}
+        <div className="mt-14 p-8 rounded-2xl bg-slate-900 border border-slate-800 text-left space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="text-2xl font-bold text-white">Why choose AIAUTOMY as your AI agency in the UK</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            {whyUs.map((item, idx) => (
+              <div key={idx} className="flex items-start gap-2 text-xs text-slate-400">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
         {/* How it works */}
         <div className="mt-14 p-8 rounded-2xl bg-slate-900 border border-slate-800 text-left space-y-6">
           <div className="max-w-2xl space-y-2">
-            <span className="text-xs font-mono uppercase text-orange-400 font-bold">How It Works</span>
-            <h3 className="text-2xl font-bold text-white">A Simple, Human-Led Process</h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              No hype, no guesswork — a clear path from first conversation to a system you control.
-            </p>
+            <h2 className="text-2xl font-bold text-white">How it works</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs">
             {howItWorks.map((step) => {
@@ -168,22 +165,34 @@ export const UKPage: React.FC = () => {
             })}
           </div>
         </div>
+        {/* FAQ */}
+        <div className="mt-14 p-8 rounded-2xl bg-slate-900 border border-slate-800 text-left space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="text-2xl font-bold text-white">FAQ</h2>
+          </div>
+          <div className="space-y-3 pt-2">
+            {faqs.map((f, idx) => (
+              <div key={idx} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+                <h3 className="text-sm font-bold text-white">{f.q}</h3>
+                <p className="text-slate-400 text-xs leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
         {/* CTA */}
         <div className="pt-14 pb-4 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs">
             <Sparkles className="w-4 h-4 text-orange-400" />
-            <span className="font-mono text-orange-400 uppercase tracking-wider">Free Consultation</span>
+            <span className="font-mono text-orange-400 uppercase tracking-wider">Free Demo</span>
           </div>
-          <h3 className="text-2xl font-bold text-white">Book a Free Discovery Consultation</h3>
-          <p className="text-sm text-slate-300 max-w-xl mx-auto">
-            Tell us about your UK business and we will map practical next steps — or send us a message directly.
-          </p>
+          <h2 className="text-2xl font-bold text-white">Claim your free AI agent demo</h2>
+          <p className="text-sm text-slate-300 max-w-xl mx-auto">Offer ends 31 January 2027.</p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
-              to="/contact"
+              to="/contact?service=custom_ai_agent"
               className="px-8 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 font-bold text-sm text-white shadow-lg flex items-center gap-2 transition-colors"
             >
-              <span>Get Started</span>
+              <span>Get my free demo</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
